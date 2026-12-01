@@ -56,6 +56,14 @@
   .sbox input:focus{outline:2px solid var(--acc);outline-offset:-1px}
   .shint{font-size:13px;color:var(--sub);margin:4px 0 10px;line-height:1.6}
   mark{background:color-mix(in srgb,var(--acc) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+  .tb.on{color:var(--acc)}
+  .mlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 16px}
+  .mlist button{padding:14px 10px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer;text-align:left}
+  .mlist button small{display:block;font-weight:400;font-size:12px;opacity:.6;margin-top:3px}
+  .mlist button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
+  .mvol{display:flex;align-items:center;gap:10px;font:14px "Noto Sans KR",sans-serif}
+  .mvol input{flex:1;accent-color:var(--acc)}
+  .mnote{font:12px "Noto Sans KR",sans-serif;opacity:.55;margin-top:14px;line-height:1.6}
   .fsrow{display:flex;align-items:center;gap:10px;margin:8px 0 6px}
   .fsrow button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-family:"Noto Serif KR",serif}
   .fsrow .dots{flex:1;display:flex;justify-content:space-between;align-items:center;padding:0 6px}
@@ -125,7 +133,7 @@
 </head>
 <body>
 <div id="load"><b>스크롤 성경</b><div class="bar"><i id="lbar"></i></div><span id="lmsg">성경 66권을 불러오는 중…</span></div>
-<div id="top"><div class="row"><span class="name">스크롤 성경</span><div class="rt"><button class="tb" id="srch" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="tb aa" id="fsb" aria-label="글씨 크기">가</button><button id="pos" aria-label="책·장 이동"></button></div></div><div id="prog"><i></i></div></div>
+<div id="top"><div class="row"><span class="name">스크롤 성경</span><div class="rt"><button class="tb" id="mus" aria-label="배경 소리"><svg viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button><button class="tb" id="srch" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="tb aa" id="fsb" aria-label="글씨 크기">가</button><button id="pos" aria-label="책·장 이동"></button></div></div><div id="prog"><i></i></div></div>
 <div id="feed"></div>
 <div id="side">
   <button class="btn" id="save" aria-label="저장"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-8.8C1.6 8 3.4 5 6.6 5c2 0 3.4 1 5.4 3 2-2 3.4-3 5.4-3 3.2 0 5 3 3.6 6.2C19 15.6 12 20 12 20z"/></svg><small>저장</small></button>
@@ -137,6 +145,7 @@
 <div id="toast"></div>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 
+<script src="music.js"></script>
 <script>
 {
 // 본문: 성경전서 개역한글판(대한성서공회) · 관련 구절: OpenBible.info (CC BY)
@@ -364,6 +373,20 @@ $("fsb").onclick=()=>{
   open(`<h2>글씨 크기</h2><div class="fsrow"><button id="fsm" aria-label="작게" style="font-size:14px">가</button><div class="dots" id="fsd"></div><button id="fsp" aria-label="크게" style="font-size:22px">가</button></div><div class="fsdemo">여호와는 나의 목자시니 내가 부족함이 없으리로다</div>`);
   const d=()=>{$("fsd").innerHTML=FS.map((_,i)=>`<i class="${i===fsI?"on":""}"></i>`).join("")};d();
   $("fsm").onclick=()=>{setFs(fsI-1);d()};$("fsp").onclick=()=>{setFs(fsI+1);d()};
+};
+
+// ── 배경 소리 ──
+const MUSD={piano:"맑고 느린 피아노",dawn:"은은한 화음과 바람",rain:"창밖에 내리는 비"};
+let musSt=store.get("mus",{t:"off",v:.6});Music.setVol(musSt.v);
+const musIcon=()=>$("mus").classList.toggle("on",Music.cur!=="off");
+const musPlay=t=>{Music.play(t);musSt.t=t;store.set("mus",musSt);musIcon()};
+if(musSt.t!=="off"){const go=()=>{removeEventListener("pointerdown",go,true);if(Music.cur==="off")musPlay(musSt.t)};addEventListener("pointerdown",go,true)}
+$("mus").onclick=e=>{
+  e.stopPropagation();
+  open(`<h2>배경 소리</h2><div class="mlist" id="ml"></div><div class="mvol"><span>작게</span><input type="range" id="mv" min="0.05" max="1" step="0.05" value="${musSt.v}" aria-label="소리 크기"><span>크게</span></div><p class="mnote">화면을 끄거나 다른 앱으로 가면 소리도 잠시 멈춰요. 음악은 앱이 직접 연주해서 인터넷 없이도 나와요.</p>`);
+  const draw=()=>{$("ml").innerHTML=[["off","끄기","소리 없이 읽기"],...Object.entries(Music.TRACKS).map(([k,n])=>[k,n,MUSD[k]])].map(([k,n,d])=>`<button data-t="${k}" class="${Music.cur===k?"on":""}">${n}<small>${d}</small></button>`).join("")};
+  draw();$("ml").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;musPlay(b.dataset.t);draw()};
+  $("mv").oninput=ev=>{musSt.v=+ev.target.value;Music.setVol(musSt.v);store.set("mus",musSt)};
 };
 
 // ── 검색 ──
