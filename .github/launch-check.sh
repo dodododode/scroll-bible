@@ -1,0 +1,22 @@
+set -x
+mkdir -p launch-out
+APK=app/android/app/build/outputs/apk/debug/app-debug.apk
+PKG=io.github.dodododode.scrollbible
+adb logcat -c
+adb install -r $APK
+for i in 1 2 3; do
+  adb shell am force-stop $PKG
+  [ $i = 1 ] && adb shell pm clear $PKG
+  adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
+  sleep 25
+  adb exec-out screencap -p > launch-out/launch$i.png
+  if adb shell pidof $PKG; then echo "RUN$i ALIVE"; else echo "RUN$i DEAD"; fi
+  adb shell input swipe 500 1500 500 500 300; sleep 3
+  adb exec-out screencap -p > launch-out/swipe$i.png
+done
+adb logcat -d > launch-out/logcat.txt
+grep -E "FATAL EXCEPTION|ANR in|AndroidRuntime" launch-out/logcat.txt > launch-out/crash.txt || true
+grep -iE "chromium|Capacitor|Console" launch-out/logcat.txt | tail -200 > launch-out/web.txt || true
+if [ -s launch-out/crash.txt ]; then cat launch-out/crash.txt; exit 1; fi
+adb shell pidof $PKG || exit 1
+echo LAUNCH_OK
