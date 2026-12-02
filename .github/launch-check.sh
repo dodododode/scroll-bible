@@ -15,8 +15,9 @@ for i in 1 2 3; do
   adb exec-out screencap -p > launch-out/swipe$i.png
 done
 adb logcat -d > launch-out/logcat.txt
-grep -E "FATAL EXCEPTION|ANR in|AndroidRuntime" launch-out/logcat.txt > launch-out/crash.txt || true
+grep -E "FATAL EXCEPTION|ANR in| E AndroidRuntime" launch-out/logcat.txt > launch-out/crash.txt || true
 grep -iE "chromium|Capacitor|Console" launch-out/logcat.txt | tail -200 > launch-out/web.txt || true
+echo "--- web console errors ---"; grep -iE "Uncaught|Error|Exception" launch-out/web.txt | head -30
 if [ -s launch-out/crash.txt ]; then cat launch-out/crash.txt; exit 1; fi
 adb shell pidof $PKG || exit 1
 echo LAUNCH_OK
