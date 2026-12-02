@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.dodododode.scrollbible",
+  "appName": "스크롤 성경",
+  "webDir": "www",
+  "backgroundColor": "#f8f5ef",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}

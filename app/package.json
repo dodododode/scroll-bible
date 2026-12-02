@@ -1,0 +1,13 @@
+{
+  "name": "scroll-bible-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "copy-web": "rm -rf www && mkdir www && cp -r ../index.html ../bible.json ../music.js ../manifest.webmanifest ../sw.js ../icons ../notes ../xref www/"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
+  }
+}
