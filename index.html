@@ -127,12 +127,26 @@
   #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);z-index:50;font-size:14px;color:var(--sub)}
   #load b{font:600 28px "Noto Serif KR",serif;color:var(--ink)}
   #load .bar{width:160px;height:2px;background:var(--line);overflow:hidden}
+  /* 로딩 스켈레톤: 실제 화면 모양의 옅은 막대 + 은은한 빛 지나감 */
+  .sk{position:relative;overflow:hidden;background:var(--chip);border-radius:8px}
+  .sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--sheet) 55%,transparent),transparent);transform:translateX(-100%);animation:sk 1.4s ease-in-out infinite}
+  @keyframes sk{to{transform:translateX(100%)}}
+  #load .skc{width:min(78vw,520px);display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:-6vh}
+  #load .skc .sk{height:20px;width:100%}
+  #load .skc .r{height:12px;width:90px;margin-bottom:12px}
+  #load .skc .s2{width:92%} #load .skc .s3{width:84%} #load .skc .s4{width:58%}
+  #load .skb{position:absolute;left:0;right:0;bottom:max(env(safe-area-inset-bottom),14px);display:flex;justify-content:center;gap:22px}
+  #load .skb .sk{width:26px;height:26px;border-radius:50%}
+  #load .lm{position:absolute;left:0;right:0;bottom:calc(max(env(safe-area-inset-bottom),14px) + 46px);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px}
+  .skp{display:flex;flex-direction:column;gap:9px;padding:4px 0}
+  .skp .sk{height:14px} .skp .sk:nth-child(2){width:94%} .skp .sk:nth-child(3){width:70%}
+  .skp.x .sk{height:44px;border-radius:10px;width:100%}
   #load .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
-  @media (prefers-reduced-motion:reduce){html,body,#toast,#prog i,#load .bar i{transition:none}}
+  @media (prefers-reduced-motion:reduce){html,body,#toast,#prog i,#load .bar i{transition:none}.sk::after{animation:none;display:none}}
 </style>
 </head>
 <body>
-<div id="load"><b>스크롤 성경</b><div class="bar"><i id="lbar"></i></div><span id="lmsg">성경 66권을 불러오는 중…</span></div>
+<div id="load" aria-busy="true"><div class="skc" aria-hidden="true"><div class="sk r"></div><div class="sk"></div><div class="sk s2"></div><div class="sk s3"></div><div class="sk s4"></div></div><div class="lm"><div class="bar"><i id="lbar"></i></div><span id="lmsg">성경 66권을 불러오는 중…</span></div><div class="skb" aria-hidden="true"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
 <div id="top"><div class="row"><span class="name">스크롤 성경</span><div class="rt"><button class="tb" id="mus" aria-label="배경 소리"><svg viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button><button class="tb" id="srch" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="tb aa" id="fsb" aria-label="글씨 크기">가</button><button id="pos" aria-label="책·장 이동"></button></div></div><div id="prog"><i></i></div></div>
 <div id="feed"></div>
 <div id="side">
@@ -423,8 +437,8 @@ async function study(){
   if(!v){open(`<h2></h2><p class="bk"></p><p class="credit">위로 넘기면 1${unit(b)}부터 시작해요.</p>`);panel.querySelector("h2").textContent=BIBLE[b].n;panel.querySelector(".bk").textContent=INTRO[b];return}
   open(`<div class="sv"><b></b><span></span></div>
     <div class="sec"><h3>이 책은</h3><p id="sbook"></p></div>
-    <div class="sec"><h3 id="nh">쉬운 말 풀이</h3><div id="nb"><div class="soon">불러오는 중…</div></div></div>
-    <div class="sec"><h3><span>관련 구절</span><span>많이 연결된 순서</span></h3><div id="sx"><div class="empty">불러오는 중…</div></div></div>
+    <div class="sec"><h3 id="nh">쉬운 말 풀이</h3><div id="nb"><div class="skp" aria-label="불러오는 중"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div></div>
+    <div class="sec"><h3><span>관련 구절</span><span>많이 연결된 순서</span></h3><div id="sx"><div class="skp x" aria-label="불러오는 중"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div></div>
     <p class="credit">쉬운 말 풀이: 스크롤 성경 작성 · 관련 구절: OpenBible.info (CC BY) · 본문: 개역한글</p>`);
   panel.querySelector(".sv b").textContent=ref(b,c,v);panel.querySelector(".sv span").textContent=text(b,c,v);
   $("sbook").textContent=`${KIND(b)} · ${INTRO[b]}`;
