@@ -102,8 +102,11 @@
   @keyframes unpop{50%{transform:scale(.82)}100%{transform:scale(1)}}
   #toast{color:#fff;position:fixed;left:50%;bottom:100px;transform:translate(-50%,6px);background:rgba(20,20,24,.85);padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .13s ease-in,transform .13s ease-in;z-index:40;pointer-events:none;white-space:nowrap}
   #toast.show{opacity:1;transform:translate(-50%,0);transition:opacity .18s ease-out,transform .18s ease-out}
-  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none;align-items:flex-end}
-  .sheet.open{display:flex}
+  /* 아래에서 올라오는 창: 배경은 서서히 어두워지고 창은 아래에서 올라옴, 닫을 땐 반대로 더 빠르게 */
+  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .19s ease-in,visibility 0s .2s}
+  .sheet.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease-out,visibility 0s}
+  .sheet .panel{transform:translateY(100%);transition:transform .2s cubic-bezier(.4,0,1,1)}
+  .sheet.open .panel{transform:translateY(0);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
   .panel{width:100%;max-width:720px;margin:0 auto;max-height:82dvh;overflow:auto;background:var(--sheet);color:var(--ink);border-radius:20px 20px 0 0;padding:10px 22px max(env(safe-area-inset-bottom),22px)}
   .grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
   .panel h2{font-size:16px;font-weight:500;margin-bottom:14px}
@@ -149,7 +152,7 @@
   .skp .sk{height:14px} .skp .sk:nth-child(2){width:94%} .skp .sk:nth-child(3){width:70%}
   .skp.x .sk{height:44px;border-radius:10px;width:100%}
   #load .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
-  @media (prefers-reduced-motion:reduce){html,body,#toast,#toast.show,#prog i,#load .bar i{transition:none}.sk::after{animation:none;display:none}.btn svg,.btn.pop svg,.btn.unpop svg{transition:none;animation:none;transform:none}}
+  @media (prefers-reduced-motion:reduce){html,body,#toast,#toast.show,#prog i,#load .bar i{transition:none}.sk::after{animation:none;display:none}.btn svg,.btn.pop svg,.btn.unpop svg{transition:none;animation:none;transform:none}.sheet,.sheet.open,.sheet .panel,.sheet.open .panel{transition:none}}
 </style>
 </head>
 <body>
