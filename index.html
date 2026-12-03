@@ -543,7 +543,7 @@ load().then(data=>{
 /* 후원(인앱결제) — 스토어 앱에서만 보임. 웹에서는 숨김(애플·구글 규칙) */
 const Tip=(()=>{
   const C=window.Capacitor, ok=!!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.registerPlugin);
-  const IDS=[["scrollbible.tip3000","커피 한 잔","₩3,000"],["scrollbible.tip5000","따뜻한 밥 한 끼","₩5,000"]];
+  const IDS=[["scrollbible.tip3000","커피 한 잔","₩3,000"],["scrollbible.tip4000","커피 두 잔","₩4,000"]];
   let P=null,prices={};
   const plug=()=>P||(P=C.registerPlugin("NativePurchases"));
   async function load(){try{const r=await plug().getProducts({productIdentifiers:IDS.map(x=>x[0]),productType:"inapp"});(r.products||[]).forEach(p=>prices[p.identifier]=p.priceString)}catch(e){}}
