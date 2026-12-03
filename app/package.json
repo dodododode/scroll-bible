@@ -9,6 +9,7 @@
     "@capacitor/android": "^8.6.3",
     "@capacitor/cli": "^8.6.3",
     "@capacitor/core": "^8.6.3",
-    "@capacitor/ios": "^8.6.3"
+    "@capacitor/ios": "^8.6.3",
+    "@capgo/native-purchases": "^8.11.2"
   }
 }

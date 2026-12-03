@@ -157,6 +157,20 @@
   .skp.x .sk{height:44px;border-radius:10px;width:100%}
   #load .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
   @media (prefers-reduced-motion:reduce){html,body,#toast,#toast.show,#prog i,#load .bar i{transition:none}.sk::after{animation:none;display:none}.btn svg,.btn.pop svg,.btn.unpop svg{transition:none;animation:none;transform:none}.sheet,.sheet.open,.sheet .panel,.sheet.open .panel{transition:none}.intro>*,.intro.seen>*{opacity:1;transform:none;transition:none}}
+.tipln{display:block;margin:18px auto 0;background:none;border:0;color:var(--sub);font:400 13px "Noto Sans KR",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+.tipp{font-size:15px;line-height:1.75;margin-bottom:18px}
+.tips{display:flex;flex-direction:column;gap:10px}
+.tips button{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px;border-radius:16px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer;transition:transform .12s}
+.tips button:active{transform:scale(.97)}
+.tips button b{font-weight:500;color:var(--acc)}
+.tips button[disabled]{opacity:.5}
+.tipn{font-size:12px;color:var(--sub);margin-top:14px;line-height:1.6}
+.tipty{text-align:center;padding:10px 0 4px}
+.tipty .h{font-size:40px;color:var(--acc);animation:tippop .5s cubic-bezier(.3,1.6,.5,1)}
+.tipty h3{font-size:19px;font-weight:500;margin:10px 0 14px}
+.tipty blockquote{font-size:16px;line-height:1.8;margin:0 6px}
+.tipty cite{display:block;font-size:13px;color:var(--sub);font-style:normal;margin-top:8px}
+@keyframes tippop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -487,7 +501,8 @@ let navTab=0;
 function showBooks(){
   navTab=cur.b>=39?1:0;
   const draw=()=>{
-    open(`<h2>어디를 읽을까요?</h2><div class="tabs"><button data-t="0" class="${navTab?"":"on"}">구약 39권</button><button data-t="1" class="${navTab?"on":""}">신약 27권</button></div><div id="books"></div><p class="credit">본문: 성경전서 개역한글판 · 대한성서공회</p>`);
+    open(`<h2>어디를 읽을까요?</h2><div class="tabs"><button data-t="0" class="${navTab?"":"on"}">구약 39권</button><button data-t="1" class="${navTab?"on":""}">신약 27권</button></div><div id="books"></div><p class="credit">본문: 성경전서 개역한글판 · 대한성서공회</p>${Tip.ok?`<button class="tipln" id="tipgo">스크롤 성경 응원하기 ♡</button>`:""}`);
+    if(Tip.ok)$("tipgo").onclick=Tip.show;
     const box=$("books");
     GROUPS.filter(([a])=>navTab?a>=39:a<39).forEach(([a,z,name,col])=>{
       const h=document.createElement("div");h.className="grp";h.innerHTML="<i></i><span></span>";h.querySelector("i").style.background=col;h.querySelector("span").textContent=name;box.appendChild(h);
@@ -524,6 +539,32 @@ load().then(data=>{
   else goTo(0,1,0);
   if(document.fonts)document.fonts.ready.then(()=>{feed.querySelectorAll(".verse,.intro p").forEach(balance);const el=findCard(cur.b,cur.c,cur.v);if(el)feed.scrollTop=el.offsetTop});
 }).catch(()=>{$("lmsg").textContent="불러오지 못했어요. 새로고침해 주세요."});
+
+/* 후원(인앱결제) — 스토어 앱에서만 보임. 웹에서는 숨김(애플·구글 규칙) */
+const Tip=(()=>{
+  const C=window.Capacitor, ok=!!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.registerPlugin);
+  const IDS=[["scrollbible.tip3000","커피 한 잔","₩3,000"],["scrollbible.tip5000","따뜻한 밥 한 끼","₩5,000"]];
+  let P=null,prices={};
+  const plug=()=>P||(P=C.registerPlugin("NativePurchases"));
+  async function load(){try{const r=await plug().getProducts({productIdentifiers:IDS.map(x=>x[0]),productType:"inapp"});(r.products||[]).forEach(p=>prices[p.identifier]=p.priceString)}catch(e){}}
+  function thanks(){
+    const n=(+store.get("tipN",0))+1;store.set("tipN",n);
+    open(`<div class="tipty"><div class="h">♥</div><h3>보내주신 마음, 감사히 받았어요</h3><blockquote>하나님이 불의치 아니하사 너희 행위와 그의 이름을 위하여 나타낸 사랑으로 이미 성도를 섬긴 것과 이제도 섬기는 것을 잊어버리지 아니하시느니라</blockquote><cite>히브리서 6:10</cite></div><div class="row2"><button class="pri" id="tipok">계속 읽기</button></div>`);
+    $("tipok").onclick=close;
+  }
+  async function buy(id,btn){
+    const all=panel.querySelectorAll(".tips button");all.forEach(b=>b.disabled=true);
+    try{await plug().purchaseProduct({productIdentifier:id,productType:"inapp",isConsumable:true,quantity:1});thanks()}
+    catch(e){const m=String(e&&(e.message||e.code)||e);if(!/cancel/i.test(m))toast("결제를 마치지 못했어요");all.forEach(b=>b.disabled=false)}
+  }
+  async function show(){
+    const n=+store.get("tipN",0);
+    open(`<h2>스크롤 성경 응원하기</h2><p class="tipp">스크롤 성경은 광고 없이 무료로 만들고 있어요. 응원해 주시면 쉬운 풀이와 새 기능을 계속 만드는 데 쓰여요.</p><div class="tips" id="tips"></div><p class="tipn">후원해도 바뀌는 기능은 없어요. 모든 기능은 계속 무료예요.${n?`<br>지금까지 ${n}번 응원해 주셨어요. 고맙습니다.`:""}</p>`);
+    const draw=()=>{const box=$("tips");if(!box)return;box.innerHTML="";IDS.forEach(([id,name,def])=>{const b=document.createElement("button");b.innerHTML="<span></span><b></b>";b.querySelector("span").textContent=name;b.querySelector("b").textContent=prices[id]||def;b.onclick=()=>buy(id,b);box.appendChild(b)})};
+    draw();if(!Object.keys(prices).length){await load();draw()}
+  }
+  return {ok,show};
+})();
 }
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",()=>{try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}})}</script>
