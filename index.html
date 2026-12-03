@@ -80,7 +80,7 @@
   .exs{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
   .exs button{flex:none;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;background:var(--chip);color:var(--ink);font:13px "Noto Sans KR",sans-serif;padding:8px 12px;border-radius:16px;cursor:pointer}
   #mtabs button{font-size:13px;height:36px}
-  .shimg{display:block;width:100%;max-width:340px;margin:4px auto 10px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+  .shimg{display:block;width:100%;max-width:340px;aspect-ratio:4/5;background:var(--chip);margin:4px auto 10px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
   .row2{display:flex;gap:8px;margin-top:8px}
   .row2 button{flex:1;height:46px;border-radius:23px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
   .row2 button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -385,6 +385,8 @@ async function shareSheet(){
   MODES.forEach((M,i)=>{const b=document.createElement("button");b.textContent=M.name;b.onclick=()=>{shMode=i;form();render()};tabs.appendChild(b)});
   form();
   const box=$("sty");CARDSTY.forEach(([bg,ink,acc,name,deco],i)=>{const b=document.createElement("button");b.style.background=bg;b.style.color=ink;b.textContent=name;if(deco)b.style.backgroundImage=`linear-gradient(135deg,transparent 70%,${acc}55 70%)`;b.setAttribute("aria-label",name);if(i===shSty)b.className="on";b.onclick=()=>{shSty=i;box.querySelectorAll("button").forEach((y,j)=>y.classList.toggle("on",j===i));render()};box.appendChild(b)});
+  // 창이 다 올라온 뒤에 이미지를 그려서, 올라오는 동안 버벅이지 않게 함
+  await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?0:300));
   await render();
   $("shtxt").onclick=async()=>{try{await navigator.clipboard.writeText(shareText());toast("복사했어요")}catch(e){toast("복사에 실패했어요")}};
   $("shgo").onclick=async()=>{
