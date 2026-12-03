@@ -43,6 +43,10 @@
   .intro p{font-size:clamp(16px,4.4vw,19px);line-height:1.65;max-width:21em;word-break:keep-all;text-wrap:balance}
   .intro small{display:block;margin-top:20px;font-size:13px;color:var(--sub)}
   .intro hr{width:28px;border:0;border-top:1.5px solid var(--acc);margin:22px auto 0}
+  /* 책 소개 카드: 처음 볼 때 한 줄씩 차례로 나타남 */
+  .intro>*{opacity:0;transform:translateY(8px)}
+  .intro.seen>*{opacity:1;transform:none;transition:opacity .38s ease-out,transform .38s ease-out}
+  .intro.seen>:nth-child(2){transition-delay:.08s} .intro.seen>:nth-child(3){transition-delay:.16s} .intro.seen>:nth-child(4){transition-delay:.24s} .intro.seen>:nth-child(5){transition-delay:.3s} .intro.seen>:nth-child(6){transition-delay:.36s}
   .hint{margin-top:18px;font-size:12px;color:var(--sub)}
   #top{position:fixed;top:0;left:0;right:0;padding:max(env(safe-area-inset-top),12px) 20px 0;z-index:5;pointer-events:none;background:linear-gradient(var(--bg) 70%,transparent)}
   #top .row{display:flex;justify-content:space-between;align-items:center;height:36px}
@@ -152,7 +156,7 @@
   .skp .sk{height:14px} .skp .sk:nth-child(2){width:94%} .skp .sk:nth-child(3){width:70%}
   .skp.x .sk{height:44px;border-radius:10px;width:100%}
   #load .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
-  @media (prefers-reduced-motion:reduce){html,body,#toast,#toast.show,#prog i,#load .bar i{transition:none}.sk::after{animation:none;display:none}.btn svg,.btn.pop svg,.btn.unpop svg{transition:none;animation:none;transform:none}.sheet,.sheet.open,.sheet .panel,.sheet.open .panel{transition:none}}
+  @media (prefers-reduced-motion:reduce){html,body,#toast,#toast.show,#prog i,#load .bar i{transition:none}.sk::after{animation:none;display:none}.btn svg,.btn.pop svg,.btn.unpop svg{transition:none;animation:none;transform:none}.sheet,.sheet.open,.sheet .panel,.sheet.open .panel{transition:none}.intro>*,.intro.seen>*{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -200,7 +204,7 @@ function prevCh(b,c){if(c>1)return[b,c-1];if(b>0)return[b-1,BIBLE[b-1].c.length]
 function applyTheme(b){const g=grp(b);if(g===themeG)return;themeG=g;const r=document.documentElement.style;r.setProperty("--acc",g[3]);r.setProperty("--bg",dark()?g[5]:g[4])}
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{themeG=null;applyTheme(cur.b)});
 
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const d=e.target.dataset;cur={b:+d.b,c:+d.c,v:+d.v};store.set("last2",[cur.b,cur.c,cur.v]);refresh();grow(e.target)}})},{root:feed,threshold:[.6]});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const d=e.target.dataset;cur={b:+d.b,c:+d.c,v:+d.v};store.set("last2",[cur.b,cur.c,cur.v]);refresh();grow(e.target);e.target.classList.add("seen")}})},{root:feed,threshold:[.6]});
 
 function makeChapter(b,c){
   const frag=document.createDocumentFragment(),vs=BIBLE[b].c[c-1];let n=0;
