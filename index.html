@@ -93,6 +93,13 @@
   .btn:active{background:var(--chip)}
   .btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .btn.on svg{fill:#e5536b;stroke:#e5536b}
+  /* 눌림 효과: 누르는 동안 살짝 작아지고, 저장(하트)은 켤 때 스프링처럼 튐 */
+  .btn svg{transition:transform .12s ease-out}
+  .btn:active svg{transform:scale(.88)}
+  .btn.pop svg{animation:pop .36s cubic-bezier(.3,1.6,.5,1)}
+  .btn.unpop svg{animation:unpop .2s ease-out}
+  @keyframes pop{0%{transform:scale(.85)}45%{transform:scale(1.28)}75%{transform:scale(.94)}100%{transform:scale(1)}}
+  @keyframes unpop{50%{transform:scale(.82)}100%{transform:scale(1)}}
   #toast{color:#fff;position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:rgba(20,20,24,.85);padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .3s;z-index:40;pointer-events:none;white-space:nowrap}
   #toast.show{opacity:1}
   .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none;align-items:flex-end}
@@ -142,7 +149,7 @@
   .skp .sk{height:14px} .skp .sk:nth-child(2){width:94%} .skp .sk:nth-child(3){width:70%}
   .skp.x .sk{height:44px;border-radius:10px;width:100%}
   #load .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
-  @media (prefers-reduced-motion:reduce){html,body,#toast,#prog i,#load .bar i{transition:none}.sk::after{animation:none;display:none}}
+  @media (prefers-reduced-motion:reduce){html,body,#toast,#prog i,#load .bar i{transition:none}.sk::after{animation:none;display:none}.btn svg,.btn.pop svg,.btn.unpop svg{transition:none;animation:none;transform:none}}
 </style>
 </head>
 <body>
@@ -257,7 +264,9 @@ sheet.onclick=e=>{if(e.target===sheet)close()};
 const open=html=>{panel.innerHTML=`<div class="grab"></div><button class="close" aria-label="닫기">×</button>`+html;panel.querySelector(".close").onclick=close;sheet.classList.add("open");panel.scrollTop=0};
 
 saveBtn.onclick=()=>{if(!cur.v){toast("구절 화면에서 눌러주세요");return}
-  const k=key(cur.b,cur.c,cur.v);if(saved.has(k)){saved.delete(k);toast("저장 취소")}else{saved.add(k);toast("저장했어요")}store.set("saved2",[...saved]);refresh()};
+  const k=key(cur.b,cur.c,cur.v);const was=saved.has(k);if(was){saved.delete(k);toast("저장 취소")}else{saved.add(k);toast("저장했어요")}store.set("saved2",[...saved]);refresh();
+  saveBtn.classList.remove("pop","unpop");void saveBtn.offsetWidth;saveBtn.classList.add(was?"unpop":"pop");if(!was&&navigator.vibrate)try{navigator.vibrate(10)}catch(e){}};
+saveBtn.addEventListener("animationend",()=>saveBtn.classList.remove("pop","unpop"));
 const copyText=async()=>{const s=cur.v?`${text(cur.b,cur.c,cur.v)}\n— ${ref(cur.b,cur.c,cur.v)} (개역한글)`:`${BIBLE[cur.b].n}: ${INTRO[cur.b]}`;
   try{await navigator.clipboard.writeText(s);toast("복사했어요")}catch(e){toast("복사에 실패했어요")}};
 
