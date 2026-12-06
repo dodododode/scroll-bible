@@ -16,7 +16,7 @@ PAGES = "https://dodododode.github.io/scroll-bible/"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHED, STATE, ENC = (os.path.join(ROOT, "reels", n) for n in ("schedule.json", "state.json", "token.enc"))
 KST = timezone(timedelta(hours=9))
-LATE_LIMIT = timedelta(hours=6)  # 6시간 넘게 밀린 건 자동으로 안 올림 (사람이 확인)
+LATE_LIMIT = timedelta(hours=10)  # 10시간 넘게 밀린 건 자동으로 안 올림 (사람이 확인)
 
 
 def call(method, path, **params):
@@ -153,7 +153,7 @@ def main():
     if now - datetime.fromisoformat(item["at"]) > LATE_LIMIT:
         state.setdefault("skipped", {})[item["id"]] = now.isoformat(timespec="seconds")
         save(STATE, state)
-        raise SystemExit(f"{item['id']} 예정 시간보다 6시간 넘게 늦어서 안 올렸어요. 확인 필요.")
+        raise SystemExit(f"{item['id']} 예정 시간보다 10시간 넘게 늦어서 안 올렸어요. 확인 필요.")
 
     uid, uname = acct or find_account(token)
     # 안전장치: 기록 저장이 실패했더라도 같은 글을 두 번 올리지 않게, 최근 게시물에 같은 글이 있으면 건너뜀
