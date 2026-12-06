@@ -22,6 +22,7 @@ jobs:
       - name: 올릴 차례인 릴스 올리기
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: python3 scripts/post_reels.py
       - name: 기록 저장
         if: always()
@@ -38,8 +39,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue list --label reels-fail --state open --json number --jq '.[0].number' | grep -q . || \
-          gh issue create --title "인스타 릴스 자동 올리기 실패" --label reels-fail \
-            --body "실행 기록: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || \
-          gh issue create --title "인스타 릴스 자동 올리기 실패" \
-            --body "실행 기록: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          T="인스타 릴스 자동 올리기 실패"
+          if [ -z "$(gh issue list --state open --search "$T in:title" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$T" --body "실행 기록: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
