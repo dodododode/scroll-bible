@@ -156,6 +156,14 @@ def main():
         raise SystemExit(f"{item['id']} 예정 시간보다 6시간 넘게 늦어서 안 올렸어요. 확인 필요.")
 
     uid, uname = acct or find_account(token)
+    # 안전장치: 기록 저장이 실패했더라도 같은 글을 두 번 올리지 않게, 최근 게시물에 같은 글이 있으면 건너뜀
+    recent = try_call("GET", f"{uid}/media", fields="id,caption,timestamp", limit="10", access_token=token)
+    for m in recent.get("data", []):
+        if (m.get("caption") or "").strip() == item["caption"].strip():
+            state["posted"][item["id"]] = {"media_id": m["id"], "at": m.get("timestamp"), "user": uname, "note": "이미 올라가 있었음"}
+            save(STATE, state)
+            print(f"{item['id']} 이미 올라가 있어서 기록만 남김")
+            return
     video_url = PAGES + item["video"]
     c = call("POST", f"{uid}/media", media_type="REELS", video_url=video_url, caption=item["caption"],
              share_to_feed="true", access_token=token)
