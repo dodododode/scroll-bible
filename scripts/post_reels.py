@@ -59,6 +59,10 @@ def find_account(token):
     if uid:
         me = call("GET", uid, fields="id,username", access_token=token)
         return me["id"], me.get("username")
+    r = try_call("GET", "me/assigned_instagram_accounts", access_token=token)
+    for a in r.get("data", []):
+        info = try_call("GET", a["id"], fields="id,username", access_token=token)
+        return a["id"], info.get("username") or a.get("username")
     r = try_call("GET", "me/accounts", fields="name,instagram_business_account{id,username}", access_token=token)
     for pg in r.get("data", []):
         a = pg.get("instagram_business_account")
