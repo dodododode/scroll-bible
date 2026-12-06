@@ -9,7 +9,9 @@ reels/schedule.json 에 있는 릴스 중 시간이 된 것을 하나 골라 Ins
 import json, os, subprocess, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 
-API = "https://graph.instagram.com/v25.0"
+IG_API = "https://graph.instagram.com/v25.0"
+FB_API = "https://graph.facebook.com/v25.0"
+API = IG_API
 PAGES = "https://dodododode.github.io/scroll-bible/"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHED, STATE, ENC = (os.path.join(ROOT, "reels", n) for n in ("schedule.json", "state.json", "token.enc"))
@@ -33,6 +35,42 @@ def call(method, path, **params):
         for t in TOKENS:
             body = body.replace(t, "***")
         raise SystemExit(f"Instagram API 오류 {e.code} ({path}): {body}")
+
+
+def try_call(method, path, **params):
+    try:
+        return call(method, path, **params)
+    except SystemExit as e:
+        print(f"(무시) {e}")
+        return {}
+
+
+def find_account(token):
+    """토큰 종류에 맞게 인스타 계정 id/아이디 찾기.
+    IG... 토큰 = Instagram 로그인 방식(graph.instagram.com)
+    EAA... 토큰 = 페이스북/통합 로그인·시스템 사용자 토큰(graph.facebook.com)"""
+    global API
+    if token.startswith("IG"):
+        API = IG_API
+        me = call("GET", "me", fields="user_id,username", access_token=token)
+        return me["user_id"], me.get("username")
+    API = FB_API
+    uid = os.environ.get("IG_USER_ID", "").strip()
+    if uid:
+        me = call("GET", uid, fields="id,username", access_token=token)
+        return me["id"], me.get("username")
+    r = try_call("GET", "me/accounts", fields="name,instagram_business_account{id,username}", access_token=token)
+    for pg in r.get("data", []):
+        a = pg.get("instagram_business_account")
+        if a:
+            return a["id"], a.get("username")
+    r = try_call("GET", "me/businesses", fields="id,name", access_token=token)
+    for b in r.get("data", []):
+        for edge in ("instagram_business_accounts", "owned_instagram_accounts"):
+            x = try_call("GET", f"{b['id']}/{edge}", fields="id,username", access_token=token)
+            for a in x.get("data", []):
+                return a["id"], a.get("username")
+    raise SystemExit("토큰으로 인스타 계정을 못 찾았어요. 비밀값 IG_USER_ID(인스타 계정 ID)를 추가로 넣어 주세요.")
 
 
 def openssl(args, data, key):
@@ -68,7 +106,11 @@ def get_token(master):
 def main():
     master = os.environ.get("IG_TOKEN", "").strip()
     if not master:
-        raise SystemExit("IG_TOKEN 비밀값이 없어요. GitHub 저장소 Settings → Secrets → Actions 에 넣어 주세요.")
+        now = datetime.now(timezone.utc)
+        if any(datetime.fromisoformat(s["at"]) <= now for s in load(SCHED, []) if s["id"] not in load(STATE, {"posted": {}})["posted"]):
+            raise SystemExit("IG_TOKEN 비밀값이 없어요. GitHub 저장소 Settings → Secrets → Actions 에 넣어 주세요.")
+        print("IG_TOKEN 아직 없음 (올릴 차례인 릴스도 없음)")
+        return
     TOKENS.append(master)
     token = get_token(master)
     TOKENS.append(token)
@@ -77,7 +119,7 @@ def main():
 
     # 1) 토큰 자동 갱신 (6일마다, 60일 만료 전에 계속 연장)
     last = state.get("token_refreshed")
-    if not last or now - datetime.fromisoformat(last) > timedelta(days=6):
+    if token.startswith("IG") and (not last or now - datetime.fromisoformat(last) > timedelta(days=6)):
         r = call("GET", "https://graph.instagram.com/refresh_access_token", grant_type="ig_refresh_token", access_token=token)
         if r.get("access_token"):
             token = r["access_token"]
@@ -85,6 +127,14 @@ def main():
             open(ENC, "wb").write(openssl([], token.encode(), master) + b"\n")
             state["token_refreshed"] = now.isoformat(timespec="seconds")
             print(f"토큰 갱신 완료 (남은 기간 {int(r.get('expires_in', 0)) // 86400}일)")
+
+    # 연결 확인 (처음 한 번 기록)
+    acct = None
+    if not state.get("account"):
+        uid, uname = find_account(token)
+        acct = (uid, uname)
+        state["account"] = uname or uid
+        print(f"연결 확인: @{uname}")
 
     # 2) 올릴 차례인 릴스 찾기 (한 번에 하나만)
     sched = load(SCHED, [])
@@ -101,8 +151,7 @@ def main():
         save(STATE, state)
         raise SystemExit(f"{item['id']} 예정 시간보다 6시간 넘게 늦어서 안 올렸어요. 확인 필요.")
 
-    me = call("GET", "me", fields="user_id,username", access_token=token)
-    uid = me["user_id"]
+    uid, uname = acct or find_account(token)
     video_url = PAGES + item["video"]
     c = call("POST", f"{uid}/media", media_type="REELS", video_url=video_url, caption=item["caption"],
              share_to_feed="true", access_token=token)
@@ -117,9 +166,9 @@ def main():
     else:
         raise SystemExit("영상 처리가 10분 넘게 안 끝났어요. 다음 실행 때 다시 시도해요.")
     p = call("POST", f"{uid}/media_publish", creation_id=cid, access_token=token)
-    state["posted"][item["id"]] = {"media_id": p["id"], "at": now.astimezone(KST).isoformat(timespec="minutes"), "user": me.get("username")}
+    state["posted"][item["id"]] = {"media_id": p["id"], "at": now.astimezone(KST).isoformat(timespec="minutes"), "user": uname}
     save(STATE, state)
-    print(f"올림: {item['id']} → @{me.get('username')} (media {p['id']})")
+    print(f"올림: {item['id']} → @{uname} (media {p['id']})")
 
 
 if __name__ == "__main__":
