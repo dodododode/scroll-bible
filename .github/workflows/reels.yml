@@ -14,6 +14,11 @@ on:
     - cron: "41 12 * * *"
     - cron: "17 */2 * * *"
   workflow_dispatch:
+    inputs:
+      comments_dry_run:
+        description: "댓글 답글을 실제로 달지 않고 기록만"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,15 +39,24 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: python3 scripts/post_reels.py
+      - name: 댓글에 말씀 답글 달기
+        if: always()
+        continue-on-error: true  # 댓글 쪽 문제로 릴스 올리기가 실패로 표시되지 않게
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          COMMENTS_DRY_RUN: ${{ inputs.comments_dry_run && '1' || '' }}
+        run: python3 scripts/reply_comments.py
       - name: 기록 저장
         if: always()
         run: |
           git config user.name "reels-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reels/state.json
+          if [ -f reels/comments_state.json ]; then git add reels/comments_state.json; fi
           if [ -f reels/token.enc ]; then git add reels/token.enc; fi
           if ! git diff --cached --quiet; then
-            git commit -m "reels: 올린 기록/토큰 갱신 [skip ci]"
+            git commit -m "reels: 올린 기록/댓글 답글 기록 [skip ci]"
             git pull --rebase --autostash && git push
           fi
       - name: 실패하면 알림(이슈) 남기기
