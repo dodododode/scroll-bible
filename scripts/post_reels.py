@@ -16,6 +16,7 @@ PAGES = "https://dodododode.github.io/scroll-bible/"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHED, STATE, ENC = (os.path.join(ROOT, "reels", n) for n in ("schedule.json", "state.json", "token.enc"))
 KST = timezone(timedelta(hours=9))
+WAIT_LIMIT = timedelta(minutes=45)  # 예정 시간 45분 전 안에 돌면 기다렸다가 올림
 LATE_LIMIT = timedelta(hours=10)  # 10시간 넘게 밀린 건 자동으로 안 올림 (사람이 확인)
 
 
@@ -146,9 +147,20 @@ def main():
     due = [s for s in sched if s["id"] not in state["posted"] and s["id"] not in skipped and datetime.fromisoformat(s["at"]) <= now]
     due.sort(key=lambda s: s["at"])
     if not due:
-        save(STATE, state)
-        print("지금 올릴 릴스 없음")
-        return
+        # GitHub 예약 실행은 자주 건너뛰어서, 예정 시간 45분 전 안에 돌았으면 그 시간까지 기다렸다가 올림
+        soon = sorted((datetime.fromisoformat(s["at"]), s) for s in sched
+                      if s["id"] not in state["posted"] and s["id"] not in skipped
+                      and timedelta(0) < datetime.fromisoformat(s["at"]) - now <= WAIT_LIMIT)
+        if not soon:
+            save(STATE, state)
+            print("지금 올릴 릴스 없음")
+            return
+        at, nxt = soon[0]
+        wait = (at - datetime.now(timezone.utc)).total_seconds() + 30
+        print(f"{nxt['id']} 예정 시간까지 {int(wait // 60)}분 기다림")
+        time.sleep(max(0, wait))
+        now = datetime.now(timezone.utc)
+        due = [nxt]
     item = due[0]
     if now - datetime.fromisoformat(item["at"]) > LATE_LIMIT:
         state.setdefault("skipped", {})[item["id"]] = now.isoformat(timespec="seconds")

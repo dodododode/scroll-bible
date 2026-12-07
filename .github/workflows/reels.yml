@@ -4,10 +4,14 @@ on:
   schedule:
     # 게시 시간(아침 7시=22:00 UTC, 밤 9시=12:00 UTC) 앞뒤로 집중 실행 + 2시간마다 예비 실행
     # (15분마다 설정했더니 GitHub가 16시간 동안 2번만 실행해 줌)
+    - cron: "20 21 * * *"
+    - cron: "37 21 * * *"
     - cron: "52 21 * * *"
     - cron: "7 22 * * *"
     - cron: "23 22 * * *"
     - cron: "41 22 * * *"
+    - cron: "20 11 * * *"
+    - cron: "37 11 * * *"
     - cron: "52 11 * * *"
     - cron: "7 12 * * *"
     - cron: "23 12 * * *"
@@ -31,7 +35,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - name: 올릴 차례인 릴스 올리기
