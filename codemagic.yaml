@@ -14,7 +14,8 @@ workflows:
         XCODE_PROJECT: app/ios/App/App.xcodeproj
         XCODE_SCHEME: App
       node: 24
-      xcode: latest
+      # latest(최신) 기계는 대기가 길어서 버전을 고정
+      xcode: 26.6
     scripts:
       - name: Copy web files into the app
         script: |
