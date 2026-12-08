@@ -36,3 +36,7 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: false
+        # 빌드가 끝나면 바로 앱스토어 심사에 제출, 승인되면 자동 출시
+        submit_to_app_store: true
+        release_type: AFTER_APPROVAL
+        cancel_previous_submissions: true
