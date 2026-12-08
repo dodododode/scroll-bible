@@ -283,7 +283,7 @@ saveBtn.onclick=()=>{if(!cur.v){toast("구절 화면에서 눌러주세요");ret
   saveBtn.classList.remove("pop","unpop");void saveBtn.offsetWidth;saveBtn.classList.add(was?"unpop":"pop");if(!was&&navigator.vibrate)try{navigator.vibrate(10)}catch(e){}};
 saveBtn.addEventListener("animationend",()=>saveBtn.classList.remove("pop","unpop"));
 const copyText=async()=>{const s=cur.v?`${text(cur.b,cur.c,cur.v)}\n— ${ref(cur.b,cur.c,cur.v)} (개역한글)`:`${BIBLE[cur.b].n}: ${INTRO[cur.b]}`;
-  try{await navigator.clipboard.writeText(s);toast("복사했어요")}catch(e){toast("복사에 실패했어요")}};
+  toast(await clip(s)?"복사했어요":"복사에 실패했어요")};
 
 // ── 공유 이미지 (인스타 4:5) ──
 // 카드 스타일: [바탕, 글씨, 포인트, 이름, 꾸미기 함수(편지지), 손글씨 여부]
@@ -396,7 +396,7 @@ async function shareSheet(){
   // 창이 다 올라온 뒤에 이미지를 그려서, 올라오는 동안 버벅이지 않게 함
   await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?0:300));
   await render();
-  $("shtxt").onclick=async()=>{try{await navigator.clipboard.writeText(shareText());toast("복사했어요")}catch(e){toast("복사에 실패했어요")}};
+  $("shtxt").onclick=async()=>toast(await clip(shareText())?"복사했어요":"복사에 실패했어요");
   $("shgo").onclick=async()=>{
     clearTimeout(tm);await render();const f=new File([blob],"verse.png",{type:"image/png"});
     try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:shareText()});return}}catch(e){if(e&&e.name==="AbortError")return}
@@ -404,6 +404,12 @@ async function shareSheet(){
   };
 }
 $("copy").onclick=shareSheet;
+// 복사: 스토어 앱(웹뷰)에서 clipboard가 막히면 옛 방식으로 한 번 더 시도
+async function clip(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  try{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand("copy");a.remove();return ok}catch(e){return false}
+}
+
 
 // ── 글씨 크기 ──
 const FS=[.85,1,1.15,1.3,1.5];let fsI=store.get("fs",1);
@@ -517,7 +523,7 @@ function showFeedback(){
   const href=`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("[스크롤 성경] 건의·문의")}&body=${encodeURIComponent(body)}`;
   open(`<h2>건의·문의하기</h2><p class="fbp">불편한 점, 바라는 기능, 틀린 글자 등 무엇이든 편하게 보내주세요. 하나하나 읽고 앱을 고쳐 갈게요.</p><a class="fbgo" id="fbgo">메일 보내기</a><p class="fbalt">메일 앱이 안 열리면 이 주소로 보내주세요<br><b id="fbmail"></b><button id="fbcp">주소 복사</button></p>`);
   $("fbgo").href=href;$("fbmail").textContent=FEEDBACK_EMAIL;
-  $("fbcp").onclick=async()=>{try{await navigator.clipboard.writeText(FEEDBACK_EMAIL);toast("주소를 복사했어요")}catch(e){toast("복사에 실패했어요")}};
+  $("fbcp").onclick=async()=>toast(await clip(FEEDBACK_EMAIL)?"주소를 복사했어요":"복사에 실패했어요");
 }
 function showChapters(b){
   const n=BIBLE[b].c.length;
