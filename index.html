@@ -107,10 +107,15 @@
   #toast{color:#fff;position:fixed;left:50%;bottom:100px;transform:translate(-50%,6px);background:rgba(20,20,24,.85);padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .13s ease-in,transform .13s ease-in;z-index:40;pointer-events:none;white-space:nowrap}
   #toast.show{opacity:1;transform:translate(-50%,0);transition:opacity .18s ease-out,transform .18s ease-out}
   /* 아래에서 올라오는 창: 배경은 서서히 어두워지고 창은 아래에서 올라옴, 닫을 땐 반대로 더 빠르게 */
-  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .19s ease-in,visibility 0s .2s}
-  .sheet.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease-out,visibility 0s}
-  .sheet .panel{transform:translateY(100%);transition:transform .2s cubic-bezier(.4,0,1,1)}
-  .sheet.open .panel{transform:translateY(0);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease-in .02s,visibility 0s .3s}
+  .sheet.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .34s ease-out,visibility 0s}
+  .sheet .panel{transform:translateY(100%);transition:transform .28s cubic-bezier(.4,0,.8,.3)}
+  .sheet.open .panel{transform:translateY(0);transition:transform .46s cubic-bezier(.22,1,.36,1)}
+  /* 창 안 내용이 바뀔 때: 높이는 스르르 늘고 줄며, 새 내용은 살짝 떠오르듯 나타남 */
+  .pin.fade,#mform.fade{animation:pinin .26s ease-out}
+  @keyframes pinin{from{opacity:0;transform:translateY(5px)}}
+  .tabs button,.styles button,.mlist button,.row2 button,.grid button,.exs button{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease}
+  .fsrow .dots i{transition:width .2s ease,height .2s ease,background-color .2s ease}
   .panel{width:100%;max-width:720px;margin:0 auto;max-height:82dvh;overflow:auto;background:var(--sheet);color:var(--ink);border-radius:20px 20px 0 0;padding:10px 22px max(env(safe-area-inset-bottom),22px)}
   .grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
   .panel h2{font-size:16px;font-weight:500;margin-bottom:14px}
@@ -185,7 +190,7 @@
   .skp .sk{height:14px} .skp .sk:nth-child(2){width:94%} .skp .sk:nth-child(3){width:70%}
   .skp.x .sk{height:44px;border-radius:10px;width:100%}
   #load .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
-  @media (prefers-reduced-motion:reduce){html,body,#toast,#toast.show,#prog i,#load .bar i{transition:none}.sk::after{animation:none;display:none}.btn svg,.btn.pop svg,.btn.unpop svg{transition:none;animation:none;transform:none}.sheet,.sheet.open,.sheet .panel,.sheet.open .panel{transition:none}.intro>*,.intro.seen>*{opacity:1;transform:none;transition:none}#load .splash,#tour .cap.in,#tour .up svg{animation:none}#tour .hole{transition:none}}
+  @media (prefers-reduced-motion:reduce){html,body,#toast,#toast.show,#prog i,#load .bar i{transition:none}.sk::after{animation:none;display:none}.btn svg,.btn.pop svg,.btn.unpop svg{transition:none;animation:none;transform:none}.sheet,.sheet.open,.sheet .panel,.sheet.open .panel{transition:none}.pin.fade,#mform.fade{animation:none}.intro>*,.intro.seen>*{opacity:1;transform:none;transition:none}#load .splash,#tour .cap.in,#tour .up svg{animation:none}#tour .hole{transition:none}}
 </style>
 </head>
 <body>
@@ -297,7 +302,13 @@ function refresh(){
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),1600)}
 const close=()=>sheet.classList.remove("open");
 sheet.onclick=e=>{if(e.target===sheet)close()};
-const open=html=>{panel.innerHTML=`<div class="grab"></div><button class="close" aria-label="닫기">×</button>`+html;panel.querySelector(".close").onclick=close;sheet.classList.add("open");panel.scrollTop=0};
+const calm=matchMedia("(prefers-reduced-motion: reduce)");
+let lastPH=0,phAnim=null;
+const ro=new ResizeObserver(()=>{const h=panel.offsetHeight;if(sheet.classList.contains("open")&&lastPH&&Math.abs(h-lastPH)>2&&!calm.matches){if(phAnim)phAnim.cancel();phAnim=panel.animate([{height:lastPH+"px"},{height:h+"px"}],{duration:300,easing:"cubic-bezier(.2,.8,.2,1)"})}lastPH=h});
+const open=html=>{const was=sheet.classList.contains("open");if(!was)lastPH=0;
+  panel.innerHTML=`<div class="pin${was?" fade":""}"><div class="grab"></div><button class="close" aria-label="닫기">×</button>${html}</div>`;
+  ro.disconnect();ro.observe(panel.firstChild);
+  panel.querySelector(".close").onclick=close;sheet.classList.add("open");panel.scrollTop=0};
 
 saveBtn.onclick=()=>{if(!cur.v){toast("구절 화면에서 눌러주세요");return}
   const k=key(cur.b,cur.c,cur.v);const was=saved.has(k);if(was){saved.delete(k);toast("저장 취소")}else{saved.add(k);toast("저장했어요")}store.set("saved2",[...saved]);refresh();
@@ -411,7 +422,7 @@ async function shareSheet(){
     const ex=document.createElement("div");ex.className="exs";
     M.ex.forEach(t=>{const c=document.createElement("button");c.textContent=t;c.onclick=()=>{shIn.msg=t;ta.value=t;render()};ex.appendChild(c)});f.appendChild(ex);
   };
-  MODES.forEach((M,i)=>{const b=document.createElement("button");b.textContent=M.name;b.onclick=()=>{shMode=i;form();render()};tabs.appendChild(b)});
+  MODES.forEach((M,i)=>{const b=document.createElement("button");b.textContent=M.name;b.onclick=()=>{shMode=i;form();const mf=$("mform");mf.classList.remove("fade");void mf.offsetWidth;mf.classList.add("fade");render()};tabs.appendChild(b)});
   form();
   const box=$("sty");CARDSTY.forEach(([bg,ink,acc,name,deco],i)=>{const b=document.createElement("button");b.style.background=bg;b.style.color=ink;b.textContent=name;if(deco)b.style.backgroundImage=`linear-gradient(135deg,transparent 70%,${acc}55 70%)`;b.setAttribute("aria-label",name);if(i===shSty)b.className="on";b.onclick=()=>{shSty=i;box.querySelectorAll("button").forEach((y,j)=>y.classList.toggle("on",j===i));render()};box.appendChild(b)});
   // 창이 다 올라온 뒤에 이미지를 그려서, 올라오는 동안 버벅이지 않게 함
