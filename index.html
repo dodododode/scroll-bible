@@ -107,10 +107,15 @@
   #toast{color:#fff;position:fixed;left:50%;bottom:100px;transform:translate(-50%,6px);background:rgba(20,20,24,.85);padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .13s ease-in,transform .13s ease-in;z-index:40;pointer-events:none;white-space:nowrap}
   #toast.show{opacity:1;transform:translate(-50%,0);transition:opacity .18s ease-out,transform .18s ease-out}
   /* 아래에서 올라오는 창: 배경은 서서히 어두워지고 창은 아래에서 올라옴, 닫을 땐 반대로 더 빠르게 */
-  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .19s ease-in,visibility 0s .2s}
-  .sheet.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease-out,visibility 0s}
-  .sheet .panel{transform:translateY(100%);transition:transform .2s cubic-bezier(.4,0,1,1)}
-  .sheet.open .panel{transform:translateY(0);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease-in .02s,visibility 0s .3s}
+  .sheet.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .34s ease-out,visibility 0s}
+  .sheet .panel{transform:translateY(100%);transition:transform .28s cubic-bezier(.4,0,.8,.3)}
+  .sheet.open .panel{transform:translateY(0);transition:transform .46s cubic-bezier(.22,1,.36,1)}
+  /* 창 안 내용이 바뀔 때: 높이는 스르르 늘고 줄며, 새 내용은 살짝 떠오르듯 나타남 */
+  .pin.fade,#mform.fade{animation:pinin .26s ease-out}
+  @keyframes pinin{from{opacity:0;transform:translateY(5px)}}
+  .tabs button,.styles button,.mlist button,.row2 button,.grid button,.exs button{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease}
+  .fsrow .dots i{transition:width .2s ease,height .2s ease,background-color .2s ease}
   .panel{width:100%;max-width:720px;margin:0 auto;max-height:82dvh;overflow:auto;background:var(--sheet);color:var(--ink);border-radius:20px 20px 0 0;padding:10px 22px max(env(safe-area-inset-bottom),22px)}
   .grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
   .panel h2{font-size:16px;font-weight:500;margin-bottom:14px}
@@ -153,22 +158,43 @@
   .sk{position:relative;overflow:hidden;background:var(--chip);border-radius:8px}
   .sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--sheet) 55%,transparent),transparent);transform:translateX(-100%);animation:sk 1.4s ease-in-out infinite}
   @keyframes sk{to{transform:translateX(100%)}}
-  #load .skc{width:min(78vw,520px);display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:-6vh}
-  #load .skc .sk{height:20px;width:100%}
-  #load .skc .r{height:12px;width:90px;margin-bottom:12px}
-  #load .skc .s2{width:92%} #load .skc .s3{width:84%} #load .skc .s4{width:58%}
-  #load .skb{position:absolute;left:0;right:0;bottom:max(env(safe-area-inset-bottom),14px);display:flex;justify-content:center;gap:22px}
-  #load .skb .sk{width:26px;height:26px;border-radius:50%}
   #load .lm{position:absolute;left:0;right:0;bottom:calc(max(env(safe-area-inset-bottom),14px) + 46px);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px}
+  /* 시작 화면: 앱 이름만 조용히 떠올랐다가 사라짐 */
+  #load .splash{display:flex;flex-direction:column;align-items:center;margin-top:-8vh;animation:spl .7s ease-out both}
+  #load .splash hr{width:28px;border:0;border-top:1.5px solid var(--acc);margin-bottom:22px}
+  #load .splash b{font:600 clamp(34px,10vw,44px)/1.2 "Noto Serif KR",serif;color:var(--ink);letter-spacing:.02em}
+  #load .splash p{margin-top:12px;font-size:14px;color:var(--sub);letter-spacing:.12em}
+  #load.out{opacity:0;transition:opacity .35s ease-out;pointer-events:none}
+  @keyframes spl{from{opacity:0;transform:translateY(8px)}}
+  /* 처음 사용법 안내: 화면을 어둡게 하고 한 곳씩 밝혀 설명, 아무 데나 누르거나 넘기면 다음 */
+  #tour{position:fixed;inset:0;z-index:45;touch-action:none;cursor:pointer;opacity:0;transition:opacity .25s ease-out;user-select:none;-webkit-user-select:none}
+  #tour.on{opacity:1} #tour.bye{opacity:0;transition:opacity .25s ease-in}
+  #tour .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 200vmax rgba(12,11,15,.66);transition:left .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  #tour .hole::after{content:"";position:absolute;inset:-3px;border-radius:16px;border:1.5px solid rgba(255,255,255,.8)}
+  #tour .hole.none::after{display:none}
+  #tour .cap{position:fixed;left:20px;right:20px;max-width:420px;margin:0 auto;background:var(--sheet);color:var(--ink);border-radius:18px;padding:18px 20px 14px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+  #tour .cap.in{animation:capin .28s ease-out}
+  @keyframes capin{from{opacity:0;transform:translateY(6px)}}
+  #tour .cap h3{font:600 20px/1.4 "Noto Serif KR",serif;margin-bottom:6px}
+  #tour .cap p{font-size:15px;line-height:1.65;word-break:keep-all}
+  #tour .ft{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;color:var(--sub)}
+  #tour .ft button{border:0;background:none;color:var(--sub);font:400 13px "Noto Sans KR",sans-serif;padding:8px 10px 8px 0;cursor:pointer}
+  #tour .ft b{color:var(--acc);font-weight:500}
+  #tour .dots{display:flex;gap:5px;justify-content:center;margin-top:14px}
+  #tour .dots i{width:5px;height:5px;border-radius:50%;background:var(--line)} #tour .dots i.on{background:var(--acc)}
+  #tour .up{color:var(--acc);height:34px;overflow:hidden;margin:-4px 0 6px}
+  #tour .up svg{display:block;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:upmv 1.5s ease-in-out infinite}
+  @keyframes upmv{0%{transform:translateY(10px);opacity:0}35%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
+  .again{display:block;border:0;background:none;color:var(--sub);font:400 13px "Noto Sans KR",sans-serif;text-decoration:underline;text-underline-offset:3px;margin-top:14px;padding:4px 0;cursor:pointer}
   .skp{display:flex;flex-direction:column;gap:9px;padding:4px 0}
   .skp .sk{height:14px} .skp .sk:nth-child(2){width:94%} .skp .sk:nth-child(3){width:70%}
   .skp.x .sk{height:44px;border-radius:10px;width:100%}
   #load .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
-  @media (prefers-reduced-motion:reduce){html,body,#toast,#toast.show,#prog i,#load .bar i{transition:none}.sk::after{animation:none;display:none}.btn svg,.btn.pop svg,.btn.unpop svg{transition:none;animation:none;transform:none}.sheet,.sheet.open,.sheet .panel,.sheet.open .panel{transition:none}.intro>*,.intro.seen>*{opacity:1;transform:none;transition:none}}
+  @media (prefers-reduced-motion:reduce){html,body,#toast,#toast.show,#prog i,#load .bar i{transition:none}.sk::after{animation:none;display:none}.btn svg,.btn.pop svg,.btn.unpop svg{transition:none;animation:none;transform:none}.sheet,.sheet.open,.sheet .panel,.sheet.open .panel{transition:none}.pin.fade,#mform.fade{animation:none}.intro>*,.intro.seen>*{opacity:1;transform:none;transition:none}#load .splash,#tour .cap.in,#tour .up svg{animation:none}#tour .hole{transition:none}}
 </style>
 </head>
 <body>
-<div id="load" aria-busy="true"><div class="skc" aria-hidden="true"><div class="sk r"></div><div class="sk"></div><div class="sk s2"></div><div class="sk s3"></div><div class="sk s4"></div></div><div class="lm"><div class="bar"><i id="lbar"></i></div><span id="lmsg">성경 66권을 불러오는 중…</span></div><div class="skb" aria-hidden="true"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
+<div id="load" aria-busy="true"><div class="splash"><hr><b>스크롤 성경</b><p>위로 넘기며 읽는 말씀</p></div><div class="lm"><div class="bar"><i id="lbar"></i></div><span id="lmsg">성경 66권을 불러오는 중…</span></div></div>
 <div id="top"><div class="row"><span class="name">스크롤 성경</span><div class="rt"><button class="tb" id="mus" aria-label="배경 소리"><svg viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button><button class="tb" id="srch" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="tb aa" id="fsb" aria-label="글씨 크기">가</button><button id="pos" aria-label="책·장 이동"></button></div></div><div id="prog"><i></i></div></div>
 <div id="feed"></div>
 <div id="side">
@@ -276,7 +302,13 @@ function refresh(){
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),1600)}
 const close=()=>sheet.classList.remove("open");
 sheet.onclick=e=>{if(e.target===sheet)close()};
-const open=html=>{panel.innerHTML=`<div class="grab"></div><button class="close" aria-label="닫기">×</button>`+html;panel.querySelector(".close").onclick=close;sheet.classList.add("open");panel.scrollTop=0};
+const calm=matchMedia("(prefers-reduced-motion: reduce)");
+let lastPH=0,phAnim=null;
+const ro=new ResizeObserver(()=>{const h=panel.offsetHeight;if(sheet.classList.contains("open")&&lastPH&&Math.abs(h-lastPH)>2&&!calm.matches){if(phAnim)phAnim.cancel();phAnim=panel.animate([{height:lastPH+"px"},{height:h+"px"}],{duration:300,easing:"cubic-bezier(.2,.8,.2,1)"})}lastPH=h});
+const open=html=>{const was=sheet.classList.contains("open");if(!was)lastPH=0;
+  panel.innerHTML=`<div class="pin${was?" fade":""}"><div class="grab"></div><button class="close" aria-label="닫기">×</button>${html}</div>`;
+  ro.disconnect();ro.observe(panel.firstChild);
+  panel.querySelector(".close").onclick=close;sheet.classList.add("open");panel.scrollTop=0};
 
 saveBtn.onclick=()=>{if(!cur.v){toast("구절 화면에서 눌러주세요");return}
   const k=key(cur.b,cur.c,cur.v);const was=saved.has(k);if(was){saved.delete(k);toast("저장 취소")}else{saved.add(k);toast("저장했어요")}store.set("saved2",[...saved]);refresh();
@@ -390,7 +422,7 @@ async function shareSheet(){
     const ex=document.createElement("div");ex.className="exs";
     M.ex.forEach(t=>{const c=document.createElement("button");c.textContent=t;c.onclick=()=>{shIn.msg=t;ta.value=t;render()};ex.appendChild(c)});f.appendChild(ex);
   };
-  MODES.forEach((M,i)=>{const b=document.createElement("button");b.textContent=M.name;b.onclick=()=>{shMode=i;form();render()};tabs.appendChild(b)});
+  MODES.forEach((M,i)=>{const b=document.createElement("button");b.textContent=M.name;b.onclick=()=>{shMode=i;form();const mf=$("mform");mf.classList.remove("fade");void mf.offsetWidth;mf.classList.add("fade");render()};tabs.appendChild(b)});
   form();
   const box=$("sty");CARDSTY.forEach(([bg,ink,acc,name,deco],i)=>{const b=document.createElement("button");b.style.background=bg;b.style.color=ink;b.textContent=name;if(deco)b.style.backgroundImage=`linear-gradient(135deg,transparent 70%,${acc}55 70%)`;b.setAttribute("aria-label",name);if(i===shSty)b.className="on";b.onclick=()=>{shSty=i;box.querySelectorAll("button").forEach((y,j)=>y.classList.toggle("on",j===i));render()};box.appendChild(b)});
   // 창이 다 올라온 뒤에 이미지를 그려서, 올라오는 동안 버벅이지 않게 함
@@ -501,7 +533,7 @@ let navTab=0;
 function showBooks(){
   navTab=cur.b>=39?1:0;
   const draw=()=>{
-    open(`<h2>어디를 읽을까요?</h2><div class="tabs"><button data-t="0" class="${navTab?"":"on"}">구약 39권</button><button data-t="1" class="${navTab?"on":""}">신약 27권</button></div><div id="books"></div><button class="fbrow" id="fbopen"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg><span>건의·문의하기<small>불편한 점이나 바라는 기능을 알려주세요</small></span></button><p class="credit">본문: 성경전서 개역한글판 · 대한성서공회</p>`);
+    open(`<h2>어디를 읽을까요?</h2><div class="tabs"><button data-t="0" class="${navTab?"":"on"}">구약 39권</button><button data-t="1" class="${navTab?"on":""}">신약 27권</button></div><div id="books"></div><button class="fbrow" id="fbopen"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg><span>건의·문의하기<small>불편한 점이나 바라는 기능을 알려주세요</small></span></button><button class="again" id="tagain">사용법 다시 보기</button><p class="credit">본문: 성경전서 개역한글판 · 대한성서공회</p>`);
     const box=$("books");
     GROUPS.filter(([a])=>navTab?a>=39:a<39).forEach(([a,z,name,col])=>{
       const h=document.createElement("div");h.className="grp";h.innerHTML="<i></i><span></span>";h.querySelector("i").style.background=col;h.querySelector("span").textContent=name;box.appendChild(h);
@@ -510,6 +542,7 @@ function showBooks(){
     });
     panel.querySelectorAll(".tabs button").forEach(t=>t.onclick=()=>{navTab=+t.dataset.t;draw()});
     $("fbopen").onclick=showFeedback;
+    $("tagain").onclick=()=>{close();setTimeout(tour,320)};
   };
   draw();
 }
@@ -537,6 +570,51 @@ function showChapters(b){
 $("nav").onclick=showBooks;pos.onclick=showBooks;
 window.addEventListener("resize",()=>{feed.querySelectorAll(".verse,.intro p").forEach(balance);const el=findCard(cur.b,cur.c,cur.v);if(el)feed.scrollTop=el.offsetTop});
 
+// 처음 사용법 안내 (한 번만, 이동 창에서 다시 보기 가능)
+const TOUR=[
+  [null,"위로 넘겨 읽어요","화면을 위로 넘기면 다음 구절이 나와요. 장이 끝나면 다음 장으로 이어져요."],
+  ["mus","배경 소리","잔잔한 피아노나 빗소리를 들으며 읽을 수 있어요."],
+  ["srch","검색","단어로 찾거나 ‘요3:16’처럼 쓰면 그 구절로 바로 가요."],
+  ["fsb","글씨 크기","눈이 편하도록 글씨를 크게, 작게 바꿔요."],
+  ["pos","지금 읽는 곳","누르면 다른 책과 장으로 바로 갈 수 있어요."],
+  ["prog","읽은 만큼","이 선은 지금 장을 얼마나 읽었는지 보여줘요."],
+  ["save","저장","마음에 남는 구절을 하트로 저장해요."],
+  ["study","풀이","쉬운 말 풀이와 관련 구절을 봐요. 구절을 눌러도 열려요."],
+  ["copy","공유","구절을 편지, 기도 제목, 묵상 나눔 카드로 만들어 보내요."],
+  ["list","목록","저장한 구절을 모아 볼 수 있어요."],
+  ["nav","이동","성경 66권 중에서 골라 읽어요. 이 안내도 여기서 다시 볼 수 있어요."]];
+function tour(){
+  if($("tour"))return;
+  const T=document.createElement("div");T.id="tour";T.setAttribute("role","dialog");T.setAttribute("aria-label","사용법 안내");
+  T.innerHTML=`<div class="hole"></div><div class="cap"><div class="up" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></svg></div><h3></h3><p></p><div class="dots"></div><div class="ft"><button type="button" class="sk">건너뛰기</button><span></span></div></div>`;
+  document.body.appendChild(T);
+  const hole=T.querySelector(".hole"),cap=T.querySelector(".cap"),up=T.querySelector(".up");
+  T.querySelector(".dots").innerHTML=TOUR.map(()=>"<i></i>").join("");
+  let i=-1,done=false;
+  const end=()=>{if(done)return;done=true;store.set("tour1",1);removeEventListener("keydown",key);removeEventListener("resize",place);T.classList.add("bye");setTimeout(()=>T.remove(),280)};
+  const place=()=>{
+    const [id]=TOUR[i],el=id&&$(id),W=innerWidth,H=innerHeight;
+    if(el){const r=el.getBoundingClientRect(),p=id==="prog"?8:4;
+      Object.assign(hole.style,{left:r.left-p+"px",top:r.top-p+"px",width:r.width+p*2+"px",height:r.height+p*2+"px"});hole.classList.remove("none");
+      if(r.top+r.height/2<H/2){cap.style.top=r.bottom+p+16+"px";cap.style.bottom="auto"}else{cap.style.bottom=H-r.top+p+16+"px";cap.style.top="auto"}
+    }else{Object.assign(hole.style,{left:W/2+"px",top:H/2+"px",width:"0px",height:"0px"});hole.classList.add("none");cap.style.top="auto";cap.style.bottom="calc(max(env(safe-area-inset-bottom),20px) + 40px)"}
+    up.style.display=el?"none":"block";
+  };
+  const show=n=>{
+    if(n>=TOUR.length){end();return}
+    i=n;const [,h,t]=TOUR[i];cap.querySelector("h3").textContent=h;cap.querySelector("p").textContent=t;
+    cap.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===i));
+    cap.querySelector(".ft span").innerHTML=i===TOUR.length-1?"<b>눌러서 시작하기</b>":`${i+1} / ${TOUR.length} · 눌러서 다음 ›`;
+    cap.classList.remove("in");void cap.offsetWidth;cap.classList.add("in");place();
+  };
+  const key=e=>{if(e.key==="Escape")end();else if(["Enter"," ","ArrowDown","ArrowRight","ArrowUp"].includes(e.key)){e.preventDefault();show(i+1)}};
+  T.addEventListener("pointerup",e=>{e.preventDefault();if(e.target.closest(".sk"))end();else show(i+1)});
+  T.addEventListener("touchmove",e=>e.preventDefault(),{passive:false});
+  T.addEventListener("wheel",e=>e.preventDefault(),{passive:false});
+  addEventListener("keydown",key);addEventListener("resize",place);
+  show(0);requestAnimationFrame(()=>T.classList.add("on"));
+}
+const T0=performance.now();
 async function load(){
   const r=await fetch("bible.json");if(!r.ok)throw new Error(r.status);
   const total=+r.headers.get("Content-Length")||4500000,rd=r.body.getReader(),parts=[];let got=0;
@@ -545,8 +623,9 @@ async function load(){
   return JSON.parse(new TextDecoder().decode(buf));
 }
 load().then(data=>{
-  BIBLE=data;$("load").remove();
-  const l=store.get("last2",null);
+  BIBLE=data;
+  const l=store.get("last2",null),first=!l&&!store.get("tour1",0);
+  setTimeout(()=>{const L=$("load");L.classList.add("out");setTimeout(()=>{L.remove();if(first)tour()},360)},Math.max(0,900-(performance.now()-T0)));
   if(l&&BIBLE[l[0]]&&BIBLE[l[0]].c[l[1]-1]&&(l[2]===0||BIBLE[l[0]].c[l[1]-1][l[2]-1]!==undefined))goTo(l[0],l[1],l[2],l[2]?"이어서 읽어요 · "+ref(l[0],l[1],l[2]):null);
   else goTo(0,1,0);
   if(document.fonts)document.fonts.ready.then(()=>{feed.querySelectorAll(".verse,.intro p").forEach(balance);const el=findCard(cur.b,cur.c,cur.v);if(el)feed.scrollTop=el.offsetTop});
