@@ -38,6 +38,10 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 최신 기록으로 맞추기 (앞 실행이 기다리는 동안 저장한 기록 반영)
+        run: git pull --ff-only origin main
       - name: 올릴 차례인 릴스 올리기
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
@@ -61,7 +65,7 @@ jobs:
           if [ -f reels/token.enc ]; then git add reels/token.enc; fi
           if ! git diff --cached --quiet; then
             git commit -m "reels: 올린 기록/댓글 답글 기록 [skip ci]"
-            git pull --rebase --autostash && git push
+            git pull --rebase --autostash -X theirs origin main && git push
           fi
       - name: 실패하면 알림(이슈) 남기기
         if: failure()
