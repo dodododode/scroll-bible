@@ -1,6 +1,8 @@
 name: 릴스 성과 가져오기
 
 on:
+  push:
+    branches: [claude/project-thread-6itdqe]  # 병합 전 시험 실행용 (병합 전에 지움)
   workflow_dispatch:
   schedule:
     - cron: "30 0 * * 1"  # 매주 월요일 오전 9:30(서울)
@@ -19,13 +21,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event_name == 'push' && github.ref || 'main' }}
       - name: 성과 가져오기
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: python3 scripts/reels_insights.py
       - name: 기록 저장
+        if: github.event_name != 'push'
         run: |
           git config user.name "reels-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
