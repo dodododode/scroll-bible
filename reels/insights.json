@@ -1,0 +1,190 @@
+{
+  "account": {
+    "username": "scroll.bible.kr",
+    "followers": 138,
+    "following": 494,
+    "posts": 15
+  },
+  "daily": {
+    "2026-12-14": {
+      "followers": 138,
+      "posts": 15,
+      "at": "2026-12-14T12:34:53.076Z"
+    }
+  },
+  "media": {
+    "w1-07": {
+      "media_id": "17919653454517818",
+      "posted_at": "2026-12-07T07:16+09:00",
+      "at": "2026-12-14T12:34:53.076Z"
+    },
+    "w1-07b": {
+      "media_id": "18105899720651768",
+      "posted_at": "2026-12-07T07:27+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/Dgn7QWIB7uQ/",
+      "likes": 5,
+      "comments": 0,
+      "at": "2026-12-14T12:34:53.076Z"
+    },
+    "w2-01": {
+      "media_id": "17875925127644658",
+      "posted_at": "2026-12-08T07:38+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/DgqhVoou6iK/",
+      "likes": 6,
+      "comments": 0,
+      "at": "2026-12-14T12:34:53.076Z"
+    },
+    "w2-02": {
+      "media_id": "17958753930294486",
+      "posted_at": "2026-12-09T21:31+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/DgulaQBSytn/",
+      "likes": 5,
+      "comments": 0,
+      "at": "2026-12-14T12:34:53.076Z"
+    },
+    "w2-03": {
+      "media_id": "18118924523228246",
+      "posted_at": "2026-12-10T08:27+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/Dgvwi5Uz8PD/",
+      "likes": 6,
+      "comments": 0,
+      "at": "2026-12-14T12:34:53.076Z"
+    },
+    "w2-04": {
+      "media_id": "18113593937209650",
+      "posted_at": "2026-12-11T21:00+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/Dgzrk4oxyjm/",
+      "likes": 8,
+      "comments": 0,
+      "at": "2026-12-14T12:34:53.076Z"
+    },
+    "w2-05": {
+      "media_id": "18112876655202998",
+      "posted_at": "2026-12-12T10:30+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/Dg1IRAhBwTW/",
+      "likes": 4,
+      "comments": 0,
+      "at": "2026-12-14T12:34:53.076Z"
+    },
+    "w2-06": {
+      "media_id": "17921819406469487",
+      "posted_at": "2026-12-13T21:00+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/Dg41E_QhvRF/",
+      "likes": 2,
+      "comments": 0,
+      "at": "2026-12-14T12:34:53.076Z"
+    },
+    "w2-07": {
+      "media_id": "17982012348152169",
+      "posted_at": "2026-12-14T08:45+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/Dg6FzL9BoDp/",
+      "likes": 1,
+      "comments": 0,
+      "at": "2026-12-14T12:34:53.076Z"
+    }
+  },
+  "updated_at": "2026-12-14T12:34:53.076Z",
+  "api": "graph.facebook.com",
+  "errors": {
+    "daily": {
+      "reach": "(#10) Application does not have permission for this action",
+      "views": "(#10) Application does not have permission for this action",
+      "profile_views": "(#10) Application does not have permission for this action",
+      "profile_links_taps": "(#10) Application does not have permission for this action",
+      "accounts_engaged": "(#10) Application does not have permission for this action",
+      "follows_and_unfollows": "(#10) Application does not have permission for this action"
+    },
+    "media": {
+      "w1-07": {
+        "fields": "Unsupported get request. Object with ID '17919653454517818' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (#100)",
+        "views": "Unsupported get request. Object with ID '17919653454517818' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (#100)",
+        "reach": "Unsupported get request. Object with ID '17919653454517818' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (#100)",
+        "likes": "Unsupported get request. Object with ID '17919653454517818' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (#100)",
+        "comments": "Unsupported get request. Object with ID '17919653454517818' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (#100)",
+        "saved": "Unsupported get request. Object with ID '17919653454517818' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (#100)",
+        "shares": "Unsupported get request. Object with ID '17919653454517818' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (#100)",
+        "ig_reels_avg_watch_time": "Unsupported get request. Object with ID '17919653454517818' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (#100)"
+      },
+      "w1-07b": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "likes": "(#10) Application does not have permission for this action",
+        "comments": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "w2-01": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "likes": "(#10) Application does not have permission for this action",
+        "comments": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "w2-02": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "likes": "(#10) Application does not have permission for this action",
+        "comments": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "w2-03": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "likes": "(#10) Application does not have permission for this action",
+        "comments": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "w2-04": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "likes": "(#10) Application does not have permission for this action",
+        "comments": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "w2-05": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "likes": "(#10) Application does not have permission for this action",
+        "comments": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "w2-06": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "likes": "(#10) Application does not have permission for this action",
+        "comments": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "w2-07": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "likes": "(#10) Application does not have permission for this action",
+        "comments": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      }
+    }
+  }
+}
