@@ -125,7 +125,8 @@ def main():
     # 1) 토큰 자동 갱신 (6일마다, 60일 만료 전에 계속 연장)
     last = state.get("token_refreshed")
     if token.startswith("IG") and (not last or now - datetime.fromisoformat(last) > timedelta(days=6)):
-        r = call("GET", "https://graph.instagram.com/refresh_access_token", grant_type="ig_refresh_token", access_token=token)
+        # 새로 만든 지 24시간 안 된 토큰은 갱신이 거절됨 → 실패해도 올리기는 계속
+        r = try_call("GET", "https://graph.instagram.com/refresh_access_token", grant_type="ig_refresh_token", access_token=token)
         if r.get("access_token"):
             token = r["access_token"]
             TOKENS.append(token)
