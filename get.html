@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스크롤 성경 받기</title>
+<meta name="description" content="틱톡처럼 위로 넘겨 읽는 쉬운 성경. 개역한글 66권, 장마다 쉬운 풀이, 무료·광고 없음.">
+<meta property="og:title" content="스크롤 성경 · 넘겨 읽는 쉬운 성경">
+<meta property="og:description" content="개역한글 66권, 장마다 쉬운 풀이. 무료·광고 없음·가입 없음.">
+<meta property="og:image" content="https://dodododode.github.io/scroll-bible/icons/icon-512.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#f8f5ef;color:#2b2722;font-family:"Noto Serif KR",serif;text-align:center}
+  main{padding:32px 24px;max-width:360px}
+  img{width:96px;height:96px;border-radius:22px}
+  h1{font-size:24px;font-weight:600;margin:18px 0 6px}
+  p{margin:0 0 26px;color:#6b635a;line-height:1.6;font-family:"Noto Sans KR",sans-serif;font-size:15px}
+  a{display:block;margin:10px 0;padding:15px;border-radius:14px;background:#2b2722;color:#f8f5ef;text-decoration:none;font-family:"Noto Sans KR",sans-serif;font-size:16px}
+  a.sub{background:transparent;color:#2b2722;border:1px solid #d8d0c4}
+  small{display:block;margin-top:14px;color:#9a9188;font-family:"Noto Sans KR",sans-serif}
+</style>
+</head>
+<body>
+<main>
+  <img src="icons/icon-192.png" alt="">
+  <h1>스크롤 성경</h1>
+  <p>위로 넘겨 읽는 쉬운 성경<br>개역한글 66권 · 장마다 쉬운 풀이<br>무료 · 광고 없음 · 가입 없음</p>
+  <a id="ios" href="https://apps.apple.com/kr/app/id6841895093">아이폰에서 받기 (앱스토어)</a>
+  <a id="and" class="sub" href="./">안드로이드: 바로 읽기</a>
+  <small id="note">안드로이드 앱은 곧 나와요. 지금은 인터넷 창에서 바로 읽을 수 있어요.</small>
+</main>
+<script>
+// 안드로이드 앱이 플레이스토어에 나오면 true로 바꾸기
+const ANDROID_LIVE=false;
+const PLAY="https://play.google.com/store/apps/details?id=io.github.dodododode.scrollbible";
+if(ANDROID_LIVE){const a=document.getElementById("and");a.href=PLAY;a.textContent="안드로이드에서 받기 (플레이스토어)";document.getElementById("note").remove()}
+const ua=navigator.userAgent;
+if(/iPhone|iPad|iPod/.test(ua))location.replace(document.getElementById("ios").href);
+else if(/Android/.test(ua)&&ANDROID_LIVE)location.replace(PLAY);
+</script>
+</body>
+</html>

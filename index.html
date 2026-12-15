@@ -401,10 +401,12 @@ async function drawCard(){
   x.textAlign="center";x.globalAlpha=.5;x.fillStyle=ink;x.font=`400 24px "Noto Sans KR", sans-serif`;x.fillText("개역한글 · 스크롤 성경",W/2,deco===DECO.kraft||deco===DECO.parchment?Hh-24:Hh-70);x.globalAlpha=1;
   return new Promise(res=>cv.toBlob(res,"image/png"));
 }
+// 공유 글 끝에 앱 받는 곳을 붙여서, 받은 사람도 앱을 찾을 수 있게 함 (get.html이 아이폰/안드로이드를 알아서 보내 줌)
+const GET_LINK="https://dodododode.github.io/scroll-bible/get.html",SHARE_TAIL=`\n\n📖 스크롤 성경 · 넘겨 읽는 쉬운 성경\n${GET_LINK}`;
 const shareText=()=>{const M=MODES[shMode],t=cur.v?text(cur.b,cur.c,cur.v):INTRO[cur.b],r=cur.v?`${ref(cur.b,cur.c,cur.v)} (개역한글)`:BIBLE[cur.b].n,msg=shIn.msg.trim()||M.ph||"";
-  if(M.k==="verse")return `${t}\n— ${r}`;
-  if(M.k==="letter")return `${shIn.to.trim()?`To. ${shIn.to.trim()}\n\n`:""}${msg}\n\n"${t}"\n— ${r}${shIn.from.trim()?`\n\nFrom. ${shIn.from.trim()}`:""}`;
-  return `[${M.head}]\n${msg}\n\n"${t}"\n— ${r}`};
+  if(M.k==="verse")return `${t}\n— ${r}${SHARE_TAIL}`;
+  if(M.k==="letter")return `${shIn.to.trim()?`To. ${shIn.to.trim()}\n\n`:""}${msg}\n\n"${t}"\n— ${r}${shIn.from.trim()?`\n\nFrom. ${shIn.from.trim()}`:""}${SHARE_TAIL}`;
+  return `[${M.head}]\n${msg}\n\n"${t}"\n— ${r}${SHARE_TAIL}`};
 async function shareSheet(){
   try{document.fonts.load(`400 40px "Nanum Pen Script"`,"가나다To.From.");document.fonts.load(`400 40px "Gowun Batang"`,"가나다")}catch(e){}
   open(`<h2>구절 공유하기</h2><div class="tabs" id="mtabs"></div><div id="mform"></div><div class="styles" id="sty"></div><img class="shimg" id="shimg" alt="공유용 구절 이미지"><p class="shint" id="shh">이미지를 길게 눌러 저장하거나 공유하세요.</p><div class="row2"><button id="shtxt">글자로 복사</button><button class="pri" id="shgo">공유하기</button></div>`);
@@ -547,7 +549,7 @@ function showBooks(){
   draw();
 }
 // 건의·문의: 서버 없이 사용자 폰의 메일 앱을 열어요 (제목·앱 정보 미리 채움)
-const FEEDBACK_EMAIL="jjikol.help@gmail.com",APP_VER="1.1";
+const FEEDBACK_EMAIL="jjikol.help@gmail.com",APP_VER="1.2";
 function showFeedback(){
   const cap=window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform();
   const where=cap==="ios"?"아이폰 앱":cap==="android"?"안드로이드 앱":"웹";
@@ -569,6 +571,14 @@ function showChapters(b){
 }
 $("nav").onclick=showBooks;pos.onclick=showBooks;
 window.addEventListener("resize",()=>{feed.querySelectorAll(".verse,.intro p").forEach(balance);const el=findCard(cur.b,cur.c,cur.v);if(el)feed.scrollTop=el.offsetTop});
+
+// 별점 요청: 스토어 앱에서만, 3번째·12번째로 열었을 때 1분쯤 읽은 뒤 한 번씩 (애플·구글 기본 별점 창)
+(()=>{
+  const C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.registerPlugin))return;
+  const n=(store.get("opens",0)||0)+1;store.set("opens",n);
+  if(n!==3&&n!==12)return;
+  setTimeout(()=>{if(document.hidden||sheet.classList.contains("open")||$("tour"))return;try{C.registerPlugin("InAppReview").requestReview().catch(()=>{})}catch(e){}},60000);
+})();
 
 // 처음 사용법 안내 (한 번만, 이동 창에서 다시 보기 가능)
 const TOUR=[
