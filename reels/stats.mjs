@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const readJson = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
@@ -16,12 +17,22 @@ const outPath = path.join(dir, 'insights.json');
 const out = readJson(outPath, {});
 out.account ||= {}; out.daily ||= {}; out.media ||= {};
 
-const TOKEN = (process.env.IG_TOKEN || '').trim();
-if (!TOKEN) { console.log('IG_TOKEN 없음 → 통계 건너뜀'); process.exit(0); }
+const MASTER = (process.env.IG_TOKEN || '').trim();
+if (!MASTER) { console.log('IG_TOKEN 없음 → 통계 건너뜀'); process.exit(0); }
+// IG 토큰은 post_reels.py 가 자동 갱신해 reels/token.enc 에 암호화해 둠 (키 = IG_TOKEN) → 있으면 그걸 씀
+function savedToken() {
+  const enc = path.join(dir, 'token.enc');
+  if (!fs.existsSync(enc)) return null;
+  try {
+    return execFileSync('openssl', ['enc', '-aes-256-cbc', '-pbkdf2', '-iter', '200000', '-a', '-A', '-d', '-pass', 'env:K'],
+      { input: fs.readFileSync(enc), env: { ...process.env, K: MASTER }, stdio: ['pipe', 'pipe', 'ignore'] }).toString().trim() || null;
+  } catch { return null; }
+}
+const TOKEN = savedToken() || MASTER;
 // EAA… = 페이스북/시스템 사용자 토큰, IG… = 인스타 로그인 토큰
 const HOST = TOKEN.startsWith('IG') ? 'graph.instagram.com' : 'graph.facebook.com';
 const API = process.env.IG_API_BASE || `https://${HOST}/v23.0`;
-const hide = s => String(s).split(TOKEN).join('***');
+const hide = s => String(s).split(TOKEN).join('***').split(MASTER).join('***');
 
 async function get(p, params = {}) {
   const q = new URLSearchParams({ ...params, access_token: TOKEN });
