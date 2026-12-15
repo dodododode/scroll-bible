@@ -1,22 +1,27 @@
 {
   "account": {
     "username": "scroll.bible.kr",
-    "followers": 140,
+    "followers": 143,
     "following": 494,
-    "posts": 15
+    "posts": 16
   },
   "daily": {
     "2026-12-14": {
       "followers": 140,
       "posts": 15,
       "at": "2026-12-14T14:00:00.125Z"
+    },
+    "2026-12-15": {
+      "followers": 143,
+      "posts": 16,
+      "at": "2026-12-15T01:24:25.245Z"
     }
   },
   "media": {
     "w1-07": {
       "media_id": "17919653454517818",
       "posted_at": "2026-12-07T07:16+09:00",
-      "at": "2026-12-14T14:00:00.125Z"
+      "at": "2026-12-15T01:24:25.245Z"
     },
     "w1-07b": {
       "media_id": "18105899720651768",
@@ -25,7 +30,7 @@
       "link": "https://www.instagram.com/reel/Dgn7QWIB7uQ/",
       "likes": 5,
       "comments": 0,
-      "at": "2026-12-14T14:00:00.125Z"
+      "at": "2026-12-15T01:24:25.245Z"
     },
     "w2-01": {
       "media_id": "17875925127644658",
@@ -34,7 +39,7 @@
       "link": "https://www.instagram.com/reel/DgqhVoou6iK/",
       "likes": 6,
       "comments": 0,
-      "at": "2026-12-14T14:00:00.125Z"
+      "at": "2026-12-15T01:24:25.245Z"
     },
     "w2-02": {
       "media_id": "17958753930294486",
@@ -43,7 +48,7 @@
       "link": "https://www.instagram.com/reel/DgulaQBSytn/",
       "likes": 5,
       "comments": 0,
-      "at": "2026-12-14T14:00:00.125Z"
+      "at": "2026-12-15T01:24:25.245Z"
     },
     "w2-03": {
       "media_id": "18118924523228246",
@@ -52,7 +57,7 @@
       "link": "https://www.instagram.com/reel/Dgvwi5Uz8PD/",
       "likes": 6,
       "comments": 0,
-      "at": "2026-12-14T14:00:00.125Z"
+      "at": "2026-12-15T01:24:25.245Z"
     },
     "w2-04": {
       "media_id": "18113593937209650",
@@ -61,7 +66,7 @@
       "link": "https://www.instagram.com/reel/Dgzrk4oxyjm/",
       "likes": 8,
       "comments": 0,
-      "at": "2026-12-14T14:00:00.125Z"
+      "at": "2026-12-15T01:24:25.245Z"
     },
     "w2-05": {
       "media_id": "18112876655202998",
@@ -70,7 +75,7 @@
       "link": "https://www.instagram.com/reel/Dg1IRAhBwTW/",
       "likes": 4,
       "comments": 0,
-      "at": "2026-12-14T14:00:00.125Z"
+      "at": "2026-12-15T01:24:25.245Z"
     },
     "w2-06": {
       "media_id": "17921819406469487",
@@ -79,19 +84,28 @@
       "link": "https://www.instagram.com/reel/Dg41E_QhvRF/",
       "likes": 2,
       "comments": 0,
-      "at": "2026-12-14T14:00:00.125Z"
+      "at": "2026-12-15T01:24:25.245Z"
     },
     "w2-07": {
       "media_id": "17982012348152169",
       "posted_at": "2026-12-14T08:45+09:00",
       "type": "REELS",
       "link": "https://www.instagram.com/reel/Dg6FzL9BoDp/",
-      "likes": 2,
+      "likes": 3,
       "comments": 0,
-      "at": "2026-12-14T14:00:00.125Z"
+      "at": "2026-12-15T01:24:25.245Z"
+    },
+    "w3-01": {
+      "media_id": "18128788784472144",
+      "posted_at": "2026-12-15T10:23+09:00",
+      "type": "REELS",
+      "link": "https://www.instagram.com/reel/Dg81wlzMl5e/",
+      "likes": 0,
+      "comments": 0,
+      "at": "2026-12-15T01:24:25.245Z"
     }
   },
-  "updated_at": "2026-12-14T14:00:00.125Z",
+  "updated_at": "2026-12-15T01:24:25.245Z",
   "api": "graph.facebook.com",
   "errors": {
     "daily": {
@@ -177,6 +191,15 @@
         "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
       },
       "w2-07": {
+        "views": "(#10) Application does not have permission for this action",
+        "reach": "(#10) Application does not have permission for this action",
+        "likes": "(#10) Application does not have permission for this action",
+        "comments": "(#10) Application does not have permission for this action",
+        "saved": "(#10) Application does not have permission for this action",
+        "shares": "(#10) Application does not have permission for this action",
+        "ig_reels_avg_watch_time": "(#10) Application does not have permission for this action"
+      },
+      "w3-01": {
         "views": "(#10) Application does not have permission for this action",
         "reach": "(#10) Application does not have permission for this action",
         "likes": "(#10) Application does not have permission for this action",
