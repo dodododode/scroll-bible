@@ -1,7 +1,7 @@
 {
-  "name": "스크롤 성경",
-  "short_name": "스크롤 성경",
-  "description": "위로 넘기며 읽는 개역한글 성경",
+  "name": "성경 편지",
+  "short_name": "성경 편지",
+  "description": "매일 한 통, 쉬운 말로 쓴 말씀 편지와 개역한글 성경",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

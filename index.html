@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스크롤 성경</title>
+<title>성경 편지</title>
 <meta name="theme-color" content="#f8f5ef">
 <meta name="description" content="위로 넘기며 읽는 개역한글 성경">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="스크롤 성경">
+<meta name="apple-mobile-web-app-title" content="성경 편지">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -191,11 +191,49 @@
   .skp.x .sk{height:44px;border-radius:10px;width:100%}
   #load .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
   @media (prefers-reduced-motion:reduce){html,body,#toast,#toast.show,#prog i,#load .bar i{transition:none}.sk::after{animation:none;display:none}.btn svg,.btn.pop svg,.btn.unpop svg{transition:none;animation:none;transform:none}.sheet,.sheet.open,.sheet .panel,.sheet.open .panel{transition:none}.pin.fade,#mform.fade{animation:none}.intro>*,.intro.seen>*{opacity:1;transform:none;transition:none}#load .splash,#tour .cap.in,#tour .up svg{animation:none}#tour .hole{transition:none}}
+
+  /* ── 편지 탭: 위로 넘기는 편지 피드 + 아래 탭(편지 / 성경) ── */
+  :root{--tabh:58px;--lbg:#f8f5ef}
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--lbg:#17161b}}
+  :root[data-theme=dark]{--lbg:#17161b}
+  #side{bottom:calc(max(env(safe-area-inset-bottom),12px) + var(--tabh) + 4px)}
+  .card{padding-bottom:calc(max(env(safe-area-inset-bottom),20px) + 90px + var(--tabh))}
+  #tabs{position:fixed;left:0;right:0;bottom:0;height:calc(var(--tabh) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;background:var(--lbg);border-top:1px solid var(--line);z-index:8}
+  #tabs button{flex:1;border:0;background:none;color:var(--sub);font:400 11.5px "Noto Sans KR",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+  #tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  #tabs button.on{color:var(--ink);font-weight:500}
+  #letters{position:fixed;left:0;right:0;top:0;bottom:calc(var(--tabh) + env(safe-area-inset-bottom));background:var(--lbg);z-index:7;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;transition:opacity .22s,visibility .22s}
+  #letters::-webkit-scrollbar{display:none}
+  body.bt #letters{opacity:0;visibility:hidden;pointer-events:none}
+  #lhd{position:fixed;top:0;left:0;right:0;padding:max(env(safe-area-inset-top),12px) 20px 0;height:calc(max(env(safe-area-inset-top),12px) + 40px);text-align:center;z-index:8;pointer-events:none;font:600 16px/36px "Noto Serif KR",serif;color:var(--ink);background:linear-gradient(var(--lbg) 75%,transparent);transition:opacity .22s}
+  body.bt #lhd{opacity:0}
+  .lc{height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(max(env(safe-area-inset-top),12px) + 48px) 16px 14px;display:flex}
+  .lp{flex:1;position:relative;background:var(--sheet);border-radius:16px;box-shadow:0 6px 24px rgba(60,40,20,.08);padding:20px 22px 84px;overflow:auto;scrollbar-width:none;
+    background-image:repeating-linear-gradient(transparent 0 37px,var(--line) 37px 38px);background-position:0 96px;background-attachment:local}
+  .lp::-webkit-scrollbar{display:none}
+  .lp .tg{display:inline-block;font-size:12.5px;padding:4px 11px;border-radius:20px;background:var(--chip);color:var(--sub)}
+  .lp .dt{float:right;font-size:12px;color:var(--sub);margin-top:5px}
+  .lp h2{font:600 20px/1.4 "Noto Serif KR",serif;margin:12px 0 6px;word-break:keep-all}
+  .hand{font:400 calc(26px*var(--fs,1))/38px "Nanum Pen Script",cursive;color:var(--ink);word-break:keep-all}
+  .hand>*{opacity:0;transform:translateY(6px)}
+  .lc.seen .hand>*{opacity:1;transform:none;transition:opacity .45s ease-out,transform .45s ease-out;transition-delay:calc(var(--i)*.22s)}
+  .lv{margin:10px 0 8px;padding:13px 14px 11px;background:var(--chip);border-radius:10px;font:400 calc(16px*var(--fs,1))/1.72 "Noto Serif KR",serif;word-break:keep-all}
+  .lv small{display:block;margin-top:6px;font:400 12px "Noto Sans KR",sans-serif;color:var(--sub)}
+  .lsign{text-align:right}
+  .lb{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:8px}
+  .lb button{flex:1;height:46px;border-radius:12px;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--sheet);color:var(--ink)}
+  .lb button.go{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+  .lhint{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:12px;color:var(--sub)}
+  .lend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;color:var(--sub);font-size:15px;line-height:1.7}
+  .lend b{font:600 20px "Noto Serif KR",serif;color:var(--ink)}
+  .lend button{margin-top:8px;height:46px;padding:0 22px;border-radius:12px;border:0;background:var(--ink);color:var(--sheet);font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
+  @media (max-height:760px){.hand{font-size:calc(22px*var(--fs,1));line-height:31px}.lp{background-image:repeating-linear-gradient(transparent 0 30px,var(--line) 30px 31px);background-position:0 86px;padding:16px 18px 76px}.lp h2{font-size:18px;margin:8px 0 4px}.lv{font-size:calc(14.5px*var(--fs,1));line-height:1.65;padding:10px 12px 9px;margin:6px 0}.lb button{height:42px}.lhint{bottom:62px}.lc{padding-top:calc(max(env(safe-area-inset-top),12px) + 42px)}}
+  @media (prefers-reduced-motion:reduce){.hand>*,.lc.seen .hand>*{opacity:1;transform:none;transition:none}#letters,#lhd{transition:none}}
 </style>
 </head>
 <body>
-<div id="load" aria-busy="true"><div class="splash"><hr><b>스크롤 성경</b><p>위로 넘기며 읽는 말씀</p></div><div class="lm"><div class="bar"><i id="lbar"></i></div><span id="lmsg">성경 66권을 불러오는 중…</span></div></div>
-<div id="top"><div class="row"><span class="name">스크롤 성경</span><div class="rt"><button class="tb" id="mus" aria-label="배경 소리"><svg viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button><button class="tb" id="srch" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="tb aa" id="fsb" aria-label="글씨 크기">가</button><button id="pos" aria-label="책·장 이동"></button></div></div><div id="prog"><i></i></div></div>
+<div id="load" aria-busy="true"><div class="splash"><hr><b>성경 편지</b><p>매일 한 통, 쉬운 성경</p></div><div class="lm"><div class="bar"><i id="lbar"></i></div><span id="lmsg">성경 66권을 불러오는 중…</span></div></div>
+<div id="top"><div class="row"><span class="name">성경 편지</span><div class="rt"><button class="tb" id="mus" aria-label="배경 소리"><svg viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button><button class="tb" id="srch" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="tb aa" id="fsb" aria-label="글씨 크기">가</button><button id="pos" aria-label="책·장 이동"></button></div></div><div id="prog"><i></i></div></div>
 <div id="feed"></div>
 <div id="side">
   <button class="btn" id="save" aria-label="저장"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-8.8C1.6 8 3.4 5 6.6 5c2 0 3.4 1 5.4 3 2-2 3.4-3 5.4-3 3.2 0 5 3 3.6 6.2C19 15.6 12 20 12 20z"/></svg><small>저장</small></button>
@@ -204,6 +242,9 @@
   <button class="btn" id="list" aria-label="저장 목록"><svg viewBox="0 0 24 24"><path d="M5 4h14v17l-7-4-7 4z"/></svg><small>목록</small></button>
   <button class="btn" id="nav" aria-label="책·장 이동"><svg viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg><small>이동</small></button>
 </div>
+<div id="letters" aria-label="편지"></div>
+<div id="lhd">성경 편지</div>
+<nav id="tabs"><button id="tabL" class="on" aria-label="편지"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>편지</button><button id="tabB" aria-label="성경"><svg viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>성경</button></nav>
 <div id="toast"></div>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 
@@ -300,7 +341,8 @@ function refresh(){
   saveBtn.classList.toggle("on",cur.v>0&&saved.has(key(cur.b,cur.c,cur.v)));
 }
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),1600)}
-const close=()=>sheet.classList.remove("open");
+let afterClose=null;
+const close=()=>{sheet.classList.remove("open");if(afterClose){const f=afterClose;afterClose=null;f()}};
 sheet.onclick=e=>{if(e.target===sheet)close()};
 const calm=matchMedia("(prefers-reduced-motion: reduce)");
 let lastPH=0,phAnim=null;
@@ -398,11 +440,11 @@ async function drawCard(){
     x.font=bk.f;x.fillStyle=bk.c;const al=bk.al||"center";x.textAlign=al;const IN=deco?40:0,X=al==="left"?PAD+IN+(deco===DECO.lined?20:0):al==="right"?W-PAD-IN:W/2;
     bk.lines.forEach((l,i)=>x.fillText(l,X,y+i*bk.lh+bk.lh*.68));y+=bk.lines.length*bk.lh+bk.gap;
   }
-  x.textAlign="center";x.globalAlpha=.5;x.fillStyle=ink;x.font=`400 24px "Noto Sans KR", sans-serif`;x.fillText("개역한글 · 스크롤 성경",W/2,deco===DECO.kraft||deco===DECO.parchment?Hh-24:Hh-70);x.globalAlpha=1;
+  x.textAlign="center";x.globalAlpha=.5;x.fillStyle=ink;x.font=`400 24px "Noto Sans KR", sans-serif`;x.fillText("개역한글 · 성경 편지",W/2,deco===DECO.kraft||deco===DECO.parchment?Hh-24:Hh-70);x.globalAlpha=1;
   return new Promise(res=>cv.toBlob(res,"image/png"));
 }
 // 공유 글 끝에 앱 받는 곳을 붙여서, 받은 사람도 앱을 찾을 수 있게 함 (get.html이 아이폰/안드로이드를 알아서 보내 줌)
-const GET_LINK="https://dodododode.github.io/scroll-bible/get.html",SHARE_TAIL=`\n\n📖 스크롤 성경 · 넘겨 읽는 쉬운 성경\n${GET_LINK}`;
+const GET_LINK="https://dodododode.github.io/scroll-bible/get.html",SHARE_TAIL=`\n\n💌 성경 편지 · 매일 한 통, 쉬운 성경\n${GET_LINK}`;
 const shareText=()=>{const M=MODES[shMode],t=cur.v?text(cur.b,cur.c,cur.v):INTRO[cur.b],r=cur.v?`${ref(cur.b,cur.c,cur.v)} (개역한글)`:BIBLE[cur.b].n,msg=shIn.msg.trim()||M.ph||"";
   if(M.k==="verse")return `${t}\n— ${r}${SHARE_TAIL}`;
   if(M.k==="letter")return `${shIn.to.trim()?`To. ${shIn.to.trim()}\n\n`:""}${msg}\n\n"${t}"\n— ${r}${shIn.from.trim()?`\n\nFrom. ${shIn.from.trim()}`:""}${SHARE_TAIL}`;
@@ -505,7 +547,7 @@ async function study(){
     <div class="sec"><h3>이 책은</h3><p id="sbook"></p></div>
     <div class="sec"><h3 id="nh">쉬운 말 풀이</h3><div id="nb"><div class="skp" aria-label="불러오는 중"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div></div>
     <div class="sec"><h3><span>관련 구절</span><span>많이 연결된 순서</span></h3><div id="sx"><div class="skp x" aria-label="불러오는 중"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div></div>
-    <p class="credit">쉬운 말 풀이: 스크롤 성경 작성 · 관련 구절: OpenBible.info (CC BY) · 본문: 개역한글</p>`);
+    <p class="credit">쉬운 말 풀이: 성경 편지 작성 · 관련 구절: OpenBible.info (CC BY) · 본문: 개역한글</p>`);
   panel.querySelector(".sv b").textContent=ref(b,c,v);panel.querySelector(".sv span").textContent=text(b,c,v);
   $("sbook").textContent=`${KIND(b)} · ${INTRO[b]}`;
   const nt=(await notesFor(b))[c],nb=$("nb");
@@ -549,13 +591,13 @@ function showBooks(){
   draw();
 }
 // 건의·문의: 서버 없이 사용자 폰의 메일 앱을 열어요 (제목·앱 정보 미리 채움)
-const FEEDBACK_EMAIL="jjikol.help@gmail.com",APP_VER="1.2";
+const FEEDBACK_EMAIL="jjikol.help@gmail.com",APP_VER="1.3";
 function showFeedback(){
   const cap=window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform();
   const where=cap==="ios"?"아이폰 앱":cap==="android"?"안드로이드 앱":"웹";
   const ua=navigator.userAgent,dev=/iPhone|iPad/.test(ua)?(ua.match(/OS (\d+[_\d]*)/)||[,""])[1].replace(/_/g,".").replace(/^/,"iOS "):/Android/.test(ua)?(ua.match(/Android [\d.]+/)||[""])[0]:"";
-  const body=`여기에 내용을 적어주세요.\n\n\n\n\n---\n아래 정보는 문제를 고치는 데 도움이 돼요.\n앱: 스크롤 성경 ${APP_VER} (${where})\n기기: ${dev||"알 수 없음"}\n읽던 곳: ${BIBLE[cur.b].n} ${cur.c}${unit(cur.b)}`;
-  const href=`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("[스크롤 성경] 건의·문의")}&body=${encodeURIComponent(body)}`;
+  const body=`여기에 내용을 적어주세요.\n\n\n\n\n---\n아래 정보는 문제를 고치는 데 도움이 돼요.\n앱: 성경 편지 ${APP_VER} (${where})\n기기: ${dev||"알 수 없음"}\n읽던 곳: ${BIBLE[cur.b].n} ${cur.c}${unit(cur.b)}`;
+  const href=`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("[성경 편지] 건의·문의")}&body=${encodeURIComponent(body)}`;
   open(`<h2>건의·문의하기</h2><p class="fbp">불편한 점, 바라는 기능, 틀린 글자 등 무엇이든 편하게 보내주세요. 하나하나 읽고 앱을 고쳐 갈게요.</p><a class="fbgo" id="fbgo">메일 보내기</a><p class="fbalt">메일 앱이 안 열리면 이 주소로 보내주세요<br><b id="fbmail"></b><button id="fbcp">주소 복사</button></p>`);
   $("fbgo").href=href;$("fbmail").textContent=FEEDBACK_EMAIL;
   $("fbcp").onclick=async()=>toast(await clip(FEEDBACK_EMAIL)?"주소를 복사했어요":"복사에 실패했어요");
@@ -579,6 +621,47 @@ window.addEventListener("resize",()=>{feed.querySelectorAll(".verse,.intro p").f
   if(n!==3&&n!==12)return;
   setTimeout(()=>{if(document.hidden||sheet.classList.contains("open")||$("tour"))return;try{C.registerPlugin("InAppReview").requestReview().catch(()=>{})}catch(e){}},60000);
 })();
+
+// ── 편지 탭: 매일 한 통. 위로 넘기면 다음 편지. 구절은 bible.json 원문에서 가져옴 ──
+let LET=[],tab="letter",resumeMsg=null;
+const LET_DAY0=Date.UTC(2026,11,16);
+function todayIdx(n){const d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-LET_DAY0)/864e5);return ((k%n)+n)%n}
+const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("seen")}),{threshold:.55});
+function buildLetters(){
+  const box=$("letters"),n=LET.length;if(!n)return;box.innerHTML="";
+  const t0=todayIdx(n),d=new Date();
+  for(let k=0;k<n;k++){
+    const l=LET[(t0+k)%n],[b,c,v]=l.r,full=text(b,c,v),q=l.q&&full.includes(l.q)?l.q:full;
+    const sec=document.createElement("section");sec.className="lc";
+    sec.innerHTML=`<div class="lp"><span class="tg"></span>${k===0?`<span class="dt">오늘의 편지 · ${d.getMonth()+1}월 ${d.getDate()}일</span>`:""}<h2></h2><div class="hand"></div><div class="lb"><button class="sd">💌 친구에게 보내기</button><button class="go">📖 이 장 읽기</button></div>${k===0?`<div class="lhint">↑ 위로 넘기면 다음 편지</div>`:""}</div>`;
+    sec.querySelector(".tg").textContent=l.tag;sec.querySelector("h2").textContent=l.title;
+    const h=sec.querySelector(".hand");let i=0;
+    const line=(t,cls)=>{const p=document.createElement("p");p.textContent=t;if(cls)p.className=cls;p.style.setProperty("--i",i++);h.appendChild(p)};
+    l.a.forEach(t=>line(t));
+    const vb=document.createElement("div");vb.className="lv";vb.style.setProperty("--i",i++);vb.textContent=`"${q!==full?"… ":""}${q}"`;
+    const sm=document.createElement("small");sm.textContent=`${ref(b,c,v)} · 개역한글`;vb.appendChild(sm);h.appendChild(vb);
+    l.b.forEach(t=>line(t));line("— 오늘의 말씀에서","lsign");
+    sec.querySelector(".sd").onclick=()=>sendLetter(l);
+    sec.querySelector(".go").onclick=()=>{setTab("bible");goTo(b,c,v,`편지 속 말씀부터 읽어요 · ${ref(b,c,v)}`)};
+    box.appendChild(sec);lio.observe(sec);
+  }
+  const end=document.createElement("section");end.className="lc";
+  end.innerHTML=`<div class="lend"><b>오늘은 여기까지예요</b>내일 새 편지가 와요 💌<br>그동안 성경을 넘겨 읽어 볼까요?<button>성경 읽으러 가기</button></div>`;
+  end.querySelector("button").onclick=()=>setTab("bible");box.appendChild(end);
+  box.scrollTop=0;
+}
+function setTab(t){
+  tab=t;document.body.classList.toggle("bt",t==="bible");$("tabL").classList.toggle("on",t==="letter");$("tabB").classList.toggle("on",t==="bible");
+  if(t==="bible"){if(!store.get("tour1",0)){setTimeout(tour,300)}else if(resumeMsg){toast(resumeMsg)}resumeMsg=null}
+}
+$("tabL").onclick=()=>{if(tab==="letter")$("letters").scrollTo({top:0,behavior:"smooth"});setTab("letter")};
+$("tabB").onclick=()=>setTab("bible");
+function sendLetter(l){
+  const prev={...cur},M=MODES.find(m=>m.k==="letter"),ex0=M.ex,ph0=M.ph;
+  const [b,c,v]=l.r,sty0=shSty;cur={b,c,v};shMode=MODES.indexOf(M);shIn.msg="";M.ex=l.ex;M.ph=l.ex[0];shSty=CARDSTY.findIndex(x=>x[3]==="줄 편지지");
+  afterClose=()=>{cur=prev;M.ex=ex0;M.ph=ph0;shIn.msg="";shSty=sty0};
+  shareSheet();
+}
 
 // 처음 사용법 안내 (한 번만, 이동 창에서 다시 보기 가능)
 const TOUR=[
@@ -634,10 +717,11 @@ async function load(){
 }
 load().then(data=>{
   BIBLE=data;
-  const l=store.get("last2",null),first=!l&&!store.get("tour1",0);
-  setTimeout(()=>{const L=$("load");L.classList.add("out");setTimeout(()=>{L.remove();if(first)tour()},360)},Math.max(0,900-(performance.now()-T0)));
-  if(l&&BIBLE[l[0]]&&BIBLE[l[0]].c[l[1]-1]&&(l[2]===0||BIBLE[l[0]].c[l[1]-1][l[2]-1]!==undefined))goTo(l[0],l[1],l[2],l[2]?"이어서 읽어요 · "+ref(l[0],l[1],l[2]):null);
+  const l=store.get("last2",null);
+  setTimeout(()=>{const L=$("load");L.classList.add("out");setTimeout(()=>L.remove(),360)},Math.max(0,900-(performance.now()-T0)));
+  if(l&&BIBLE[l[0]]&&BIBLE[l[0]].c[l[1]-1]&&(l[2]===0||BIBLE[l[0]].c[l[1]-1][l[2]-1]!==undefined)){goTo(l[0],l[1],l[2]);if(l[2])resumeMsg="이어서 읽어요 · "+ref(l[0],l[1],l[2])}
   else goTo(0,1,0);
+  fetch("letters.json").then(r=>r.json()).then(x=>{LET=x;buildLetters()}).catch(()=>setTab("bible"));
   if(document.fonts)document.fonts.ready.then(()=>{feed.querySelectorAll(".verse,.intro p").forEach(balance);const el=findCard(cur.b,cur.c,cur.v);if(el)feed.scrollTop=el.offsetTop});
 }).catch(()=>{$("lmsg").textContent="불러오지 못했어요. 새로고침해 주세요."});
 }
