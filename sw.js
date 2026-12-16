@@ -1,6 +1,6 @@
-// 스크롤 성경 서비스 워커: 한 번 열면 인터넷 없이도 읽을 수 있게 저장
-const V = "scroll-bible-v13";
-const CORE = ["./", "index.html", "bible.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "music.js"];
+// 성경 편지 서비스 워커: 한 번 열면 인터넷 없이도 읽을 수 있게 저장
+const V = "scroll-bible-v14";
+const CORE = ["./", "index.html", "bible.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "music.js", "letters.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
