@@ -178,8 +178,11 @@ def main():
             print(f"{item['id']} 이미 올라가 있어서 기록만 남김")
             return
     video_url = PAGES + item["video"]
-    c = call("POST", f"{uid}/media", media_type="REELS", video_url=video_url, caption=item["caption"],
-             share_to_feed="true", access_token=token)
+    extra = {"cover_url": PAGES + item["cover"]} if item.get("cover") else {}  # 프로필 격자에 보일 커버 사진
+    base = dict(media_type="REELS", video_url=video_url, caption=item["caption"], share_to_feed="true", access_token=token)
+    c = try_call("POST", f"{uid}/media", **base, **extra) if extra else None
+    if not c or "id" not in c:  # 커버가 안 되면 커버 없이라도 올림
+        c = call("POST", f"{uid}/media", **base)
     cid = c["id"]
     for _ in range(30):  # 최대 약 10분 대기
         time.sleep(20)
