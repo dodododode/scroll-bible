@@ -37,7 +37,8 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: false
-        # 빌드가 끝나면 바로 앱스토어 심사에 제출, 승인되면 자동 출시
-        submit_to_app_store: true
+        # 1.4: 첫 인앱 상품(커피 후원)을 버전과 같이 심사에 내야 해서 이번엔 업로드만 함.
+        # App Store Connect에서 1.4 버전에 빌드 + 인앱 상품 2개를 붙여 직접 제출. 1.5부터 다시 true로.
+        submit_to_app_store: false
         release_type: AFTER_APPROVAL
         cancel_previous_submissions: true
