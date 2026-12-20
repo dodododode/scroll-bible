@@ -1,7 +1,7 @@
 {
   "account": {
     "username": "scroll.bible.kr",
-    "followers": 197,
+    "followers": 201,
     "following": 554,
     "posts": 21
   },
@@ -67,22 +67,22 @@
       "at": "2026-12-19T12:00:20.680Z"
     },
     "2026-12-20": {
-      "followers": 197,
+      "followers": 201,
       "posts": 21,
-      "reach": 0,
-      "views": 0,
-      "profile_views": 0,
+      "reach": 5,
+      "views": 20,
+      "profile_views": 6,
       "profile_links_taps": 0,
-      "accounts_engaged": 0,
+      "accounts_engaged": 2,
       "follows_and_unfollows": null,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     }
   },
   "media": {
     "w1-07": {
       "media_id": "17919653454517818",
       "posted_at": "2026-12-07T07:16+09:00",
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w1-07b": {
       "media_id": "18105899720651768",
@@ -97,7 +97,7 @@
       "shares": 0,
       "ig_reels_avg_watch_time": 3917,
       "avg_watch_sec": 3.9,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w2-01": {
       "media_id": "17875925127644658",
@@ -112,7 +112,7 @@
       "shares": 1,
       "ig_reels_avg_watch_time": 4991,
       "avg_watch_sec": 5,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w2-02": {
       "media_id": "17958753930294486",
@@ -127,7 +127,7 @@
       "shares": 0,
       "ig_reels_avg_watch_time": 2811,
       "avg_watch_sec": 2.8,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w2-03": {
       "media_id": "18118924523228246",
@@ -142,7 +142,7 @@
       "shares": 0,
       "ig_reels_avg_watch_time": 2383,
       "avg_watch_sec": 2.4,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w2-04": {
       "media_id": "18113593937209650",
@@ -157,7 +157,7 @@
       "shares": 0,
       "ig_reels_avg_watch_time": 3238,
       "avg_watch_sec": 3.2,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w2-05": {
       "media_id": "18112876655202998",
@@ -172,7 +172,7 @@
       "shares": 0,
       "ig_reels_avg_watch_time": 4243,
       "avg_watch_sec": 4.2,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w2-06": {
       "media_id": "17921819406469487",
@@ -187,7 +187,7 @@
       "shares": 0,
       "ig_reels_avg_watch_time": 3096,
       "avg_watch_sec": 3.1,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w2-07": {
       "media_id": "17982012348152169",
@@ -202,7 +202,7 @@
       "shares": 0,
       "ig_reels_avg_watch_time": 2555,
       "avg_watch_sec": 2.6,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w3-01": {
       "media_id": "18128788784472144",
@@ -217,7 +217,7 @@
       "shares": 0,
       "ig_reels_avg_watch_time": 2173,
       "avg_watch_sec": 2.2,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w3-02": {
       "media_id": "18092322029301102",
@@ -232,7 +232,7 @@
       "shares": 0,
       "ig_reels_avg_watch_time": 2631,
       "avg_watch_sec": 2.6,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w4-01": {
       "media_id": "18133288342803679",
@@ -247,7 +247,7 @@
       "shares": 3,
       "ig_reels_avg_watch_time": 3408,
       "avg_watch_sec": 3.4,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w4-02": {
       "media_id": "18125134276968510",
@@ -262,7 +262,7 @@
       "shares": 3,
       "ig_reels_avg_watch_time": 3496,
       "avg_watch_sec": 3.5,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w4-03": {
       "media_id": "18136497070686441",
@@ -277,25 +277,25 @@
       "shares": 1,
       "ig_reels_avg_watch_time": 2589,
       "avg_watch_sec": 2.6,
-      "at": "2026-12-20T08:07:13.732Z"
+      "at": "2026-12-20T14:31:10.814Z"
     },
     "w4-04": {
       "media_id": "18464341378126168",
       "posted_at": "2026-12-20T07:00+09:00",
       "type": "REELS",
       "link": "https://www.instagram.com/reel/DhJWhHZzfh6/",
-      "likes": 0,
+      "likes": 2,
       "comments": 0,
-      "views": 135,
-      "reach": 120,
+      "views": 139,
+      "reach": 122,
       "saved": 0,
       "shares": 1,
-      "ig_reels_avg_watch_time": 2655,
-      "avg_watch_sec": 2.7,
-      "at": "2026-12-20T08:07:13.732Z"
+      "ig_reels_avg_watch_time": 2819,
+      "avg_watch_sec": 2.8,
+      "at": "2026-12-20T14:31:10.814Z"
     }
   },
-  "updated_at": "2026-12-20T08:07:13.732Z",
+  "updated_at": "2026-12-20T14:31:10.814Z",
   "api": "graph.facebook.com",
   "errors": {
     "media": {
