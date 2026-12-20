@@ -108,6 +108,53 @@ def get_token(master):
     return master
 
 
+def wait_ready(cid, token, tries=30, pause=20):
+    for _ in range(tries):
+        time.sleep(pause)
+        st = call("GET", cid, fields="status_code,status", access_token=token)
+        if st.get("status_code") == "FINISHED":
+            return
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise SystemExit(f"처리 실패: {st}")
+    raise SystemExit("처리가 너무 오래 걸려요. 다음 실행 때 다시 시도해요.")
+
+
+def make_carousel(uid, item, token):
+    kids = [call("POST", f"{uid}/media", image_url=PAGES + img, is_carousel_item="true", access_token=token)["id"]
+            for img in item["images"]]
+    for k in kids:
+        wait_ready(k, token, pause=4)
+    c = call("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(kids), caption=item["caption"], access_token=token)
+    wait_ready(c["id"], token, pause=5)
+    return c["id"]
+
+
+def make_reel(uid, item, token, state):
+    base = dict(media_type="REELS", video_url=PAGES + item["video"], caption=item["caption"], access_token=token)
+    if item.get("trial"):
+        # 시험용 릴스: 팔로워 피드엔 안 뜨고 모르는 사람에게만 먼저 보임. 잘 되면 자동으로 일반 릴스가 됨(SS_PERFORMANCE)
+        strat = item["trial"] if isinstance(item["trial"], str) else "SS_PERFORMANCE"
+        c = None
+        for tp in ({"graduation_strategy": strat}, [{"graduation_strategy": strat}]):
+            c = try_call("POST", f"{uid}/media", trial_params=json.dumps(tp), **base)
+            if c.get("id"):
+                break
+        if not c or not c.get("id"):
+            # 시험용으로 못 올리면 일반 릴스로 올리지 않음(같은 영상이 피드에 두 번 뜨지 않게)
+            state.setdefault("skipped", {})[item["id"]] = "시험용 릴스 실패"
+            save(STATE, state)
+            raise SystemExit(f"{item['id']} 시험용 릴스로 못 올렸어요 (팔로워 200명 미만이거나 API 미지원). 건너뜀.")
+        cid = c["id"]
+    else:
+        base["share_to_feed"] = "true"
+        c = try_call("POST", f"{uid}/media", cover_url=PAGES + item["cover"], **base) if item.get("cover") else None
+        if not c or "id" not in c:  # 커버가 안 되면 커버 없이라도 올림
+            c = call("POST", f"{uid}/media", **base)
+        cid = c["id"]
+    wait_ready(cid, token)
+    return cid
+
+
 def main():
     master = os.environ.get("IG_TOKEN", "").strip()
     if not master:
@@ -177,22 +224,12 @@ def main():
             save(STATE, state)
             print(f"{item['id']} 이미 올라가 있어서 기록만 남김")
             return
-    video_url = PAGES + item["video"]
-    extra = {"cover_url": PAGES + item["cover"]} if item.get("cover") else {}  # 프로필 격자에 보일 커버 사진
-    base = dict(media_type="REELS", video_url=video_url, caption=item["caption"], share_to_feed="true", access_token=token)
-    c = try_call("POST", f"{uid}/media", **base, **extra) if extra else None
-    if not c or "id" not in c:  # 커버가 안 되면 커버 없이라도 올림
-        c = call("POST", f"{uid}/media", **base)
-    cid = c["id"]
-    for _ in range(30):  # 최대 약 10분 대기
-        time.sleep(20)
-        st = call("GET", cid, fields="status_code,status", access_token=token)
-        if st.get("status_code") == "FINISHED":
-            break
-        if st.get("status_code") in ("ERROR", "EXPIRED"):
-            raise SystemExit(f"영상 처리 실패: {st}")
+    if item.get("images"):  # 카드뉴스(사진 여러 장)
+        cid = make_carousel(uid, item, token)
     else:
-        raise SystemExit("영상 처리가 10분 넘게 안 끝났어요. 다음 실행 때 다시 시도해요.")
+        cid = make_reel(uid, item, token, state)
+        if not cid:
+            return
     p = call("POST", f"{uid}/media_publish", creation_id=cid, access_token=token)
     state["posted"][item["id"]] = {"media_id": p["id"], "at": now.astimezone(KST).isoformat(timespec="minutes"), "user": uname}
     save(STATE, state)
