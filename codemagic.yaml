@@ -37,9 +37,6 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: false
-        # 1.4: 첫 인앱 상품(커피 후원)을 버전과 같이 심사에 내야 해서 이번엔 업로드만 함.
-        # App Store Connect에서 1.4 버전에 빌드 + 인앱 상품 2개를 붙여 직접 제출. 1.5부터 다시 true로.
-        submit_to_app_store: false
-        # 자동 제출 끌 땐 아래 두 줄이 있으면 코드매직이 설정 오류로 봄. 1.5에서 true로 돌릴 때 같이 되살리기.
-        # release_type: AFTER_APPROVAL
-        # cancel_previous_submissions: true
+        submit_to_app_store: true
+        release_type: AFTER_APPROVAL
+        cancel_previous_submissions: true

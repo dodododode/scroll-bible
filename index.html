@@ -230,7 +230,7 @@
   @media (max-height:760px){.hand{font-size:calc(22px*var(--fs,1));line-height:31px}.lp{background-image:repeating-linear-gradient(transparent 0 30px,var(--line) 30px 31px);background-position:0 86px;padding:16px 18px 76px}.lp h2{font-size:18px;margin:8px 0 4px}.lv{font-size:calc(14.5px*var(--fs,1));line-height:1.65;padding:10px 12px 9px;margin:6px 0}.lb button{height:42px}.lhint{bottom:62px}.lc{padding-top:calc(max(env(safe-area-inset-top),12px) + 42px)}}
   @media (prefers-reduced-motion:reduce){.hand>*,.lc.seen .hand>*{opacity:1;transform:none;transition:none}#letters,#lhd{transition:none}}
 .tipln{display:block;margin:10px 0 0;background:none;border:0;color:var(--sub);font:400 13px "Noto Sans KR",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
-.tipp{font-size:15px;line-height:1.75;margin-bottom:18px}
+.tipp{word-break:keep-all;font-size:15px;line-height:1.75;margin-bottom:18px}
 .tips{display:flex;flex-direction:column;gap:10px}
 .tips button{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px;border-radius:16px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer;transition:transform .12s}
 .tips button:active{transform:scale(.97)}
@@ -591,7 +591,7 @@ let navTab=0;
 function showBooks(){
   navTab=cur.b>=39?1:0;
   const draw=()=>{
-    open(`<h2>어디를 읽을까요?</h2><div class="tabs"><button data-t="0" class="${navTab?"":"on"}">구약 39권</button><button data-t="1" class="${navTab?"on":""}">신약 27권</button></div><div id="books"></div><button class="fbrow" id="fbopen"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg><span>건의·문의하기<small>불편한 점이나 바라는 기능을 알려주세요</small></span></button><button class="again" id="tagain">사용법 다시 보기</button>${Tip.ok?`<button class="tipln" id="tipgo">성경 편지 응원하기 ♡</button>`:""}<p class="credit">본문: 성경전서 개역한글판 · 대한성서공회</p>`);
+    open(`<h2>어디를 읽을까요?</h2><div class="tabs"><button data-t="0" class="${navTab?"":"on"}">구약 39권</button><button data-t="1" class="${navTab?"on":""}">신약 27권</button></div><div id="books"></div><button class="fbrow" id="fbopen"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg><span>건의·문의하기<small>불편한 점이나 바라는 기능을 알려주세요</small></span></button><button class="again" id="tagain">사용법 다시 보기</button><p class="credit">본문: 성경전서 개역한글판 · 대한성서공회</p>`);
     const box=$("books");
     GROUPS.filter(([a])=>navTab?a>=39:a<39).forEach(([a,z,name,col])=>{
       const h=document.createElement("div");h.className="grp";h.innerHTML="<i></i><span></span>";h.querySelector("i").style.background=col;h.querySelector("span").textContent=name;box.appendChild(h);
@@ -601,12 +601,11 @@ function showBooks(){
     panel.querySelectorAll(".tabs button").forEach(t=>t.onclick=()=>{navTab=+t.dataset.t;draw()});
     $("fbopen").onclick=showFeedback;
     $("tagain").onclick=()=>{close();setTimeout(tour,320)};
-    if(Tip.ok)$("tipgo").onclick=Tip.show;
   };
   draw();
 }
 // 건의·문의: 서버 없이 사용자 폰의 메일 앱을 열어요 (제목·앱 정보 미리 채움)
-const FEEDBACK_EMAIL="jinjinapps@gmail.com",APP_VER="1.4";
+const FEEDBACK_EMAIL="jinjinapps@gmail.com",APP_VER="1.5";
 function showFeedback(){
   const cap=window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform();
   const where=cap==="ios"?"아이폰 앱":cap==="android"?"안드로이드 앱":"웹";
@@ -759,10 +758,11 @@ const Tip=(()=>{
   }
   async function show(){
     const n=+store.get("tipN",0);
-    open(`<h2>성경 편지 응원하기</h2><p class="tipp">성경 편지는 광고 없이 무료로 만들고 있어요. 응원해 주시면 매일의 편지와 새 기능을 계속 만드는 데 쓰여요.</p><div class="tips" id="tips"></div><p class="tipn">후원해도 바뀌는 기능은 없어요. 모든 기능은 계속 무료예요.${n?`<br>지금까지 ${n}번 응원해 주셨어요. 고맙습니다.`:""}</p>`);
+    open(`<h2>성경 편지 응원하기 ☕</h2><p class="tipp">커피 한 잔의 작은 응원이 큰 힘이 됩니다.<br>보내주신 마음은 매일의 편지와 새 기능을 만드는 데 쓰여요.</p><div class="tips" id="tips"></div><p class="tipn">후원해도 바뀌는 기능은 없어요. 모든 기능은 계속 무료예요.${n?`<br>지금까지 ${n}번 응원해 주셨어요. 고맙습니다.`:""}</p>`);
     const draw=()=>{const box=$("tips");if(!box)return;box.innerHTML="";IDS.forEach(([id,name,def])=>{const b=document.createElement("button");b.innerHTML="<span></span><b></b>";b.querySelector("span").textContent=name;b.querySelector("b").textContent=prices[id]||def;b.onclick=()=>buy(id,b);box.appendChild(b)})};
     draw();if(!Object.keys(prices).length){await load();draw()}
   }
+  if(ok){const t=document.createElement("button");t.id="tabT";t.setAttribute("aria-label","응원");t.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>응원';t.onclick=show;$("tabs").appendChild(t)}
   return {ok,show};
 })();
 }
