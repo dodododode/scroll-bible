@@ -58,6 +58,8 @@ def save(msg):
     subprocess.run(g + ["add", f"{cfg['name']}.bin"])
     subprocess.run(g + ["commit","-qm",f"research: {msg} [skip ci]"])
     subprocess.run(g + ["pull","-q","--rebase"]); subprocess.run(g + ["push","-q"])
+while time.time() < cfg.get("after", 0): time.sleep(60)
+start = time.time()
 while (q or pri) and calls < limit and time.time() - start < mins * 60 and time.time() < cfg["until"]:
     src = pri if pri and (calls % 4 or not q) else q
     u, niche, d = src.pop(0)
