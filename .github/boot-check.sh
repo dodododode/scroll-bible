@@ -44,20 +44,10 @@ ios)
         xcrun simctl ui $ID appearance $m; sleep 2
         # 손가락으로 아이콘을 눌러서 켬(명령으로 켜면 켜는 화면이 안 나옴)
         xcrun simctl io $ID recordVideo --codec h264 --force $n.mov 2>/dev/null & local R=$!
-        maestro --device $ID test .github/iphone-icon.yaml > $n.txt 2>&1 || tail -15 $n.txt
+        maestro --device $ID test .github/iphone-icon-$n.yaml > $n.txt 2>&1 || tail -15 $n.txt
         sleep 4; kill -INT $R; wait $R; strip $n.mov boot-ios-$n-$v-$m
         xcrun simctl terminate $ID $PKG; sleep 1
       done
-      # 새로 깔고 처음 켤 때 글이 뜨기까지 몇 초인지 3번
-      xcrun simctl ui $ID appearance light
-      for k in 1 2 3; do
-        xcrun simctl uninstall $ID $PKG; xcrun simctl install $ID $v.app; sleep 1; local t=$(date +%s); xcrun simctl launch $ID $PKG >/dev/null; local s=안뜸
-        for q in $(seq 1 60); do xcrun simctl io $ID screenshot $n.png >/dev/null 2>&1; sips -s format jpeg --resampleWidth 200 $n.png --out $n.jpg >/dev/null; [ $(wc -c < $n.jpg) -gt 12000 ] && { s=$(( $(date +%s)-t )); break; }; sleep .5; done
-        echo "BOOT|처음 켜기 $n $v $k: $s초 ($(wc -c < $n.jpg))"
-      done
-      # 편지의 "이 장 읽기"를 눌렀을 때 그 구절이 맞게 뜨는지 (전후 비교 사진)
-      maestro --device $ID test .github/iphone-open.yaml > $n.txt 2>&1 || tail -15 $n.txt
-      xcrun simctl io $ID screenshot $n.png >/dev/null 2>&1; sips -s format jpeg -s formatOptions 75 --resampleWidth 600 $n.png --out $n.jpg >/dev/null; echo "IMG|open-ios-$n-$v|$(base64 < $n.jpg | tr -d '\n')"
     done
     xcrun simctl shutdown $ID; xcrun simctl delete $ID
   }

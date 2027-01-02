@@ -1,0 +1,6 @@
+appId: com.apple.springboard
+---
+# 홈 화면에서 앱 아이콘(둘째 줄 셋째 칸)을 눌러 켬
+- pressKey: home
+- tapOn:
+    point: "61%, 22%"
