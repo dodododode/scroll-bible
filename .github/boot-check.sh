@@ -2,7 +2,7 @@
 # 결과 그림은 로그에 IMG|이름|base64 로 남김
 PKG=io.github.dodododode.scrollbible
 strip() { # 동영상 이름: 같은 장면은 빼고 앞에서부터 14장
-  ffmpeg -v error -y ${3:+-sseof -$3} -i $1 -vf "fps=12,mpdecimate=hi=300:lo=150:frac=0.02,scale=150:-2,tile=14x1:padding=4:color=gray" -frames:v 1 -q:v 5 $2.jpg
+  ffmpeg -v error -y ${3:+-sseof -$3} -i $1 -vf "fps=12,mpdecimate=hi=300:lo=150:frac=0.02,scale=150:-2,tile=14x${4:-1}:padding=4:color=gray" -frames:v 1 -q:v 5 $2.jpg
   [ -s $2.jpg ] && echo "IMG|$2|$(base64 < $2.jpg | tr -d '\n')" || echo "BOOT|그림 없음 $2"
 }
 case $1 in
@@ -45,7 +45,7 @@ ios)
         # 손가락으로 아이콘을 눌러서 켬(명령으로 켜면 켜는 화면이 안 나옴)
         xcrun simctl io $ID recordVideo --codec h264 --force $n.mov 2>/dev/null & local R=$!
         maestro --device $ID test .github/iphone-icon-$n.yaml > $n.txt 2>&1 || tail -15 $n.txt
-        sleep 4; kill -INT $R; wait $R; strip $n.mov boot-ios-$n-$v-$m 9
+        sleep 4; kill -INT $R; wait $R; strip $n.mov boot-ios-$n-$v-$m 26 3
         xcrun simctl terminate $ID $PKG; sleep 1
       done
     done
