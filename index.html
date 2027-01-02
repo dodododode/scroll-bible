@@ -208,26 +208,28 @@
   #lhd{position:fixed;top:0;left:0;right:0;padding:max(env(safe-area-inset-top),12px) 20px 0;height:calc(max(env(safe-area-inset-top),12px) + 40px);text-align:center;z-index:8;pointer-events:none;font:600 16px/36px "Noto Serif KR",serif;color:var(--ink);background:linear-gradient(var(--lbg) 75%,transparent);transition:opacity .22s}
   body.bt #lhd{opacity:0}
   .lc{height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(max(env(safe-area-inset-top),12px) + 48px) 16px 14px;display:flex}
-  .lp{flex:1;position:relative;background:var(--sheet);border-radius:16px;box-shadow:0 6px 24px rgba(60,40,20,.08);padding:20px 22px 84px;overflow:auto;scrollbar-width:none;
+  .lp{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--sheet);border-radius:16px;box-shadow:0 6px 24px rgba(60,40,20,.08)}
+  /* 글이 길면 편지 글만 움직이고, 아래 버튼은 제자리에 있음 */
+  .ls{flex:1;min-height:0;padding:20px 22px 12px;overflow:auto;scrollbar-width:none;
     background-image:repeating-linear-gradient(transparent 0 37px,var(--line) 37px 38px);background-position:0 96px;background-attachment:local}
-  .lp::-webkit-scrollbar{display:none}
-  .lp .tg{display:inline-block;font-size:12.5px;padding:4px 11px;border-radius:20px;background:var(--chip);color:var(--sub)}
-  .lp .dt{float:right;font-size:12px;color:var(--sub);margin-top:5px}
-  .lp h2{font:600 20px/1.4 "Noto Serif KR",serif;margin:12px 0 6px;word-break:keep-all}
+  .ls::-webkit-scrollbar{display:none}
+  .ls .tg{display:inline-block;font-size:12.5px;padding:4px 11px;border-radius:20px;background:var(--chip);color:var(--sub)}
+  .ls .dt{float:right;font-size:12px;color:var(--sub);margin-top:5px}
+  .ls h2{font:600 20px/1.4 "Noto Serif KR",serif;margin:12px 0 6px;word-break:keep-all}
   .hand{font:400 calc(26px*var(--fs,1))/38px "Nanum Pen Script",cursive;color:var(--ink);word-break:keep-all}
   .hand>*{opacity:0;transform:translateY(6px)}
   .lc.seen .hand>*{opacity:1;transform:none;transition:opacity .45s ease-out,transform .45s ease-out;transition-delay:calc(var(--i)*.22s)}
   .lv{margin:10px 0 8px;padding:13px 14px 11px;background:var(--chip);border-radius:10px;font:400 calc(16px*var(--fs,1))/1.72 "Noto Serif KR",serif;word-break:keep-all}
   .lv small{display:block;margin-top:6px;font:400 12px "Noto Sans KR",sans-serif;color:var(--sub)}
   .lsign{text-align:right}
-  .lb{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:8px}
+  .lb{flex:none;padding:8px 16px 16px;display:flex;gap:8px}
   .lb button{flex:1;height:46px;border-radius:12px;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--sheet);color:var(--ink)}
   .lb button.go{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
-  .lhint{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:12px;color:var(--sub)}
+  .lhint{flex:none;padding-top:6px;text-align:center;font-size:12px;color:var(--sub)}
   .lend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;color:var(--sub);font-size:15px;line-height:1.7}
   .lend b{font:600 20px "Noto Serif KR",serif;color:var(--ink)}
   .lend button{margin-top:8px;height:46px;padding:0 22px;border-radius:12px;border:0;background:var(--ink);color:var(--sheet);font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
-  @media (max-height:760px){.hand{font-size:calc(22px*var(--fs,1));line-height:31px}.lp{background-image:repeating-linear-gradient(transparent 0 30px,var(--line) 30px 31px);background-position:0 86px;padding:16px 18px 76px}.lp h2{font-size:18px;margin:8px 0 4px}.lv{font-size:calc(14.5px*var(--fs,1));line-height:1.65;padding:10px 12px 9px;margin:6px 0}.lb button{height:42px}.lhint{bottom:62px}.lc{padding-top:calc(max(env(safe-area-inset-top),12px) + 42px)}}
+  @media (max-height:760px){.hand{font-size:calc(22px*var(--fs,1));line-height:31px}.ls{background-image:repeating-linear-gradient(transparent 0 30px,var(--line) 30px 31px);background-position:0 86px;padding:16px 18px 8px}.ls h2{font-size:18px;margin:8px 0 4px}.lv{font-size:calc(14.5px*var(--fs,1));line-height:1.65;padding:10px 12px 9px;margin:6px 0}.lb button{height:42px}.lc{padding-top:calc(max(env(safe-area-inset-top),12px) + 42px)}}
   @media (prefers-reduced-motion:reduce){.hand>*,.lc.seen .hand>*{opacity:1;transform:none;transition:none}#letters,#lhd{transition:none}}
 .tipln{display:block;margin:10px 0 0;background:none;border:0;color:var(--sub);font:400 13px "Noto Sans KR",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
 .tipp{word-break:keep-all;font-size:15px;line-height:1.75;margin-bottom:18px}
@@ -273,6 +275,9 @@ const GROUPS=[[0,5,"율법서","#b5654a","#f8f3ec","#1b1816"],[5,17,"역사서",
 const grp=b=>GROUPS.find(g=>b>=g[0]&&b<g[1]);
 const KIND=b=>(b<39?"구약 · ":"신약 · ")+grp(b)[2];
 const dark=()=>document.documentElement.dataset.theme==="dark"||(document.documentElement.dataset.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
+
+// 스토어 앱의 네이티브 기능(결제·별점·공유). 웹에서는 null. 이 앱은 @capacitor/core를 따로 싣지 않아서 registerPlugin이 없고 Plugins에서 바로 꺼냄
+const nativePlugin=n=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins[n]||null};
 
 let BIBLE=[];const XREF={};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -358,6 +363,8 @@ function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");cle
 let afterClose=null;
 const close=()=>{sheet.classList.remove("open");if(afterClose){const f=afterClose;afterClose=null;f()}};
 sheet.onclick=e=>{if(e.target===sheet)close()};
+// 안드로이드 뒤로 가기: 열린 창이나 안내가 있으면 그것만 닫음 (MainActivity가 부름, 닫을 게 없으면 false)
+window.appBack=()=>{const t=$("tour");if(t){t.querySelector(".skip").dispatchEvent(new PointerEvent("pointerup",{bubbles:true}));return true}if(sheet.classList.contains("open")){close();return true}return false};
 const calm=matchMedia("(prefers-reduced-motion: reduce)");
 let lastPH=0,phAnim=null;
 const ro=new ResizeObserver(()=>{const h=panel.offsetHeight;if(sheet.classList.contains("open")&&lastPH&&Math.abs(h-lastPH)>2&&!calm.matches){if(phAnim)phAnim.cancel();phAnim=panel.animate([{height:lastPH+"px"},{height:h+"px"}],{duration:300,easing:"cubic-bezier(.2,.8,.2,1)"})}lastPH=h});
@@ -406,7 +413,8 @@ const CARDSTY=[
  ["#c9a074","#3b2a1c","#a8323a","크라프트",DECO.kraft,1],["#fbfdff","#24324a","#4f6a8f","모눈 노트",DECO.grid,1],["#f1deb4","#3a2a1c","#9b2c1f","옛 양피지",DECO.parchment,0]];
 let shSty=0,shUrl=null;
 function wrapLines(ctx,t,maxW){
-  const words=t.split(" ");let lines=[],line="";
+  // 띄어쓰기 없이 한 줄보다 긴 글은 잘라서 넘침을 막음
+  const words=t.split(" ").flatMap(w=>{if(ctx.measureText(w).width<=maxW)return [w];const r=[];let p="";for(const ch of w){if(ctx.measureText(p+ch).width>maxW&&p){r.push(p);p=ch}else p+=ch}r.push(p);return r});let lines=[],line="";
   for(const w of words){const tryL=line?line+" "+w:w;if(ctx.measureText(tryL).width>maxW&&line){lines.push(line);line=w}else line=tryL}
   if(line)lines.push(line);
   // 줄 길이 고르게: 줄 수가 늘지 않는 가장 좁은 폭으로 다시
@@ -463,11 +471,12 @@ const shareText=()=>{const M=MODES[shMode],t=cur.v?text(cur.b,cur.c,cur.v):INTRO
   if(M.k==="verse")return `${t}\n— ${r}${SHARE_TAIL}`;
   if(M.k==="letter")return `${shIn.to.trim()?`To. ${shIn.to.trim()}\n\n`:""}${msg}\n\n"${t}"\n— ${r}${shIn.from.trim()?`\n\nFrom. ${shIn.from.trim()}`:""}${SHARE_TAIL}`;
   return `[${M.head}]\n${msg}\n\n"${t}"\n— ${r}${SHARE_TAIL}`};
+const b64=bl=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(bl)});
 async function shareSheet(){
   try{document.fonts.load(`400 40px "Nanum Pen Script"`,"가나다To.From.");document.fonts.load(`400 40px "Gowun Batang"`,"가나다")}catch(e){}
   open(`<h2>구절 공유하기</h2><div class="tabs" id="mtabs"></div><div id="mform"></div><div class="styles" id="sty"></div><img class="shimg" id="shimg" alt="공유용 구절 이미지"><p class="shint" id="shh">이미지를 길게 눌러 저장하거나 공유하세요.</p><div class="row2"><button id="shtxt">글자로 복사</button><button class="pri" id="shgo">공유하기</button></div>`);
-  let blob=null,tm;
-  let rid=0;const render=async()=>{const my=++rid,bl=await drawCard();if(my!==rid)return;blob=bl;if(shUrl)URL.revokeObjectURL(shUrl);shUrl=URL.createObjectURL(blob);const im=$("shimg");if(im)im.src=shUrl};
+  let blob=null,tm=0,rid=0;const im=$("shimg"),hint=$("shh"),openNow=()=>im.isConnected;
+  const render=async()=>{clearTimeout(tm);tm=0;const my=++rid;blob=null;const bl=await drawCard();if(my!==rid||!openNow())return;blob=bl;if(shUrl)URL.revokeObjectURL(shUrl);shUrl=URL.createObjectURL(blob);im.src=shUrl};
   const later=()=>{clearTimeout(tm);tm=setTimeout(render,300)};
   const tabs=$("mtabs");
   const form=()=>{
@@ -483,15 +492,20 @@ async function shareSheet(){
   MODES.forEach((M,i)=>{const b=document.createElement("button");b.textContent=M.name;b.onclick=()=>{shMode=i;form();const mf=$("mform");mf.classList.remove("fade");void mf.offsetWidth;mf.classList.add("fade");render()};tabs.appendChild(b)});
   form();
   const box=$("sty");CARDSTY.forEach(([bg,ink,acc,name,deco],i)=>{const b=document.createElement("button");b.style.background=bg;b.style.color=ink;b.textContent=name;if(deco)b.style.backgroundImage=`linear-gradient(135deg,transparent 70%,${acc}55 70%)`;b.setAttribute("aria-label",name);if(i===shSty)b.className="on";b.onclick=()=>{shSty=i;box.querySelectorAll("button").forEach((y,j)=>y.classList.toggle("on",j===i));render()};box.appendChild(b)});
-  // 창이 다 올라온 뒤에 이미지를 그려서, 올라오는 동안 버벅이지 않게 함
-  await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?0:300));
-  await render();
+  // 버튼은 이미지가 다 그려지기 전에도 바로 눌리게 먼저 연결
   $("shtxt").onclick=async()=>toast(await clip(shareText())?"복사했어요":"복사에 실패했어요");
   $("shgo").onclick=async()=>{
-    clearTimeout(tm);await render();const f=new File([blob],"verse.png",{type:"image/png"});
+    // 이미 그려 둔 이미지가 최신이면 그대로 씀 (누른 뒤 오래 걸리면 폰이 공유를 막음)
+    if(tm||!blob)await render();if(!blob||!openNow())return;
+    const native=nativePlugin("ShareCard");
+    if(native){try{await native.share({data:await b64(blob),text:shareText()});return}catch(e){}}
+    const f=new File([blob],"verse.png",{type:"image/png"});
     try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:shareText()});return}}catch(e){if(e&&e.name==="AbortError")return}
-    $("shh").textContent="이 화면에서는 바로 공유가 안 돼요. 이미지를 길게 눌러 저장하고, '글자로 복사'로 글도 함께 보내 보세요.";
+    hint.textContent="이 화면에서는 바로 공유가 안 돼요. 이미지를 길게 눌러 저장하고, '글자로 복사'로 글도 함께 보내 보세요.";
   };
+  // 창이 다 올라온 뒤에 이미지를 그려서, 올라오는 동안 버벅이지 않게 함
+  await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?0:300));
+  if(openNow()&&!blob&&!rid)await render();
 }
 $("copy").onclick=shareSheet;
 // 복사: 스토어 앱(웹뷰)에서 clipboard가 막히면 옛 방식으로 한 번 더 시도
@@ -552,8 +566,8 @@ $("srch").onclick=()=>{
 
 // ── 구절 공부 ──
 const NOTES={};
-async function notesFor(b){if(!(b in NOTES)){try{const r=await fetch(`notes/${b}.json`);NOTES[b]=r.ok?await r.json():{}}catch(e){NOTES[b]={}}}return NOTES[b]}
-async function xrefFor(b){if(!XREF[b]){try{const r=await fetch(`xref/${b}.json`);XREF[b]=await r.json()}catch(e){XREF[b]={}}}return XREF[b]}
+async function notesFor(b){if(!(b in NOTES)){try{const r=await fetch(`notes/${b}.json`);if(r.ok)NOTES[b]=await r.json()}catch(e){}}return NOTES[b]}
+async function xrefFor(b){if(!XREF[b]){try{const r=await fetch(`xref/${b}.json`);if(r.ok)XREF[b]=await r.json()}catch(e){}}return XREF[b]}
 async function study(){
   const {b,c,v}=cur;
   if(!v){open(`<h2></h2><p class="bk"></p><p class="credit">위로 넘기면 1${unit(b)}부터 시작해요.</p>`);panel.querySelector("h2").textContent=BIBLE[b].n;panel.querySelector(".bk").textContent=INTRO[b];return}
@@ -564,11 +578,13 @@ async function study(){
     <p class="credit">쉬운 말 풀이: 성경 편지 작성 · 관련 구절: OpenBible.info (CC BY) · 본문: 개역한글</p>`);
   panel.querySelector(".sv b").textContent=ref(b,c,v);panel.querySelector(".sv span").textContent=text(b,c,v);
   $("sbook").textContent=`${KIND(b)} · ${INTRO[b]}`;
-  const nt=(await notesFor(b))[c],nb=$("nb");
-  if(nb){if(nt){$("nh").textContent=`쉬운 말 풀이 · ${c}${unit(b)} ${nt[0]}`;nb.innerHTML="<p></p>";nb.firstChild.textContent=nt[1]}
-    else nb.innerHTML=`<div class="soon">이 책은 아직 준비 중이에요. 지금은 창세기와 요한복음에 먼저 넣었어요.</div>`}
-  const list=(await xrefFor(b))[`${c}:${v}`]||[], box=$("sx");
-  if(!box)return; box.innerHTML=list.length?"":`<div class="empty">이 구절에는 연결된 구절이 아직 없어요.</div>`;
+  // 불러오는 사이에 창을 닫고 다른 구절을 열었으면 그 창에 섞이지 않게 처음 잡은 자리에만 씀. 실패는 기억하지 않아서 다시 열면 또 시도함
+  const nb=$("nb"),nh=$("nh"),box=$("sx"),fail=`<div class="soon">지금은 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.</div>`;
+  const notes=await notesFor(b),nt=notes&&notes[c];
+  {if(nt){nh.textContent=`쉬운 말 풀이 · ${c}${unit(b)} ${nt[0]}`;nb.innerHTML="<p></p>";nb.firstChild.textContent=nt[1]}
+    else nb.innerHTML=fail}
+  const xr=await xrefFor(b);if(!xr){box.innerHTML=fail;return}
+  const list=xr[`${c}:${v}`]||[];box.innerHTML=list.length?"":`<div class="empty">이 구절에는 연결된 구절이 아직 없어요.</div>`;
   list.forEach(([xb,xc,xv,xe])=>{
     const el=document.createElement("div");el.className="item";el.innerHTML="<b></b><span></span>";
     let t=text(xb,xc,xv),r=ref(xb,xc,xv);
@@ -588,8 +604,8 @@ $("list").onclick=()=>{
   items.forEach(([b,c,v])=>{const el=document.createElement("div");el.className="item";el.innerHTML=`<b></b><span></span>`;el.querySelector("b").textContent=ref(b,c,v);el.querySelector("span").textContent=text(b,c,v);el.onclick=()=>{close();goTo(b,c,v)};panel.appendChild(el)});
 };
 let navTab=0;
-function showBooks(){
-  navTab=cur.b>=39?1:0;
+function showBooks(from=cur.b){
+  navTab=from>=39?1:0;
   const draw=()=>{
     open(`<h2>어디를 읽을까요?</h2><div class="tabs"><button data-t="0" class="${navTab?"":"on"}">구약 39권</button><button data-t="1" class="${navTab?"on":""}">신약 27권</button></div><div id="books"></div><button class="fbrow" id="fbopen"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg><span>건의·문의하기<small>불편한 점이나 바라는 기능을 알려주세요</small></span></button><button class="again" id="tagain">사용법 다시 보기</button><p class="credit">본문: 성경전서 개역한글판 · 대한성서공회</p>`);
     const box=$("books");
@@ -623,31 +639,31 @@ function showChapters(b){
   panel.querySelector("h2").textContent=`${BIBLE[b].n} · ${n}${unit(b)}`;panel.querySelector(".bk").textContent=INTRO[b];
   const g=$("chs");
   for(let c=1;c<=n;c++){const x=document.createElement("button");x.textContent=c;if(b===cur.b&&c===cur.c)x.className="cur";x.onclick=()=>{close();goTo(b,c,c===1?0:1,c===1?null:`${BIBLE[b].n} ${c}${unit(b)}`)};g.appendChild(x)}
-  panel.querySelector(".back").onclick=showBooks;
+  panel.querySelector(".back").onclick=()=>showBooks(b);
 }
-$("nav").onclick=showBooks;pos.onclick=showBooks;
+$("nav").onclick=pos.onclick=()=>showBooks();
 window.addEventListener("resize",()=>{feed.querySelectorAll(".verse,.intro p").forEach(balance);const el=findCard(cur.b,cur.c,cur.v);if(el)feed.scrollTop=el.offsetTop});
 
 // 별점 요청: 스토어 앱에서만, 3번째·12번째로 열었을 때 1분쯤 읽은 뒤 한 번씩 (애플·구글 기본 별점 창)
 (()=>{
-  const C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.registerPlugin))return;
+  const review=nativePlugin("InAppReview");if(!review)return;
   const n=(store.get("opens",0)||0)+1;store.set("opens",n);
   if(n!==3&&n!==12)return;
-  setTimeout(()=>{if(document.hidden||sheet.classList.contains("open")||$("tour"))return;try{C.registerPlugin("InAppReview").requestReview().catch(()=>{})}catch(e){}},60000);
+  setTimeout(()=>{if(document.hidden||sheet.classList.contains("open")||$("tour"))return;try{review.requestReview().catch(()=>{})}catch(e){}},60000);
 })();
 
 // ── 편지 탭: 매일 한 통. 위로 넘기면 다음 편지. 구절은 bible.json 원문에서 가져옴 ──
-let LET=[],tab="letter",resumeMsg=null;
+let LET=[],tab="letter",resumeMsg=null,builtDay="";
 const LET_DAY0=Date.UTC(2026,11,16);
 function todayIdx(n){const d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-LET_DAY0)/864e5);return ((k%n)+n)%n}
 const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("seen")}),{threshold:.55});
 function buildLetters(){
   const box=$("letters"),n=LET.length;if(!n)return;box.innerHTML="";
-  const t0=todayIdx(n),d=new Date();
+  const t0=todayIdx(n),d=new Date();builtDay=d.toDateString();
   for(let k=0;k<n;k++){
     const l=LET[(t0+k)%n],[b,c,v]=l.r,full=text(b,c,v),q=l.q&&full.includes(l.q)?l.q:full;
     const sec=document.createElement("section");sec.className="lc";
-    sec.innerHTML=`<div class="lp"><span class="tg"></span>${k===0?`<span class="dt">오늘의 편지 · ${d.getMonth()+1}월 ${d.getDate()}일</span>`:""}<h2></h2><div class="hand"></div><div class="lb"><button class="sd">💌 친구에게 보내기</button><button class="go">📖 이 장 읽기</button></div>${k===0?`<div class="lhint">↑ 위로 넘기면 다음 편지</div>`:""}</div>`;
+    sec.innerHTML=`<div class="lp"><div class="ls"><span class="tg"></span>${k===0?`<span class="dt">오늘의 편지 · ${d.getMonth()+1}월 ${d.getDate()}일</span>`:""}<h2></h2><div class="hand"></div></div>${k===0?`<div class="lhint">↑ 위로 넘기면 다음 편지</div>`:""}<div class="lb"><button class="sd">💌 친구에게 보내기</button><button class="go">📖 이 장 읽기</button></div></div>`;
     sec.querySelector(".tg").textContent=l.tag;sec.querySelector("h2").textContent=l.title;
     const h=sec.querySelector(".hand");let i=0;
     const line=(t,cls)=>{const p=document.createElement("p");p.textContent=t;if(cls)p.className=cls;p.style.setProperty("--i",i++);h.appendChild(p)};
@@ -664,7 +680,11 @@ function buildLetters(){
   end.querySelector("button").onclick=()=>setTab("bible");box.appendChild(end);
   box.scrollTop=0;
 }
+// 앱을 켜 둔 채 날이 바뀌면 다시 볼 때 그날 편지로 바꿈
+const freshLetters=()=>{if(LET.length&&builtDay!==new Date().toDateString())buildLetters()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)freshLetters()});
 function setTab(t){
+  if(t==="letter")freshLetters();
   tab=t;document.body.classList.toggle("bt",t==="bible");$("tabL").classList.toggle("on",t==="letter");$("tabB").classList.toggle("on",t==="bible");
   if(t==="bible"){if(!store.get("tour1",0)){setTimeout(tour,300)}else if(resumeMsg){toast(resumeMsg)}resumeMsg=null}
 }
@@ -693,7 +713,7 @@ const TOUR=[
 function tour(){
   if($("tour"))return;
   const T=document.createElement("div");T.id="tour";T.setAttribute("role","dialog");T.setAttribute("aria-label","사용법 안내");
-  T.innerHTML=`<div class="hole"></div><div class="cap"><div class="up" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></svg></div><h3></h3><p></p><div class="dots"></div><div class="ft"><button type="button" class="sk">건너뛰기</button><span></span></div></div>`;
+  T.innerHTML=`<div class="hole"></div><div class="cap"><div class="up" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></svg></div><h3></h3><p></p><div class="dots"></div><div class="ft"><button type="button" class="skip">건너뛰기</button><span></span></div></div>`;
   document.body.appendChild(T);
   const hole=T.querySelector(".hole"),cap=T.querySelector(".cap"),up=T.querySelector(".up");
   T.querySelector(".dots").innerHTML=TOUR.map(()=>"<i></i>").join("");
@@ -715,7 +735,7 @@ function tour(){
     cap.classList.remove("in");void cap.offsetWidth;cap.classList.add("in");place();
   };
   const key=e=>{if(e.key==="Escape")end();else if(["Enter"," ","ArrowDown","ArrowRight","ArrowUp"].includes(e.key)){e.preventDefault();show(i+1)}};
-  T.addEventListener("pointerup",e=>{e.preventDefault();if(e.target.closest(".sk"))end();else show(i+1)});
+  T.addEventListener("pointerup",e=>{e.preventDefault();if(e.target.closest(".skip"))end();else show(i+1)});
   T.addEventListener("touchmove",e=>e.preventDefault(),{passive:false});
   T.addEventListener("wheel",e=>e.preventDefault(),{passive:false});
   addEventListener("keydown",key);addEventListener("resize",place);
@@ -741,11 +761,10 @@ load().then(data=>{
 
 /* 후원(인앱결제) — 스토어 앱에서만 보임. 웹에서는 숨김(애플·구글 규칙) */
 const Tip=(()=>{
-  const C=window.Capacitor, ok=!!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.registerPlugin);
+  const P=nativePlugin("NativePurchases"), ok=!!P;
   const IDS=[["scrollbible.tip3000","커피 한 잔","₩3,000"],["scrollbible.tip4000","커피 두 잔","₩4,000"]];
-  let P=null,prices={};
-  const plug=()=>P||(P=C.registerPlugin("NativePurchases"));
-  async function load(){try{const r=await plug().getProducts({productIdentifiers:IDS.map(x=>x[0]),productType:"inapp"});(r.products||[]).forEach(p=>prices[p.identifier]=p.priceString)}catch(e){}}
+  let prices={};
+  async function load(){try{const r=await P.getProducts({productIdentifiers:IDS.map(x=>x[0]),productType:"inapp"});(r.products||[]).forEach(p=>prices[p.identifier]=p.priceString)}catch(e){}}
   function thanks(){
     const n=(+store.get("tipN",0))+1;store.set("tipN",n);
     open(`<div class="tipty"><div class="h">♥</div><h3>보내주신 마음, 감사히 받았어요</h3><blockquote>하나님이 불의치 아니하사 너희 행위와 그의 이름을 위하여 나타낸 사랑으로 이미 성도를 섬긴 것과 이제도 섬기는 것을 잊어버리지 아니하시느니라</blockquote><cite>히브리서 6:10</cite></div><div class="row2"><button class="pri" id="tipok">계속 읽기</button></div>`);
@@ -753,8 +772,8 @@ const Tip=(()=>{
   }
   async function buy(id,btn){
     const all=panel.querySelectorAll(".tips button");all.forEach(b=>b.disabled=true);
-    try{await plug().purchaseProduct({productIdentifier:id,productType:"inapp",isConsumable:true,quantity:1});thanks()}
-    catch(e){const m=String(e&&(e.message||e.code)||e);if(!/cancel/i.test(m))toast("결제를 마치지 못했어요");all.forEach(b=>b.disabled=false)}
+    try{await P.purchaseProduct({productIdentifier:id,productType:"inapp",isConsumable:true,quantity:1});thanks()}
+    catch(e){const m=`${e&&e.code} ${e&&e.message||e}`;if(!/cancel/i.test(m))toast("결제를 마치지 못했어요");all.forEach(b=>b.disabled=false)}
   }
   async function show(){
     const n=+store.get("tipN",0);
