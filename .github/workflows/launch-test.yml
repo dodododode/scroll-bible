@@ -14,6 +14,10 @@ jobs:
   launch:
     if: "!startsWith(inputs.only, 'boot')"
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34]   # 30 = 업데이트 안 된 옛 폰(크롬 83), 34 = 요즘 폰
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,7 +43,7 @@ jobs:
       - name: Fresh install and first launch on emulators
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           arch: x86_64
           target: google_apis
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
@@ -52,7 +56,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: launch-result
+          name: launch-result-${{ matrix.api }}
           path: launch-out/
   iphone:
     if: "!startsWith(inputs.only, 'boot')"

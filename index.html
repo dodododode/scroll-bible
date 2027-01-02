@@ -59,7 +59,7 @@
   .sbox input{flex:1;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Noto Sans KR",sans-serif;padding:0 14px}
   .sbox input:focus{outline:2px solid var(--acc);outline-offset:-1px}
   .shint{font-size:13px;color:var(--sub);margin:4px 0 10px;line-height:1.6}
-  mark{background:color-mix(in srgb,var(--acc) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+  mark{background:rgba(181,101,74,.22);background:color-mix(in srgb,var(--acc) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
   .tb.on{color:var(--acc)}
   .mlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 16px}
   .mlist button{padding:14px 10px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer;text-align:left}
@@ -107,7 +107,7 @@
   #toast{color:#fff;position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom),12px) + 128px);transform:translate(-50%,6px);background:rgba(20,20,24,.85);padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .13s ease-in,transform .13s ease-in;z-index:40;pointer-events:none;white-space:nowrap}
   #toast.show{opacity:1;transform:translate(-50%,0);transition:opacity .18s ease-out,transform .18s ease-out}
   /* 아래에서 올라오는 창: 배경은 서서히 어두워지고 창은 아래에서 올라옴, 닫을 땐 반대로 더 빠르게 */
-  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease-in .02s,visibility 0s .3s}
+  .sheet{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease-in .02s,visibility 0s .3s}
   .sheet.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .34s ease-out,visibility 0s}
   .sheet .panel{transform:translateY(100%);transition:transform .28s cubic-bezier(.4,0,.8,.3)}
   .sheet.open .panel{transform:translateY(0);transition:transform .46s cubic-bezier(.22,1,.36,1)}
@@ -151,12 +151,12 @@
   .sec h3{font-size:13px;font-weight:500;color:var(--sub);margin-bottom:6px;display:flex;justify-content:space-between}
   .sec p{font-size:15px;line-height:1.65}
   .soon{font-size:14px;color:var(--sub);background:var(--chip);border-radius:12px;padding:12px 14px;line-height:1.6}
-  #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);z-index:50;font-size:14px;color:var(--sub)}
+  #load{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);z-index:50;font-size:14px;color:var(--sub)}
   #load b{font:600 28px "Noto Serif KR",serif;color:var(--ink)}
   #load .bar{width:160px;height:2px;background:var(--line);overflow:hidden}
   /* 로딩 스켈레톤: 실제 화면 모양의 옅은 막대 + 은은한 빛 지나감 */
   .sk{position:relative;overflow:hidden;background:var(--chip);border-radius:8px}
-  .sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--sheet) 55%,transparent),transparent);transform:translateX(-100%);animation:sk 1.4s ease-in-out infinite}
+  .sk::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--sheet) 55%,transparent),transparent);transform:translateX(-100%);animation:sk 1.4s ease-in-out infinite}
   @keyframes sk{to{transform:translateX(100%)}}
   #load .lm{position:absolute;left:0;right:0;bottom:calc(max(env(safe-area-inset-bottom),14px) + 46px);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px}
   /* 시작 화면: 앱 이름만 조용히 떠올랐다가 사라짐 */
@@ -167,10 +167,10 @@
   #load.out{opacity:0;transition:opacity .35s ease-out;pointer-events:none}
   @keyframes spl{from{opacity:0;transform:translateY(8px)}}
   /* 처음 사용법 안내: 화면을 어둡게 하고 한 곳씩 밝혀 설명, 아무 데나 누르거나 넘기면 다음 */
-  #tour{position:fixed;inset:0;z-index:45;touch-action:none;cursor:pointer;opacity:0;transition:opacity .25s ease-out;user-select:none;-webkit-user-select:none}
+  #tour{position:fixed;top:0;right:0;bottom:0;left:0;z-index:45;touch-action:none;cursor:pointer;opacity:0;transition:opacity .25s ease-out;user-select:none;-webkit-user-select:none}
   #tour.on{opacity:1} #tour.bye{opacity:0;transition:opacity .25s ease-in}
   #tour .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 200vmax rgba(12,11,15,.66);transition:left .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-  #tour .hole::after{content:"";position:absolute;inset:-3px;border-radius:16px;border:1.5px solid rgba(255,255,255,.8)}
+  #tour .hole::after{content:"";position:absolute;top:-3px;right:-3px;bottom:-3px;left:-3px;border-radius:16px;border:1.5px solid rgba(255,255,255,.8)}
   #tour .hole.none::after{display:none}
   #tour .cap{position:fixed;left:20px;right:20px;max-width:420px;margin:0 auto;background:var(--sheet);color:var(--ink);border-radius:18px;padding:18px 20px 14px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
   #tour .cap.in{animation:capin .28s ease-out}
