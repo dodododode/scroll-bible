@@ -1,6 +1,13 @@
 name: Android launch test
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'boot = 앱 켜는 순간만 고치기 전후로 녹화'
+        default: ''
+      os:
+        description: '아이폰 검사를 돌릴 기계 (xcode-27 = iOS 27)'
+        default: 'macos-15'
   push:
     branches: [main]
     paths: ['.github/workflows/launch-test.yml']
@@ -8,7 +15,12 @@ permissions:
   contents: write
 jobs:
   launch:
+    if: "!startsWith(inputs.only, 'boot')"
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34]   # 30 = 업데이트 안 된 옛 폰(크롬 83), 34 = 요즘 폰
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,6 +31,14 @@ jobs:
         run: |
           cd app && npm ci && npm run copy-web && npx cap sync android
           cd android && ./gradlew assembleDebug --no-daemon
+      - name: Build self-test APK (every screen and button)
+        run: |
+          cp app/android/app/build/outputs/apk/debug/app-debug.apk normal.apk
+          bash .github/add-selftest.sh app/android/app/src/main/assets/public/index.html
+          cd app/android && ./gradlew assembleDebug --no-daemon -q
+          cp app/build/outputs/apk/debug/app-debug.apk ../../selftest.apk
+          cp ../../normal.apk app/build/outputs/apk/debug/app-debug.apk
+          command -v convert || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -26,7 +46,7 @@ jobs:
       - name: Fresh install and first launch on emulators
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           arch: x86_64
           target: google_apis
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
@@ -39,5 +59,66 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: launch-result
+          name: launch-result-${{ matrix.api }}
           path: launch-out/
+  iphone:
+    if: "!startsWith(inputs.only, 'boot')"
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Build self-test app for the simulator
+        run: |
+          cd app && npm ci && npm run copy-web && npx cap sync ios && cd ..
+          cd app/ios/App && xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -5
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Run every screen and button on simulators
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          export PATH="$PATH:$HOME/.maestro/bin" MAESTRO_CLI_NO_ANALYTICS=1
+          bash .github/iphone-check.sh
+  boot-android:
+    if: inputs.only == 'boot' || inputs.only == 'boot-android'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: |
+          bash .github/boot-check.sh build-android
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash .github/boot-check.sh android
+  boot-ios:
+    if: inputs.only == 'boot' || startsWith(inputs.only, 'boot-ios')
+    runs-on: ${{ inputs.os || 'macos-15' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: |
+          command -v ffmpeg || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q ffmpeg
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          export PATH="$PATH:$HOME/.maestro/bin" MAESTRO_CLI_NO_ANALYTICS=1
+          bash .github/boot-check.sh ${{ inputs.only == 'boot-ios' && 'ios' || inputs.only == 'boot' && 'ios' || inputs.only == 'boot-ios-phone' && 'ios-phone' || 'ios-splash' }}

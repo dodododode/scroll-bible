@@ -28,15 +28,15 @@
   :root[data-theme=dark]{--bg:#17161b;--ink:#efebe4;--sub:#9d98a3;--line:rgba(239,235,228,.14);--sheet:#211f26;--chip:#2c2a32}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;min-width:0}
   html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;transition:background-color .25s}
-  #feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+  #feed{height:100vh;height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
   #feed::-webkit-scrollbar{display:none}
-  .card{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  .card{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
     padding:calc(max(env(safe-area-inset-top),12px) + 64px) 32px calc(max(env(safe-area-inset-bottom),20px) + 90px);cursor:pointer}
   .ref{font-size:13px;color:var(--sub);letter-spacing:.06em;margin-bottom:26px;display:flex;align-items:center;gap:8px}
   .ref i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
   .verse{font:400 calc(clamp(22px,6.2vw,30px)*var(--fs,1))/1.8 "Noto Serif KR",serif;word-break:keep-all;text-wrap:balance;max-width:600px;max-height:62dvh;overflow:auto;scrollbar-width:none}
   .verse.m{font-size:calc(clamp(19px,5.3vw,25px)*var(--fs,1))} .verse.l{font-size:calc(clamp(17px,4.6vw,21px)*var(--fs,1));line-height:1.75} .verse.xl{font-size:calc(clamp(15px,4.1vw,19px)*var(--fs,1));line-height:1.7}
-  .verse{max-height:calc(100dvh - 210px)}
+  .verse{max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px)}
   .tap{margin-top:26px;font-size:12px;color:var(--sub)}
   .intro .kind{font-size:12px;letter-spacing:.14em;color:var(--acc);margin-bottom:14px}
   .intro h1{font:600 clamp(40px,12vw,56px)/1.1 "Noto Serif KR",serif;margin-bottom:18px}
@@ -50,16 +50,17 @@
   .hint{margin-top:18px;font-size:12px;color:var(--sub)}
   #top{position:fixed;top:0;left:0;right:0;padding:max(env(safe-area-inset-top),12px) 20px 0;z-index:5;pointer-events:none;background:linear-gradient(var(--bg) 70%,transparent)}
   #top .row{display:flex;justify-content:space-between;align-items:center;height:36px}
-  #top .name{font-size:13px;color:var(--sub)}
+  #top .name{font-size:13px;color:var(--sub);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .tb{pointer-events:auto;width:38px;height:38px;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;border-radius:50%}
   .tb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .tb.aa{font:500 15px "Noto Serif KR",serif;width:auto;padding:0 8px}
-  #top .rt{display:flex;align-items:center;gap:2px}
+  #top .rt{display:flex;align-items:center;gap:2px;flex:0 0 auto;max-width:100%}
+  #top .rt .tb{flex:none}
   .sbox{display:flex;gap:8px;margin-bottom:10px}
   .sbox input{flex:1;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Noto Sans KR",sans-serif;padding:0 14px}
   .sbox input:focus{outline:2px solid var(--acc);outline-offset:-1px}
   .shint{font-size:13px;color:var(--sub);margin:4px 0 10px;line-height:1.6}
-  mark{background:color-mix(in srgb,var(--acc) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+  mark{background:rgba(181,101,74,.22);background:color-mix(in srgb,var(--acc) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
   .tb.on{color:var(--acc)}
   .mlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 16px}
   .mlist button{padding:14px 10px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer;text-align:left}
@@ -87,7 +88,8 @@
   .styles{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px;scrollbar-width:none;padding:2px}
   .styles button{flex:none;height:36px;padding:0 12px;border-radius:18px;border:2px solid transparent;cursor:pointer;font:500 12px "Noto Sans KR",sans-serif;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
   .styles button.on{border-color:var(--ink)}
-  #pos{pointer-events:auto;border:0;background:none;color:var(--ink);font:500 14px "Noto Sans KR",sans-serif;padding:8px 2px 8px 10px;cursor:pointer;min-height:36px}
+  #pos{pointer-events:auto;border:0;background:none;color:var(--ink);font:500 14px "Noto Sans KR",sans-serif;padding:8px 2px 8px 10px;cursor:pointer;min-height:36px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:340px){#top{padding-left:14px;padding-right:14px}#top .name{visibility:hidden}#pos{font-size:13px;padding-left:6px}}/* 작은 폰+큰 글자: 위쪽 줄이 두 줄로 밀리지 않게 */
   #pos::after{content:" ▾";color:var(--sub)}
   #prog{margin-top:8px;height:2px;background:var(--line);border-radius:1px;overflow:hidden}
   #prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
@@ -107,7 +109,7 @@
   #toast{color:#fff;position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom),12px) + 128px);transform:translate(-50%,6px);background:rgba(20,20,24,.85);padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .13s ease-in,transform .13s ease-in;z-index:40;pointer-events:none;white-space:nowrap}
   #toast.show{opacity:1;transform:translate(-50%,0);transition:opacity .18s ease-out,transform .18s ease-out}
   /* 아래에서 올라오는 창: 배경은 서서히 어두워지고 창은 아래에서 올라옴, 닫을 땐 반대로 더 빠르게 */
-  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease-in .02s,visibility 0s .3s}
+  .sheet{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease-in .02s,visibility 0s .3s}
   .sheet.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .34s ease-out,visibility 0s}
   .sheet .panel{transform:translateY(100%);transition:transform .28s cubic-bezier(.4,0,.8,.3)}
   .sheet.open .panel{transform:translateY(0);transition:transform .46s cubic-bezier(.22,1,.36,1)}
@@ -116,7 +118,7 @@
   @keyframes pinin{from{opacity:0;transform:translateY(5px)}}
   .tabs button,.styles button,.mlist button,.row2 button,.grid button,.exs button{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease}
   .fsrow .dots i{transition:width .2s ease,height .2s ease,background-color .2s ease}
-  .panel{width:100%;max-width:720px;margin:0 auto;max-height:82dvh;overflow:auto;background:var(--sheet);color:var(--ink);border-radius:20px 20px 0 0;padding:10px 22px max(env(safe-area-inset-bottom),22px)}
+  .panel{width:100%;max-width:720px;margin:0 auto;max-height:82vh;max-height:82dvh;overflow:auto;background:var(--sheet);color:var(--ink);border-radius:20px 20px 0 0;padding:10px 22px max(env(safe-area-inset-bottom),22px)}
   .grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
   .panel h2{font-size:16px;font-weight:500;margin-bottom:14px}
   .close{float:right;background:none;border:0;color:var(--ink);font-size:22px;cursor:pointer;width:44px;height:36px;margin:-6px -12px 0 0}
@@ -151,12 +153,12 @@
   .sec h3{font-size:13px;font-weight:500;color:var(--sub);margin-bottom:6px;display:flex;justify-content:space-between}
   .sec p{font-size:15px;line-height:1.65}
   .soon{font-size:14px;color:var(--sub);background:var(--chip);border-radius:12px;padding:12px 14px;line-height:1.6}
-  #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);z-index:50;font-size:14px;color:var(--sub)}
+  #load{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);z-index:50;font-size:14px;color:var(--sub)}
   #load b{font:600 28px "Noto Serif KR",serif;color:var(--ink)}
   #load .bar{width:160px;height:2px;background:var(--line);overflow:hidden}
   /* 로딩 스켈레톤: 실제 화면 모양의 옅은 막대 + 은은한 빛 지나감 */
   .sk{position:relative;overflow:hidden;background:var(--chip);border-radius:8px}
-  .sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--sheet) 55%,transparent),transparent);transform:translateX(-100%);animation:sk 1.4s ease-in-out infinite}
+  .sk::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--sheet) 55%,transparent),transparent);transform:translateX(-100%);animation:sk 1.4s ease-in-out infinite}
   @keyframes sk{to{transform:translateX(100%)}}
   #load .lm{position:absolute;left:0;right:0;bottom:calc(max(env(safe-area-inset-bottom),14px) + 46px);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px}
   /* 시작 화면: 앱 이름만 조용히 떠올랐다가 사라짐 */
@@ -167,10 +169,10 @@
   #load.out{opacity:0;transition:opacity .35s ease-out;pointer-events:none}
   @keyframes spl{from{opacity:0;transform:translateY(8px)}}
   /* 처음 사용법 안내: 화면을 어둡게 하고 한 곳씩 밝혀 설명, 아무 데나 누르거나 넘기면 다음 */
-  #tour{position:fixed;inset:0;z-index:45;touch-action:none;cursor:pointer;opacity:0;transition:opacity .25s ease-out;user-select:none;-webkit-user-select:none}
+  #tour{position:fixed;top:0;right:0;bottom:0;left:0;z-index:45;touch-action:none;cursor:pointer;opacity:0;transition:opacity .25s ease-out;user-select:none;-webkit-user-select:none}
   #tour.on{opacity:1} #tour.bye{opacity:0;transition:opacity .25s ease-in}
   #tour .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 200vmax rgba(12,11,15,.66);transition:left .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-  #tour .hole::after{content:"";position:absolute;inset:-3px;border-radius:16px;border:1.5px solid rgba(255,255,255,.8)}
+  #tour .hole::after{content:"";position:absolute;top:-3px;right:-3px;bottom:-3px;left:-3px;border-radius:16px;border:1.5px solid rgba(255,255,255,.8)}
   #tour .hole.none::after{display:none}
   #tour .cap{position:fixed;left:20px;right:20px;max-width:420px;margin:0 auto;background:var(--sheet);color:var(--ink);border-radius:18px;padding:18px 20px 14px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
   #tour .cap.in{animation:capin .28s ease-out}
@@ -213,6 +215,7 @@
   .ls{flex:1;min-height:0;padding:20px 22px 12px;overflow:auto;scrollbar-width:none;
     background-image:repeating-linear-gradient(transparent 0 37px,var(--line) 37px 38px);background-position:0 96px;background-attachment:local}
   .ls::-webkit-scrollbar{display:none}
+  .ls.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}/* 아래에 글이 더 있으면 글줄이 뚝 잘리지 않고 옅어지게 */
   .ls .tg{display:inline-block;font-size:12.5px;padding:4px 11px;border-radius:20px;background:var(--chip);color:var(--sub)}
   .ls .dt{float:right;font-size:12px;color:var(--sub);margin-top:5px}
   .ls h2{font:600 20px/1.4 "Noto Serif KR",serif;margin:12px 0 6px;word-break:keep-all}
@@ -223,13 +226,13 @@
   .lv small{display:block;margin-top:6px;font:400 12px "Noto Sans KR",sans-serif;color:var(--sub)}
   .lsign{text-align:right}
   .lb{flex:none;padding:8px 16px 16px;display:flex;gap:8px}
-  .lb button{flex:1;height:46px;border-radius:12px;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--sheet);color:var(--ink)}
+  .lb button{flex:1 1 auto;min-height:46px;padding:5px 6px;line-height:1.25;word-break:keep-all;border-radius:12px;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--sheet);color:var(--ink)}
   .lb button.go{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
   .lhint{flex:none;padding-top:6px;text-align:center;font-size:12px;color:var(--sub)}
   .lend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;color:var(--sub);font-size:15px;line-height:1.7}
   .lend b{font:600 20px "Noto Serif KR",serif;color:var(--ink)}
   .lend button{margin-top:8px;height:46px;padding:0 22px;border-radius:12px;border:0;background:var(--ink);color:var(--sheet);font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
-  @media (max-height:760px){.hand{font-size:calc(22px*var(--fs,1));line-height:31px}.ls{background-image:repeating-linear-gradient(transparent 0 30px,var(--line) 30px 31px);background-position:0 86px;padding:16px 18px 8px}.ls h2{font-size:18px;margin:8px 0 4px}.lv{font-size:calc(14.5px*var(--fs,1));line-height:1.65;padding:10px 12px 9px;margin:6px 0}.lb button{height:42px}.lc{padding-top:calc(max(env(safe-area-inset-top),12px) + 42px)}}
+  @media (max-height:760px){.hand{font-size:calc(22px*var(--fs,1));line-height:31px}.ls{background-image:repeating-linear-gradient(transparent 0 30px,var(--line) 30px 31px);background-position:0 86px;padding:16px 18px 8px}.ls h2{font-size:18px;margin:8px 0 4px}.lv{font-size:calc(14.5px*var(--fs,1));line-height:1.65;padding:10px 12px 9px;margin:6px 0}.lb button{min-height:42px}.lc{padding-top:calc(max(env(safe-area-inset-top),12px) + 42px)}}
   @media (prefers-reduced-motion:reduce){.hand>*,.lc.seen .hand>*{opacity:1;transform:none;transition:none}#letters,#lhd{transition:none}}
 .tipln{display:block;margin:10px 0 0;background:none;border:0;color:var(--sub);font:400 13px "Noto Sans KR",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
 .tipp{word-break:keep-all;font-size:15px;line-height:1.75;margin-bottom:18px}
@@ -282,7 +285,7 @@ const nativePlugin=n=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.
 let BIBLE=[];const XREF={};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let saved=new Set(store.get("saved2",[]));
-let cur={b:0,c:1,v:0},chunks=[],busy=false,themeG=null;
+let cur={b:0,c:1,v:0},chunks=[],themeG=null;
 const $=id=>document.getElementById(id);
 const feed=$("feed"),pos=$("pos"),saveBtn=$("save"),sheet=$("sheet"),panel=$("panel");
 const unit=b=>BIBLE[b].n==="시편"?"편":"장";
@@ -298,7 +301,8 @@ function prevCh(b,c){if(c>1)return[b,c-1];if(b>0)return[b-1,BIBLE[b-1].c.length]
 function applyTheme(b){const g=grp(b);if(g===themeG)return;themeG=g;const r=document.documentElement.style;r.setProperty("--acc",g[3]);r.setProperty("--bg",dark()?g[5]:g[4])}
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{themeG=null;applyTheme(cur.b)});
 
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const d=e.target.dataset;cur={b:+d.b,c:+d.c,v:+d.v};store.set("last2",[cur.b,cur.c,cur.v]);refresh();grow(e.target);e.target.classList.add("seen")}})},{root:feed,threshold:[.6]});
+const here=card=>{const d=card.dataset;cur={b:+d.b,c:+d.c,v:+d.v};store.set("last2",[cur.b,cur.c,cur.v]);refresh()};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){e.target.classList.add("seen");if(!placing){here(e.target);after()}}})},{root:feed,threshold:[.6]});
 
 function makeChapter(b,c){
   const frag=document.createDocumentFragment(),vs=BIBLE[b].c[c-1];let n=0;
@@ -326,31 +330,57 @@ function balance(el){
   el.style.maxWidth="";const full=el.clientWidth;if(!full)return;
   const h=el.scrollHeight,lh=parseFloat(getComputedStyle(el).lineHeight)||30;if(h<lh*1.6)return;
   let lo=full*0.4,hi=full;
-  while(hi-lo>4){const m=(lo+hi)/2;el.style.maxWidth=m+"px";if(el.scrollHeight>h)lo=m;else hi=m}
+  while(hi-lo>4){const m=(lo+hi)/2;el.style.maxWidth=m+"px";if(el.scrollHeight>h||el.scrollWidth>el.clientWidth)lo=m;else hi=m}
   el.style.maxWidth=Math.ceil(hi)+"px";
 }
 const balanceAll=root=>requestAnimationFrame(()=>root.querySelectorAll(".verse,.intro p").forEach(balance));
 const removeCards=l=>l.forEach(el=>{io.unobserve(el);el.remove()});
-const H=()=>feed.clientHeight;
-function grow(card){
-  if(busy)return;busy=true;
-  const cards=feed.children,idx=[...cards].indexOf(card);
-  if(idx>cards.length-4){const l=chunks[chunks.length-1],nx=nextCh(l.b,l.c);
-    if(nx){const{frag,n}=makeChapter(nx[0],nx[1]);feed.appendChild(frag);chunks.push({b:nx[0],c:nx[1],n});balanceAll(feed);
-      if(chunks.length>4){const f=chunks.shift(),top=feed.scrollTop;removeCards([...cards].slice(0,f.n));feed.scrollTop=top-f.n*H()}}}
-  else if(idx<3){const f=chunks[0],pv=prevCh(f.b,f.c);
-    if(pv){const{frag,n}=makeChapter(pv[0],pv[1]),top=feed.scrollTop;feed.insertBefore(frag,feed.firstChild);balanceAll(feed);feed.scrollTop=top+n*H();chunks.unshift({b:pv[0],c:pv[1],n});
-      if(chunks.length>4){const l=chunks.pop();removeCards([...cards].slice(cards.length-l.n))}}}
-  busy=false;
+// 카드를 화면에 정확히 맞춤. 아이폰은 스크롤이 따로 돌아서 방금 정한 위치를 예전 위치로 되돌리는 일이 있어,
+// 자리가 잡힐 때까지 몇 번 확인하고 그동안은 '지금 읽는 곳'을 바꾸지 않음. 손가락이 닿으면 바로 놓아줌
+let placing=null,touching=false,lastMove=0,tidyT=0;
+function place(card){
+  const me=placing={};let good=0,n=0;
+  const put=()=>{if(Math.abs(feed.scrollTop-card.offsetTop)>1){feed.scrollTop=card.offsetTop;return false}return true};
+  const tick=()=>{if(placing!==me)return;if(!card.isConnected){placing=null;return}good=put()?good+1:0;if(good<6&&++n<40)setTimeout(tick,50);else{placing=null;here(card);tidySoon()}};
+  put();setTimeout(tick,50);
+}
+const nowCard=()=>feed.children[Math.round(feed.scrollTop/(feed.clientHeight||1))]||feed.lastElementChild;
+const release=()=>{if(placing){placing=null;const c=nowCard();if(c)here(c)}};
+feed.addEventListener("touchstart",()=>{touching=true;release()},{passive:true});
+["touchend","touchcancel"].forEach(t=>feed.addEventListener(t,e=>{touching=e.touches.length>0;tidySoon()},{passive:true}));
+feed.addEventListener("wheel",release,{passive:true});addEventListener("keydown",release);
+feed.addEventListener("scroll",()=>{lastMove=Date.now();tidySoon()},{passive:true});
+// 뒤에 붙이기는 위치가 안 바뀌어서 언제든 해도 됨. 앞에 붙이기·지우기는 위치를 다시 맞춰야 해서 화면이 멈춰 있을 때만 함
+const NEAR=12;
+function after(){
+  const idx=[...feed.children].indexOf(nowCard());let added=false;
+  while(feed.children.length-idx<=NEAR){const l=chunks[chunks.length-1],nx=nextCh(l.b,l.c);if(!nx)break;const{frag,n}=makeChapter(nx[0],nx[1]);feed.appendChild(frag);chunks.push({b:nx[0],c:nx[1],n});added=true}
+  if(added)balanceAll(feed);
+}
+function before(idx,want=NEAR){
+  let added=0;
+  while(idx+added<want){const f=chunks[0],pv=prevCh(f.b,f.c);if(!pv)break;const{frag,n}=makeChapter(pv[0],pv[1]);feed.insertBefore(frag,feed.firstChild);chunks.unshift({b:pv[0],c:pv[1],n});added+=n}
+  return added;
+}
+const tidySoon=()=>{clearTimeout(tidyT);tidyT=setTimeout(tidy,200)};
+function tidy(){
+  if(!chunks.length||placing||touching)return;if(Date.now()-lastMove<180){tidySoon();return}
+  const card=nowCard();if(!card)return;after();
+  const cards=feed.children;let idx=[...cards].indexOf(card),moved=idx<20?before(idx,40):0;idx+=moved;
+  while(chunks.length>3&&idx-chunks[0].n>=90){const f=chunks.shift();removeCards([...cards].slice(0,f.n));idx-=f.n;moved=1}
+  while(chunks.length>3&&cards.length-idx-chunks[chunks.length-1].n>60){const l=chunks.pop();removeCards([...cards].slice(cards.length-l.n))}
+  if(moved){balanceAll(feed);place(card)}
 }
 const findCard=(b,c,v)=>{if(v)v=firstOf(b,c,v);return [...feed.children].find(e=>+e.dataset.b===b&&+e.dataset.c===c&&+e.dataset.v===v)};
 function goTo(b,c,v,msg){
   removeCards([...feed.children]);chunks=[];
   const x=makeChapter(b,c);feed.appendChild(x.frag);chunks.push({b,c,n:x.n});
+  // 앞뒤 장을 미리 붙여 두고 나서 한 번만 자리를 맞춤
+  const el=findCard(b,c,v)||feed.firstElementChild;before([...feed.children].indexOf(el));
   const nx=nextCh(b,c);if(nx){const y=makeChapter(nx[0],nx[1]);feed.appendChild(y.frag);chunks.push({b:nx[0],c:nx[1],n:y.n})}
   cur={b,c,v};store.set("last2",[b,c,v]);refresh();
   feed.querySelectorAll(".verse,.intro p").forEach(balance);
-  const el=findCard(b,c,v);feed.scrollTop=el?el.offsetTop:0;
+  place(el);
   if(msg)toast(msg);
 }
 function refresh(){
@@ -517,7 +547,7 @@ async function clip(t){
 
 // ── 글씨 크기 ──
 const FS=[.85,1,1.15,1.3,1.5];let fsI=store.get("fs",1);
-const setFs=i=>{fsI=Math.max(0,Math.min(FS.length-1,i));store.set("fs",fsI);document.documentElement.style.setProperty("--fs",FS[fsI]);if(BIBLE.length){feed.querySelectorAll(".verse,.intro p").forEach(balance);const el=findCard(cur.b,cur.c,cur.v);if(el)feed.scrollTop=el.offsetTop}};
+const setFs=i=>{fsI=Math.max(0,Math.min(FS.length-1,i));store.set("fs",fsI);document.documentElement.style.setProperty("--fs",FS[fsI]);if(BIBLE.length){feed.querySelectorAll(".verse,.intro p").forEach(balance);const el=findCard(cur.b,cur.c,cur.v);if(el)place(el)}};
 document.documentElement.style.setProperty("--fs",FS[fsI]);
 $("fsb").onclick=()=>{
   open(`<h2>글씨 크기</h2><div class="fsrow"><button id="fsm" aria-label="작게" style="font-size:14px">가</button><div class="dots" id="fsd"></div><button id="fsp" aria-label="크게" style="font-size:22px">가</button></div><div class="fsdemo">여호와는 나의 목자시니 내가 부족함이 없으리로다</div>`);
@@ -542,7 +572,7 @@ $("mus").onclick=e=>{
 // ── 검색 ──
 const ABBR="창 출 레 민 신 수 삿 룻 삼상 삼하 왕상 왕하 대상 대하 스 느 에 욥 시 잠 전 아 사 렘 애 겔 단 호 욜 암 옵 욘 미 나 합 습 학 슥 말 마 막 눅 요 행 롬 고전 고후 갈 엡 빌 골 살전 살후 딤전 딤후 딛 몬 히 약 벧전 벧후 요일 요이 요삼 유 계".split(" ");
 function parseRef(q){
-  const m=q.replace(/\s+/g,"").match(/^([가-힣0-9]+?)(\d+)(?:[:장편](\d+)?절?)?$/);if(!m)return null;
+  const m=q.replace(/\s+/g,"").replace(/^요한([일이삼])서/,(_,n)=>`요한${"일이삼".indexOf(n)+1}서`).match(/^([가-힣0-9]+?)(\d+)(?:[:장편](\d+)?절?)?$/);if(!m)return null;
   const name=m[1];let b=BIBLE.findIndex(x=>x.n===name);if(b<0)b=ABBR.indexOf(name);
   if(b<0)b=BIBLE.findIndex(x=>x.n.startsWith(name));if(b<0)return null;
   const c=+m[2],v=m[3]?+m[3]:0;if(!BIBLE[b].c[c-1])return null;if(v&&BIBLE[b].c[c-1][v-1]===undefined)return null;return [b,c,v];
@@ -642,7 +672,7 @@ function showChapters(b){
   panel.querySelector(".back").onclick=()=>showBooks(b);
 }
 $("nav").onclick=pos.onclick=()=>showBooks();
-window.addEventListener("resize",()=>{feed.querySelectorAll(".verse,.intro p").forEach(balance);const el=findCard(cur.b,cur.c,cur.v);if(el)feed.scrollTop=el.offsetTop});
+window.addEventListener("resize",()=>{feed.querySelectorAll(".verse,.intro p").forEach(balance);const el=findCard(cur.b,cur.c,cur.v);if(el)place(el)});
 
 // 별점 요청: 스토어 앱에서만, 3번째·12번째로 열었을 때 1분쯤 읽은 뒤 한 번씩 (애플·구글 기본 별점 창)
 (()=>{
@@ -656,6 +686,8 @@ window.addEventListener("resize",()=>{feed.querySelectorAll(".verse,.intro p").f
 let LET=[],tab="letter",resumeMsg=null,builtDay="";
 const LET_DAY0=Date.UTC(2026,11,16);
 function todayIdx(n){const d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-LET_DAY0)/864e5);return ((k%n)+n)%n}
+const lmore=e=>e.classList.toggle("more",e.scrollHeight-e.clientHeight-e.scrollTop>6);
+const lro=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>lmore(e.target.closest(".ls")))):null;
 const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("seen")}),{threshold:.55});
 function buildLetters(){
   const box=$("letters"),n=LET.length;if(!n)return;box.innerHTML="";
@@ -674,6 +706,7 @@ function buildLetters(){
     sec.querySelector(".sd").onclick=()=>sendLetter(l);
     sec.querySelector(".go").onclick=()=>{setTab("bible");goTo(b,c,v,`편지 속 말씀부터 읽어요 · ${ref(b,c,v)}`)};
     box.appendChild(sec);lio.observe(sec);
+    const ls=sec.querySelector(".ls");ls.addEventListener("scroll",()=>lmore(ls),{passive:true});if(lro){lro.observe(ls);lro.observe(h)}
   }
   const end=document.createElement("section");end.className="lc";
   end.innerHTML=`<div class="lend"><b>오늘은 여기까지예요</b>내일 새 편지가 와요 💌<br>그동안 성경을 넘겨 읽어 볼까요?<button>성경 읽으러 가기</button></div>`;
@@ -756,7 +789,7 @@ load().then(data=>{
   if(l&&BIBLE[l[0]]&&BIBLE[l[0]].c[l[1]-1]&&(l[2]===0||BIBLE[l[0]].c[l[1]-1][l[2]-1]!==undefined)){goTo(l[0],l[1],l[2]);if(l[2])resumeMsg="이어서 읽어요 · "+ref(l[0],l[1],l[2])}
   else goTo(0,1,0);
   fetch("letters.json").then(r=>r.json()).then(x=>{LET=x;buildLetters()}).catch(()=>setTab("bible"));
-  if(document.fonts)document.fonts.ready.then(()=>{feed.querySelectorAll(".verse,.intro p").forEach(balance);const el=findCard(cur.b,cur.c,cur.v);if(el)feed.scrollTop=el.offsetTop});
+  if(document.fonts)document.fonts.ready.then(()=>{feed.querySelectorAll(".verse,.intro p").forEach(balance);const el=findCard(cur.b,cur.c,cur.v);if(el)place(el)});
 }).catch(()=>{$("lmsg").textContent="불러오지 못했어요. 새로고침해 주세요."});
 
 /* 후원(인앱결제) — 스토어 앱에서만 보임. 웹에서는 숨김(애플·구글 규칙) */
@@ -764,24 +797,45 @@ const Tip=(()=>{
   const P=nativePlugin("NativePurchases"), ok=!!P;
   const IDS=[["scrollbible.tip3000","커피 한 잔","₩3,000"],["scrollbible.tip4000","커피 두 잔","₩4,000"]];
   let prices={};
-  async function load(){try{const r=await P.getProducts({productIdentifiers:IDS.map(x=>x[0]),productType:"inapp"});(r.products||[]).forEach(p=>prices[p.identifier]=p.priceString)}catch(e){}}
+  const android=ok&&window.Capacitor.getPlatform()==="android";
+  // 결제 플러그인은 한 번에 하나씩만 부름 (동시에 부르면 앞의 것이 끊김). 결제 말고는 10초 넘게 답이 없으면 포기하고 다음으로
+  let line=Promise.resolve(),buying=false;
+  const inLine=(f,ms)=>{const r=line.then(()=>ms?Promise.race([f(),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),ms))]):f());line=r.catch(()=>{});return r};
+  async function load(){try{const r=await inLine(()=>P.getProducts({productIdentifiers:IDS.map(x=>x[0]),productType:"inapp"}),10000);(r.products||[]).forEach(p=>prices[p.identifier]=p.priceString)}catch(e){}}
+  // 안드로이드: 돈은 냈는데 마무리가 안 된 결제(앱이 꺼짐, 나중에 승인됨)를 마저 끝냄. 안 끝내면 구글이 3일 뒤 환불하고 그동안 다시 살 수도 없음
+  async function settle(){
+    if(!android)return 0;let n=0,fresh=0;
+    try{
+      const r=await inLine(()=>P.getPurchases({productType:"inapp"}),10000);
+      const mine=(r.purchases||[]).filter(p=>p.purchaseState==="1"&&IDS.some(x=>x[0]===p.productIdentifier));
+      for(const p of mine){await inLine(()=>P.consumePurchase({purchaseToken:p.purchaseToken}),10000);n++;if(store.get("tipTok",[]).includes(p.purchaseToken))continue;fresh++;note(p.purchaseToken)}
+    }catch(e){}
+    if(fresh){store.set("tipWait",0);toast("지난번 응원이 잘 도착했어요. 고맙습니다 ♥")}
+    return n;
+  }
+  const note=tok=>{store.set("tipN",(+store.get("tipN",0))+1);if(tok)store.set("tipTok",[...store.get("tipTok",[]),tok].slice(-20))};
   function thanks(){
-    const n=(+store.get("tipN",0))+1;store.set("tipN",n);
     open(`<div class="tipty"><div class="h">♥</div><h3>보내주신 마음, 감사히 받았어요</h3><blockquote>하나님이 불의치 아니하사 너희 행위와 그의 이름을 위하여 나타낸 사랑으로 이미 성도를 섬긴 것과 이제도 섬기는 것을 잊어버리지 아니하시느니라</blockquote><cite>히브리서 6:10</cite></div><div class="row2"><button class="pri" id="tipok">계속 읽기</button></div>`);
     $("tipok").onclick=close;
   }
-  async function buy(id,btn){
-    const all=panel.querySelectorAll(".tips button");all.forEach(b=>b.disabled=true);
-    try{await P.purchaseProduct({productIdentifier:id,productType:"inapp",isConsumable:true,quantity:1});thanks()}
-    catch(e){const m=`${e&&e.code} ${e&&e.message||e}`;if(!/cancel/i.test(m))toast("결제를 마치지 못했어요");all.forEach(b=>b.disabled=false)}
+  async function buy(id){
+    if(buying){toast("결제가 진행 중이에요");return}
+    buying=true;const lock=v=>{const box=$("tips");if(box)box.querySelectorAll("button").forEach(b=>b.disabled=v)};lock(true);toast("결제 창을 여는 중이에요");
+    try{const r=await inLine(()=>P.purchaseProduct({productIdentifier:id,productType:"inapp",isConsumable:true,quantity:1}));note(r&&r.purchaseToken);thanks();if(r&&r.isAcknowledged===false)setTimeout(settle,5000)}
+    catch(e){const m=`${e&&e.code} ${e&&e.message||e}`;
+      if(/pending/i.test(m)){store.set("tipWait",1);toast("결제 승인을 기다리고 있어요")}
+      else if(/ALREADY_OWNED/i.test(m))toast(await settle()?"지난 결제를 마무리했어요. 다시 눌러 주세요":"지난 결제를 처리하고 있어요. 잠시 뒤 다시 해 주세요");
+      else if(!/cancel/i.test(m))toast("결제를 마치지 못했어요")}
+    finally{buying=false;lock(false)}
   }
   async function show(){
     const n=+store.get("tipN",0);
     open(`<h2>성경 편지 응원하기 ☕</h2><p class="tipp">커피 한 잔의 작은 응원이 큰 힘이 됩니다.<br>보내주신 마음은 매일의 편지와 새 기능을 만드는 데 쓰여요.</p><div class="tips" id="tips"></div><p class="tipn">후원해도 바뀌는 기능은 없어요. 모든 기능은 계속 무료예요.${n?`<br>지금까지 ${n}번 응원해 주셨어요. 고맙습니다.`:""}</p>`);
-    const draw=()=>{const box=$("tips");if(!box)return;box.innerHTML="";IDS.forEach(([id,name,def])=>{const b=document.createElement("button");b.innerHTML="<span></span><b></b>";b.querySelector("span").textContent=name;b.querySelector("b").textContent=prices[id]||def;b.onclick=()=>buy(id,b);box.appendChild(b)})};
+    const draw=()=>{const box=$("tips");if(!box)return;box.innerHTML="";IDS.forEach(([id,name,def])=>{const b=document.createElement("button");b.innerHTML="<span></span><b></b>";b.querySelector("span").textContent=name;b.querySelector("b").textContent=prices[id]||def;b.disabled=buying;b.onclick=()=>buy(id);box.appendChild(b)})};
     draw();if(!Object.keys(prices).length){await load();draw()}
   }
-  if(ok){const t=document.createElement("button");t.id="tabT";t.setAttribute("aria-label","응원");t.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>응원';t.onclick=show;$("tabs").appendChild(t)}
+  if(ok){const t=document.createElement("button");t.id="tabT";t.setAttribute("aria-label","응원");t.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>응원';t.onclick=show;$("tabs").appendChild(t);
+    setTimeout(settle,4000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!buying&&store.get("tipWait",0))settle()})}
   return {ok,show};
 })();
 }

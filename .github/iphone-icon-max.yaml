@@ -1,0 +1,13 @@
+appId: com.apple.springboard
+---
+# 홈 화면 둘째 쪽에서 앱 아이콘을 눌러 켬
+- pressKey: home
+- pressKey: home
+- swipe:
+    start: 85%, 60%
+    end: 15%, 60%
+    duration: 200
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    point: "61%, 25%"
