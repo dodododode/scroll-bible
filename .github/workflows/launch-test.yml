@@ -5,6 +5,9 @@ on:
       only:
         description: 'boot = 앱 켜는 순간만 고치기 전후로 녹화'
         default: ''
+      os:
+        description: '아이폰 검사를 돌릴 기계 (xcode-27 = iOS 27)'
+        default: 'macos-15'
   push:
     branches: [main]
     paths: ['.github/workflows/launch-test.yml']
@@ -105,7 +108,7 @@ jobs:
           script: bash .github/boot-check.sh android
   boot-ios:
     if: inputs.only == 'boot' || startsWith(inputs.only, 'boot-ios')
-    runs-on: macos-15
+    runs-on: ${{ inputs.os || 'macos-15' }}
     timeout-minutes: 45
     steps:
       - uses: actions/setup-java@v4
@@ -118,4 +121,4 @@ jobs:
           command -v ffmpeg || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q ffmpeg
           curl -fsSL https://get.maestro.mobile.dev | bash
           export PATH="$PATH:$HOME/.maestro/bin" MAESTRO_CLI_NO_ANALYTICS=1
-          bash .github/boot-check.sh ${{ inputs.only == 'boot-ios-splash' && 'ios-splash' || 'ios' }}
+          bash .github/boot-check.sh ${{ inputs.only == 'boot-ios' && 'ios' || inputs.only == 'boot' && 'ios' || inputs.only == 'boot-ios-phone' && 'ios-phone' || 'ios-splash' }}

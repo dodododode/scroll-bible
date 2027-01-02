@@ -28,6 +28,25 @@ android)
       done
     done
   done ;;
+ios-phone) # 사용자 폰과 같은 기종(아이폰 13 Pro Max, 가장 새 iOS)에서 지금 스토어 버전과 이 브랜치를 사람처럼 써 보고 비교
+  xcodebuild -version; xcrun simctl list runtimes
+  for v in store after; do
+    d=.; [ $v = store ] && { git worktree add -f ../old 16ce0ec; d=../old; } # 1.4로 나간 커밋
+    (cd $d/app && npm ci --silent && npm run -s copy-web && npx cap sync ios && cd ios/App && xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | grep -E "error:|BUILD")
+    cp -R "$(find $d/app/ios/App/build/Build/Products -name App.app | head -1)" $v.app || exit 1
+  done
+  cp -R after.app self.app; bash .github/add-selftest.sh self.app/public/index.html
+  RT=$(xcrun simctl list runtimes | grep -o "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*" | tail -1); ID=$(xcrun simctl create ph "iPhone 13 Pro Max" $RT) || exit 1; echo "BOOT|기종 $RT"
+  xcrun simctl bootstatus $ID -b >/dev/null; sleep 20
+  for v in store after; do
+    xcrun simctl uninstall $ID $PKG; xcrun simctl install $ID $v.app; rm -f p-*.png
+    maestro --device $ID test .github/iphone-user.yaml > m.txt 2>&1; grep -E "COMPLETED|FAILED|WARN" m.txt | sed "s/^/BOOT|$v /"
+    for f in p-*.png; do sips -s format jpeg -s formatOptions 65 --resampleWidth 390 $f --out o.jpg >/dev/null; echo "IMG|ph-$v-${f%.png}|$(base64 < o.jpg | tr -d '\n')"; done
+  done
+  xcrun simctl uninstall $ID $PKG; xcrun simctl install $ID self.app; xcrun simctl launch --console-pty $ID $PKG > out.txt 2>&1 &
+  for k in $(seq 1 90); do sleep 4; grep -aq "ST|DONE" out.txt && break; done; grep -ao "ST|.*" out.txt | tr -d '\r'
+  xcrun simctl uninstall $ID $PKG; xcrun simctl install $ID after.app
+  maestro --device $ID test .github/iphone-swipe.yaml > m.txt 2>&1 && echo "ST|OK|손가락 넘기기" || { echo "ST|FAIL|손가락 넘기기"; tail -30 m.txt; } ;;
 ios-splash) # 켜는 화면이 검게 나오는 까닭 찾기: 지금 방식(story) / Info.plist 방식(plist)
   (cd app && npm ci --silent && npm run -s copy-web && npx cap sync ios && cd ios/App && xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | grep -E "error:|BUILD")
   A=$(find app/ios/App/build/Build/Products -name App.app | head -1); cp -R $A story.app; cp -R $A plist.app; cp -R $A signed.app
@@ -46,7 +65,7 @@ ios-splash) # 켜는 화면이 검게 나오는 까닭 찾기: 지금 방식(sto
       xcrun simctl terminate $ID $PKG
     done; done; xcrun simctl shutdown $ID; xcrun simctl delete $ID
   }
-  go se "iPhone SE (3rd generation)" $(echo "$RTS" | head -1); go pro "iPhone 16 Pro" $(echo "$RTS" | tail -1) ;;
+  go p13 "iPhone 13 Pro Max" $(echo "$RTS" | tail -1) ;;
 ios)
   for v in before after; do
     d=.; [ $v = before ] && { git worktree add -f ../old origin/main; d=../old; }
