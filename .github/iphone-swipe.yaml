@@ -36,7 +36,7 @@ appId: io.github.dodododode.scrollbible
           duration: 150
 - assertVisible: "요한3서 1:13"
 - repeat:
-    times: 33
+    times: 32
     commands:
       - swipe:
           start: 50%, 68%
