@@ -37,15 +37,16 @@ ios-splash) # 켜는 화면이 검게 나오는 까닭 찾기: 지금 방식(sto
   RTS=$(xcrun simctl list runtimes | grep -o "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*")
   go() {
     local n=$1 ID=$(xcrun simctl create sp$1 "$2" "$3"); xcrun simctl bootstatus $ID -b >/dev/null; sleep 20
-    for v in story signed plist; do for m in light dark; do
+    for v in story plist signed; do for m in light; do
       xcrun simctl ui $ID appearance $m; xcrun simctl uninstall $ID $PKG; xcrun simctl install $ID $v.app; sleep 5
       xcrun simctl io $ID recordVideo --codec h264 --force $n.mov 2>/dev/null & local R=$!
+      xcrun simctl spawn $ID log stream --style compact --predicate 'process == "SpringBoard" OR process CONTAINS "splashboard" OR subsystem CONTAINS "SplashBoard"' > $n.log 2>&1 & local L=$!
       sleep 3; xcrun simctl launch $ID $PKG >/dev/null; sleep 8; kill -INT $R; wait $R; strip $n.mov splash-$n-$v-$m
-      [ $m = light ] && xcrun simctl spawn $ID log show --last 25s --style compact 2>/dev/null | grep -iE "splashboard|launch ?(image|screen|storyboard|interface)|XBLaunch" | cut -c1-330 | head -25 | sed "s/^/LOG $n $v: /"
+      kill $L; grep -iE "splashboard|XBLaunch|launch ?(image|screen|storyboard|interface)" $n.log | cut -c1-330 | head -25 | sed "s/^/LOG $n $v: /"
       xcrun simctl terminate $ID $PKG
     done; done; xcrun simctl shutdown $ID; xcrun simctl delete $ID
   }
-  go pro "iPhone 16 Pro" $(echo "$RTS" | tail -1) & go se "iPhone SE (3rd generation)" $(echo "$RTS" | head -1) & wait ;;
+  go se "iPhone SE (3rd generation)" $(echo "$RTS" | head -1); go pro "iPhone 16 Pro" $(echo "$RTS" | tail -1) ;;
 ios)
   for v in before after; do
     d=.; [ $v = before ] && { git worktree add -f ../old origin/main; d=../old; }
