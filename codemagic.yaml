@@ -36,7 +36,9 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: false
-        submit_to_app_store: true
-        release_type: AFTER_APPROVAL
-        cancel_previous_submissions: true
+        # 1.5: K가 모든 오류 확인 전엔 출시 금지 → TestFlight까지만. 확인 끝나면 App Store Connect에서 직접 심사 제출.
+        # 자동 심사 제출을 다시 켤 땐 submit_to_app_store: true 와 아래 두 줄을 같이 되살리기.
+        submit_to_testflight: true
+        submit_to_app_store: false
+        # release_type: AFTER_APPROVAL
+        # cancel_previous_submissions: true
