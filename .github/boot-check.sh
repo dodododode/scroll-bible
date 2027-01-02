@@ -34,23 +34,33 @@ ios)
     (cd $d/app && npm ci --silent && npm run -s copy-web && npx cap sync ios && cd ios/App && xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | grep -E "error:|warning: .*(storyboard|xcassets)|BUILD") 
     cp -R "$(find $d/app/ios/App/build/Build/Products -name App.app | head -1)" $v.app || exit 1
   done
-  RT=$(xcrun simctl list runtimes | grep -o "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*" | tail -1)
-  for T in "iPhone 16 Pro Max" "iPhone SE (3rd generation)"; do
-    ID=$(xcrun simctl create bt "$T" "$RT"); xcrun simctl bootstatus $ID -b >/dev/null; n=max; [ "${T#*SE}" != "$T" ] && n=se
+  xcrun simctl list runtimes; RTS=$(xcrun simctl list runtimes | grep -o "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*")
+  NEW=$(echo "$RTS" | tail -1); OLD=$(echo "$RTS" | head -1)
+  one() { # 이름 기종 버전
+    local n=$1 ID=$(xcrun simctl create bt$1 "$2" "$3"); xcrun simctl bootstatus $ID -b >/dev/null
     for v in before after; do
-      xcrun simctl uninstall $ID $PKG; xcrun simctl install $ID $v.app; xcrun simctl launch $ID $PKG >/dev/null; sleep 12
+      xcrun simctl uninstall $ID $PKG; xcrun simctl install $ID $v.app; sleep 3
       for m in light dark; do
-        xcrun simctl ui $ID appearance $m; xcrun simctl terminate $ID $PKG; sleep 3
-        xcrun simctl io $ID recordVideo --codec h264 --force b.mov 2>/dev/null & R=$!
-        sleep 3; xcrun simctl launch $ID $PKG >/dev/null; sleep 6; kill -INT $R; wait $R
-        strip b.mov boot-ios-$n-$v-$m
+        xcrun simctl ui $ID appearance $m; sleep 2
+        # 손가락으로 아이콘을 눌러서 켬(명령으로 켜면 켜는 화면이 안 나옴)
+        xcrun simctl io $ID recordVideo --codec h264 --force $n.mov 2>/dev/null & local R=$!
+        maestro --device $ID test .github/iphone-icon.yaml > $n.txt 2>&1 || tail -15 $n.txt
+        sleep 4; kill -INT $R; wait $R; strip $n.mov boot-ios-$n-$v-$m
+        xcrun simctl terminate $ID $PKG; sleep 1
+      done
+      # 새로 깔고 처음 켤 때 글이 뜨기까지 몇 초인지 3번
+      xcrun simctl ui $ID appearance light
+      for k in 1 2 3; do
+        xcrun simctl uninstall $ID $PKG; xcrun simctl install $ID $v.app; sleep 1; local t=$(date +%s); xcrun simctl launch $ID $PKG >/dev/null; local s=안뜸
+        for q in $(seq 1 60); do xcrun simctl io $ID screenshot $n.png >/dev/null 2>&1; sips -s format jpeg --resampleWidth 200 $n.png --out $n.jpg >/dev/null; [ $(wc -c < $n.jpg) -gt 12000 ] && { s=$(( $(date +%s)-t )); break; }; sleep .5; done
+        echo "BOOT|처음 켜기 $n $v $k: $s초 ($(wc -c < $n.jpg))"
       done
       # 편지의 "이 장 읽기"를 눌렀을 때 그 구절이 맞게 뜨는지 (전후 비교 사진)
-      xcrun simctl ui $ID appearance light
-      maestro --device $ID test .github/iphone-open.yaml > m.txt 2>&1 || tail -15 m.txt
-      xcrun simctl io $ID screenshot o.png >/dev/null 2>&1; sips -s format jpeg -s formatOptions 75 --resampleWidth 600 o.png --out o.jpg >/dev/null; echo "IMG|open-ios-$n-$v|$(base64 < o.jpg | tr -d '\n')"
+      maestro --device $ID test .github/iphone-open.yaml > $n.txt 2>&1 || tail -15 $n.txt
+      xcrun simctl io $ID screenshot $n.png >/dev/null 2>&1; sips -s format jpeg -s formatOptions 75 --resampleWidth 600 $n.png --out $n.jpg >/dev/null; echo "IMG|open-ios-$n-$v|$(base64 < $n.jpg | tr -d '\n')"
     done
     xcrun simctl shutdown $ID; xcrun simctl delete $ID
-  done ;;
+  }
+  one max "iPhone 16 Pro Max" $NEW; one se "iPhone SE (3rd generation)" $OLD ;;
 esac
 [ -z "$BAD" ]

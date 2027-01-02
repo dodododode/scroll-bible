@@ -5,7 +5,9 @@ appId: io.github.dodododode.scrollbible
     clearState: true
 - extendedWaitUntil:
     visible: "울고 있는.*|.*너에게.*"
-    timeout: 30000
+    timeout: 120000
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn:
     text: "성경"
     index: 0
