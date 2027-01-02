@@ -30,11 +30,7 @@ check("공유 창이 뜸", /chooser|resolver/i.test(top()), top());
 sh("adb shell input keyevent 4"); await wait(1500);
 sh("adb shell input keyevent 4"); await wait(1500);
 check("공유 뒤 다시 앱", top().includes(PKG), top());
-sh("adb shell input keyevent 4"); await wait(2000);
-check("닫을 창이 없으면 앱을 나감", !top().includes(PKG), top());
-
 // 진짜 손가락 넘기기: 앞으로 15번, 뒤로 25번. 한 번에 한 구절씩만 움직여야 함(건너뛰면 실패)
-sh(`adb shell monkey -p ${PKG} -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1`); await wait(2500);
 await js(`(async()=>{const B=await(await fetch("bible.json")).json();window.__o=[];B.forEach(k=>k.c.forEach((ch,c)=>{if(!c)__o.push(k.n+" 소개");ch.forEach((t,v)=>{if(t!=="")__o.push(k.n+" "+(c+1)+":"+(v+1))})}))})()`);
 await js(`localStorage.setItem("tour1","1");document.getElementById("tabB").click();document.getElementById("srch").click();document.getElementById("sq").value="옵1:15";document.getElementById("sf").dispatchEvent(new Event("submit",{cancelable:true}))`); await wait(1500);
 const at = () => js(`__o.indexOf(document.getElementById("pos").textContent.replace(/-\\d+$/,""))`);
@@ -42,5 +38,7 @@ const [W, H] = sh("adb shell wm size").match(/(\d+)x(\d+)\s*$/).slice(1).map(Num
 for (let i = 0; i < 40; i++) { const up = i < 15; sh(`adb shell input swipe ${W / 2} ${Math.round(H * (up ? .7 : .25))} ${W / 2} ${Math.round(H * (up ? .25 : .7))} 120`); await wait(600); const now = await at(); jumps.push(now - was); was = now; }
 check("손가락으로 넘기기: 건너뛰지 않음", jumps.every((d, i) => i < 15 ? d === 1 : d === -1), jumps.join(" ") + " 합계 " + (was - from));
 sh("adb exec-out screencap -p > launch-out/swipe.png");
+sh("adb shell input keyevent 4"); await wait(2000);
+check("닫을 창이 없으면 앱을 나감", !top().includes(PKG), top());
 ws.close();
 process.exit(bad ? 1 : 0);
