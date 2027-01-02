@@ -104,7 +104,7 @@
   .btn.unpop svg{animation:unpop .2s ease-out}
   @keyframes pop{0%{transform:scale(.85)}45%{transform:scale(1.28)}75%{transform:scale(.94)}100%{transform:scale(1)}}
   @keyframes unpop{50%{transform:scale(.82)}100%{transform:scale(1)}}
-  #toast{color:#fff;position:fixed;left:50%;bottom:100px;transform:translate(-50%,6px);background:rgba(20,20,24,.85);padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .13s ease-in,transform .13s ease-in;z-index:40;pointer-events:none;white-space:nowrap}
+  #toast{color:#fff;position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom),12px) + 128px);transform:translate(-50%,6px);background:rgba(20,20,24,.85);padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .13s ease-in,transform .13s ease-in;z-index:40;pointer-events:none;white-space:nowrap}
   #toast.show{opacity:1;transform:translate(-50%,0);transition:opacity .18s ease-out,transform .18s ease-out}
   /* 아래에서 올라오는 창: 배경은 서서히 어두워지고 창은 아래에서 올라옴, 닫을 땐 반대로 더 빠르게 */
   .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease-in .02s,visibility 0s .3s}
