@@ -75,7 +75,7 @@
       $("nav").click(); q(`.tabs [data-t="0"]`).click(); qa("#books .grid button")[0].click(); q(".back").click(); check("이동: 책 목록으로 돌아가기", q(".tabs .on").textContent === "구약 39권", q(".tabs .on").textContent); shut();
     },
     async read() {
-      const f = $("feed"), seq = [], go = async d => { await wait(450); const was = pos(), top = f.scrollTop; f.scrollTop = top + d * f.clientHeight; await until(() => pos() !== was, 1500); await wait(120); };
+      const f = $("feed"), seq = [], go = async d => { await wait(450); f.dispatchEvent(new Event("wheel")); const was = pos(), top = f.scrollTop; f.scrollTop = top + d * f.clientHeight; await until(() => pos() !== was, 1500); await wait(120); };
       await ST.find("유1:23"); for (let i = 0; i < 5; i++) { seq.push(pos()); await go(1); }
       check("읽기: 다음 책으로 이어짐", seq.join() === "유다서 1:23,유다서 1:24,유다서 1:25,요한계시록 소개,요한계시록 1:1", seq);
       seq.length = 0; await ST.find("시117:1"); for (let i = 0; i < 4; i++) { seq.push(pos()); await go(-1); } check("읽기: 앞 장으로 돌아감", seq.join() === "시편 117:1,시편 116:19,시편 116:18,시편 116:17", seq);
