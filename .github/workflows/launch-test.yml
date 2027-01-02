@@ -59,7 +59,11 @@ jobs:
       - name: Build self-test app for the simulator
         run: |
           cd app && npm ci && npm run copy-web && npx cap sync ios && cd ..
-          bash .github/add-selftest.sh app/ios/App/App/public/index.html
           cd app/ios/App && xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -5
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
       - name: Run every screen and button on simulators
-        run: bash .github/iphone-check.sh
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          export PATH="$PATH:$HOME/.maestro/bin" MAESTRO_CLI_NO_ANALYTICS=1
+          bash .github/iphone-check.sh

@@ -14,6 +14,8 @@
   const ls = k => JSON.parse(localStorage.getItem(k));
   const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.left >= -1 && r.right <= innerWidth + 1 && r.top >= -1 && r.bottom <= innerHeight + 1; };
   const over = (a, b) => { const x = a.getBoundingClientRect(), y = b.getBoundingClientRect(); return x.left < y.right - 1 && y.left < x.right - 1 && x.top < y.bottom - 1 && y.top < x.bottom - 1; };
+  // 화면 한가운데에 진짜로 보이는 구절
+  const seen = () => { const c = document.elementsFromPoint(innerWidth / 2, innerHeight / 2).map(e => e.closest(".card")).find(Boolean); return c ? c.classList.contains("intro") ? q("h1", c).textContent + " 소개" : q(".ref span", c).textContent : "없음"; };
   let copied = null;
   const S = {
     async start() {
@@ -52,7 +54,7 @@
     },
     async letterButtons() {
       const bad = [];
-      for (const lc of qa(".lc").filter(l => q(".lp", l))) { $("tabL").click(); const want = q(".lv small", lc).textContent.split(" · ")[0]; q(".go", lc).click(); if (!await until(() => pos() === want && !document.body.classList.contains("zz"), 1500)) bad.push([want, pos()]); await wait(40); if (pos() !== want) bad.push(["바뀜", want, pos()]); }
+      for (const lc of qa(".lc").filter(l => q(".lp", l))) { $("tabL").click(); const want = q(".lv small", lc).textContent.split(" · ")[0]; q(".go", lc).click(); if (!await until(() => pos() === want && !document.body.classList.contains("zz"), 1500)) bad.push([want, pos()]); await wait(40); await wait(600); if (pos() !== want || seen() !== want) bad.push(["바뀜", want, pos(), seen()]); }
       check("편지: '이 장 읽기' 30개가 맞는 구절로", !bad.length, bad.slice(0, 4));
       $("tabL").click(); const keep = pos();
       for (const lc of qa(".lc").filter(l => q(".lp", l)).slice(0, 4)) { const want = q(".lv small", lc).textContent.split(" · ")[0]; copied = null; q(".sd", lc).click(); await wait(60); $("shtxt").click(); await until(() => copied); if (!copied || !copied.includes(`— ${want} (개역한글)`) || !copied.includes("get.html")) bad.push([want, copied]); await until(() => $("shimg").naturalWidth === 1080, 8000) || bad.push("이미지없음"); shut(); await wait(60); }
@@ -73,14 +75,14 @@
       $("nav").click(); q(`.tabs [data-t="0"]`).click(); qa("#books .grid button")[0].click(); q(".back").click(); check("이동: 책 목록으로 돌아가기", q(".tabs .on").textContent === "구약 39권", q(".tabs .on").textContent); shut();
     },
     async read() {
-      const f = $("feed"), seq = [], go = async d => { f.scrollTop += d * f.clientHeight; await wait(130); };
+      const f = $("feed"), seq = [], go = async d => { await wait(450); const was = pos(), top = f.scrollTop; f.scrollTop = top + d * f.clientHeight; await until(() => pos() !== was, 1500); await wait(120); };
       await ST.find("유1:23"); for (let i = 0; i < 5; i++) { seq.push(pos()); await go(1); }
       check("읽기: 다음 책으로 이어짐", seq.join() === "유다서 1:23,유다서 1:24,유다서 1:25,요한계시록 소개,요한계시록 1:1", seq);
       seq.length = 0; await ST.find("시117:1"); for (let i = 0; i < 4; i++) { seq.push(pos()); await go(-1); } check("읽기: 앞 장으로 돌아감", seq.join() === "시편 117:1,시편 116:19,시편 116:18,시편 116:17", seq);
       seq.length = 0; await ST.find("계22:20"); for (let i = 0; i < 4; i++) { seq.push(pos()); await go(1); } check("읽기: 성경 끝", seq[3] === "요한계시록 22:21", seq);
       await ST.find("창1:1"); await go(-1); await go(-1); check("읽기: 성경 처음", pos() === "창세기 소개", pos());
       await ST.find("렘32:4"); check("읽기: 묶인 구절", pos() === "예레미야 32:3-5", pos());
-      const bad = []; for (const fs of [1, 4]) { await ST.size(fs); for (const r of ["에8:9", "살전5:16", "시119:1", "대하36:23", "왕상8:65"]) { await ST.find(r); await wait(60); const c = qa("#feed .card").find(c => Math.abs(c.getBoundingClientRect().top) < 3); if (!c) { bad.push(r + " 카드없음"); continue; } const v = q(".verse", c), rf = q(".ref", c); if (over(v, $("side")) || over(v, $("tabs"))) bad.push(fs + r + " 아래겹침"); if (rf.getBoundingClientRect().top < $("prog").getBoundingClientRect().bottom) bad.push(fs + r + " 위겹침"); if (v.scrollWidth > v.clientWidth + 1) bad.push(fs + r + " 옆넘침"); } }
+      const bad = []; for (const fs of [1, 4]) { await ST.size(fs); for (const r of ["에8:9", "살전5:16", "시119:1", "대하36:23", "왕상8:65"]) { await ST.find(r); await wait(450); const c = qa("#feed .card").find(c => Math.abs(c.getBoundingClientRect().top) < 3); if (!c) { bad.push(r + " 카드없음"); continue; } const v = q(".verse", c), rf = q(".ref", c); if (over(v, $("side")) || over(v, $("tabs"))) bad.push(fs + r + " 아래겹침"); if (rf.getBoundingClientRect().top < $("prog").getBoundingClientRect().bottom) bad.push(fs + r + " 위겹침"); if (v.scrollWidth > v.clientWidth + 1) bad.push(fs + r + " 옆넘침"); } }
       await ST.size(1); check("읽기: 긴 구절·큰 글씨 겹침 없음", !bad.length, bad.slice(0, 6));
       const top = ["mus", "srch", "fsb", "pos"].map($), side = qa("#side button"); check("화면: 위·아래 버튼이 안 겹치고 다 보임", [...top, ...side].every(vis) && !top.some((a, i) => top.some((b, j) => i < j && over(a, b))) && !over($("side"), $("tabs")), top.map(e => [e.id, Math.round(e.getBoundingClientRect().left), Math.round(e.getBoundingClientRect().right)]));
       check("읽던 곳 저장", JSON.stringify(ls("last2")).length > 5, ls("last2"));
@@ -106,7 +108,9 @@
       $("mus").click(); const bad = []; for (const t of ["piano", "dawn", "rain"]) { q(`[data-t=${t}]`).click(); await wait(250); if (Music.cur !== t || ls("mus").t !== t || !q(`[data-t=${t}]`).classList.contains("on")) bad.push(t); } check("배경 소리 3종", !bad.length && $("mus").classList.contains("on"), bad); $("mv").value = .3; $("mv").oninput({ target: $("mv") }); check("소리 크기", ls("mus").v === .3); q("[data-t=off]").click(); check("소리 끄기", Music.cur === "off" && !$("mus").classList.contains("on")); shut();
     },
     async search() {
-      const bad = []; for (const a of ST.ABBR) { await ST.find(a + "1:1"); if (!/ 1:1(-\d+)?$/.test(pos())) bad.push([a, pos()]); } check("검색: 줄임말 66개", !bad.length, bad.slice(0, 5));
+      const bad = []; for (const a of ST.ABBR) { await ST.find(a + "1:1"); if (!/ 1:1(-\d+)?$/.test(pos())) bad.push([a, pos()]); } 
+      for (const r of ["출40:1", "민36:1", "삿21:1", "왕상22:1", "시117:1", "롬8:26", "사40:31", "계22:21", "창1:1", "옵1:1"]) { await ST.find(r); await wait(700); if (seen() !== pos() || !/ /.test(seen())) bad.push([r, pos(), seen()]); }
+      check("검색: 줄임말 66개 + 보이는 구절이 맞음", !bad.length, bad.slice(0, 5));
       for (const [s, w] of [["창세기 1장 3절", "창세기 1:3"], ["시편 23편", "시편 23:1"], ["요한일서4:8", "요한1서 4:8"], ["고전 13", "고린도전서 13:1"]]) { await ST.find(s); if (pos() !== w) bad.push([s, pos()]); } check("검색: 여러 쓰는 법", !bad.length, bad);
       $("srch").click(); $("sq").value = "사랑"; $("sq").oninput(); check("검색: 낱말", await until(() => qa("#sr .item").length === 150 && q("#sr mark")), $("sh").textContent); const w = q("#sr .item b").textContent; q("#sr .item").click(); await wait(60); check("검색: 눌러 이동", pos() === w, [w, pos()]);
       $("srch").click(); $("sq").value = "없는낱말임"; $("sq").oninput(); check("검색: 없을 때 안내", await until(() => $("sh").textContent.includes("없어요"))); shut();
@@ -127,7 +131,7 @@
       const B = () => qa("#tips button"), err = (message, code) => () => { throw Object.assign(new Error(message), { code }); };
       await wait(4500); $("tabT").click(); check("응원: 상품 2개·스토어 가격", await until(() => /3,333/.test(B()[0].textContent) && /4,444/.test(B()[1].textContent)), B().map(b => b.textContent));
       const tryIt = async (a, name, want) => { ans = a; $("toast").textContent = ""; if (!B().length) $("tabT").click(); B()[0].click(); check(`응원: ${name} 중 버튼 잠김`, B().every(b => b.disabled)); await wait(600); check(`응원: ${name}`, toast() === want && B().length === 2 && B().every(b => !b.disabled), toast()); };
-      await tryIt(and ? err("Purchase is not purchased", "USER_CANCELED") : err("User cancelled"), "취소", ""); await tryIt(err("Billing is not available on this device.", "X"), "실패", "결제를 마치지 못했어요"); await tryIt(err(and ? "Purchase is pending" : "Transaction pending", and ? "PURCHASE_PENDING" : undefined), "대기", "결제 승인을 기다리고 있어요");
+      await tryIt(and ? err("Purchase is not purchased", "USER_CANCELED") : err("User cancelled"), "취소", "결제 창을 여는 중이에요"); await tryIt(err("Billing is not available on this device.", "X"), "실패", "결제를 마치지 못했어요"); await tryIt(err(and ? "Purchase is pending" : "Transaction pending", and ? "PURCHASE_PENDING" : undefined), "대기", "결제 승인을 기다리고 있어요");
       if (and) { owned = [{ purchaseToken: "a", productIdentifier: "scrollbible.tip3000", purchaseState: "1" }, { purchaseToken: "b", productIdentifier: "scrollbible.tip4000", purchaseState: "2" }, { purchaseToken: "c", productIdentifier: "other", purchaseState: "1" }]; await tryIt(err("Purchase is not purchased", "ITEM_ALREADY_OWNED"), "이미 산 것", "지난 결제를 마무리했어요. 다시 눌러 주세요"); check("응원: 남은 결제만 마무리", cons.join() === "a" && ls("tipN") === 1 && ls("tipWait") === 0, [cons, ls("tipN")]); }
       const n0 = ls("tipN") || 0; calls = 0; ans = o => ({ productIdentifier: o.productIdentifier, purchaseToken: "t1", isAcknowledged: true }); B()[1].click(); shut(); await wait(30); $("tabT").click(); B()[0] && B()[0].click(); check("응원: 결제 두 번 안 됨", await until(() => q(".tipty")) && calls === 1, calls); check("응원: 감사 카드", q(".tipty").textContent.includes("히브리서 6:10") && ls("tipN") === n0 + 1, ls("tipN")); $("tipok").click(); $("tabT").click(); check("응원: 횟수 표시", $("panel").textContent.includes(`${n0 + 1}번 응원`)); shut();
     },
