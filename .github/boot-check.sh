@@ -36,7 +36,7 @@ ios-phone) # 사용자 폰과 같은 기종(아이폰 13 Pro Max, 가장 새 iOS
     cp -R "$(find $d/app/ios/App/build/Build/Products -name App.app | head -1)" $v.app || exit 1
   done
   cp -R after.app self.app; bash .github/add-selftest.sh self.app/public/index.html
-  RT=$(xcrun simctl list runtimes | grep -o "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*" | tail -1); ID=$(xcrun simctl create ph "iPhone 13 Pro Max" $RT) || exit 1; echo "BOOT|기종 $RT"
+  RT=$(xcrun simctl list runtimes | grep -o "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*$" | tail -1); ID=$(xcrun simctl create ph "iPhone 13 Pro Max" $RT) || exit 1; echo "BOOT|기종 $RT"
   xcrun simctl bootstatus $ID -b >/dev/null; sleep 20
   for v in store after; do
     xcrun simctl uninstall $ID $PKG; xcrun simctl install $ID $v.app; rm -f p-*.png
@@ -53,7 +53,7 @@ ios-splash) # 켜는 화면이 검게 나오는 까닭 찾기: 지금 방식(sto
   find $A -maxdepth 2 | grep -iE "story|lproj|Assets" ; plutil -p $A/Info.plist | grep -iE "launch|storyb|CFBundleSupp|MinimumOS"
   B=/usr/libexec/PlistBuddy; $B -c "Delete :UILaunchStoryboardName" -c "Add :UILaunchScreen dict" -c "Add :UILaunchScreen:UIColorName string SplashBg" -c "Add :UILaunchScreen:UIImageName string SplashIcon" plist.app/Info.plist
   codesign -s - -f --deep signed.app
-  RTS=$(xcrun simctl list runtimes | grep -o "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*")
+  RTS=$(xcrun simctl list runtimes | grep -o "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*$")
   go() {
     local n=$1 ID=$(xcrun simctl create sp$1 "$2" "$3"); xcrun simctl bootstatus $ID -b >/dev/null; sleep 20
     for v in story plist signed; do for m in light; do
@@ -72,7 +72,7 @@ ios)
     (cd $d/app && npm ci --silent && npm run -s copy-web && npx cap sync ios && cd ios/App && xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | grep -E "error:|warning: .*(storyboard|xcassets)|BUILD") 
     cp -R "$(find $d/app/ios/App/build/Build/Products -name App.app | head -1)" $v.app || exit 1
   done
-  xcrun simctl list runtimes; RTS=$(xcrun simctl list runtimes | grep -o "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*")
+  xcrun simctl list runtimes; RTS=$(xcrun simctl list runtimes | grep -o "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*$")
   NEW=$(echo "$RTS" | tail -1); OLD=$(echo "$RTS" | head -1)
   one() { # 이름 기종 버전
     local n=$1 ID=$(xcrun simctl create bt$1 "$2" "$3"); xcrun simctl bootstatus $ID -b >/dev/null

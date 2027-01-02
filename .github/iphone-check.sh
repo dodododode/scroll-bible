@@ -1,6 +1,6 @@
 # 가상 아이폰에서 진짜 앱 빌드를 켜고 자체 점검 결과를 모음 (큰 폰, 가장 작은 폰)
 APP=$(find app/ios/App/build/Build/Products -name "App.app" | head -1); PKG=io.github.dodododode.scrollbible; BAD=
-RT=$(xcrun simctl list runtimes | grep -o "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*" | tail -1); echo "$APP $RT"
+RT=$(xcrun simctl list runtimes | grep -o "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*$" | tail -1); echo "$APP $RT"
 # 보통 앱은 그대로 두고, 복사본에만 자체 점검을 붙임
 cp -R "$APP" plain.app; bash .github/add-selftest.sh "$APP/public/index.html"
 shot() { xcrun simctl io $ID screenshot s.png >/dev/null; sips -s format jpeg -s formatOptions 60 --resampleWidth 300 s.png --out s.jpg >/dev/null; echo "IMG|$1|$(base64 -i s.jpg | tr -d '\n')"; }
