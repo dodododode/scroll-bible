@@ -104,7 +104,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: bash .github/boot-check.sh android
   boot-ios:
-    if: inputs.only == 'boot' || inputs.only == 'boot-ios'
+    if: inputs.only == 'boot' || startsWith(inputs.only, 'boot-ios')
     runs-on: macos-15
     timeout-minutes: 45
     steps:
@@ -118,4 +118,4 @@ jobs:
           command -v ffmpeg || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q ffmpeg
           curl -fsSL https://get.maestro.mobile.dev | bash
           export PATH="$PATH:$HOME/.maestro/bin" MAESTRO_CLI_NO_ANALYTICS=1
-          bash .github/boot-check.sh ios
+          bash .github/boot-check.sh ${{ inputs.only == 'boot-ios-splash' && 'ios-splash' || 'ios' }}
