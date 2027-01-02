@@ -213,6 +213,7 @@
   .ls{flex:1;min-height:0;padding:20px 22px 12px;overflow:auto;scrollbar-width:none;
     background-image:repeating-linear-gradient(transparent 0 37px,var(--line) 37px 38px);background-position:0 96px;background-attachment:local}
   .ls::-webkit-scrollbar{display:none}
+  .ls.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}/* 아래에 글이 더 있으면 글줄이 뚝 잘리지 않고 옅어지게 */
   .ls .tg{display:inline-block;font-size:12.5px;padding:4px 11px;border-radius:20px;background:var(--chip);color:var(--sub)}
   .ls .dt{float:right;font-size:12px;color:var(--sub);margin-top:5px}
   .ls h2{font:600 20px/1.4 "Noto Serif KR",serif;margin:12px 0 6px;word-break:keep-all}
@@ -683,6 +684,8 @@ window.addEventListener("resize",()=>{feed.querySelectorAll(".verse,.intro p").f
 let LET=[],tab="letter",resumeMsg=null,builtDay="";
 const LET_DAY0=Date.UTC(2026,11,16);
 function todayIdx(n){const d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-LET_DAY0)/864e5);return ((k%n)+n)%n}
+const lmore=e=>e.classList.toggle("more",e.scrollHeight-e.clientHeight-e.scrollTop>6);
+const lro=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>lmore(e.target.closest(".ls")))):null;
 const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("seen")}),{threshold:.55});
 function buildLetters(){
   const box=$("letters"),n=LET.length;if(!n)return;box.innerHTML="";
@@ -701,6 +704,7 @@ function buildLetters(){
     sec.querySelector(".sd").onclick=()=>sendLetter(l);
     sec.querySelector(".go").onclick=()=>{setTab("bible");goTo(b,c,v,`편지 속 말씀부터 읽어요 · ${ref(b,c,v)}`)};
     box.appendChild(sec);lio.observe(sec);
+    const ls=sec.querySelector(".ls");ls.addEventListener("scroll",()=>lmore(ls),{passive:true});if(lro){lro.observe(ls);lro.observe(h)}
   }
   const end=document.createElement("section");end.className="lc";
   end.innerHTML=`<div class="lend"><b>오늘은 여기까지예요</b>내일 새 편지가 와요 💌<br>그동안 성경을 넘겨 읽어 볼까요?<button>성경 읽으러 가기</button></div>`;

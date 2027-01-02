@@ -1,0 +1,16 @@
+appId: io.github.dodododode.scrollbible
+---
+# 오늘의 편지에서 "이 장 읽기"를 누르고 3초 뒤 화면
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: ".*이 장 읽기"
+    timeout: 30000
+- tapOn:
+    text: ".*이 장 읽기"
+    index: 0
+- tapOn:
+    text: "건너뛰기"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 4000

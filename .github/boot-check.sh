@@ -45,6 +45,10 @@ ios)
         sleep 3; xcrun simctl launch $ID $PKG >/dev/null; sleep 6; kill -INT $R; wait $R
         strip b.mov boot-ios-$n-$v-$m
       done
+      # 편지의 "이 장 읽기"를 눌렀을 때 그 구절이 맞게 뜨는지 (전후 비교 사진)
+      xcrun simctl ui $ID appearance light
+      maestro --device $ID test .github/iphone-open.yaml > m.txt 2>&1 || tail -15 m.txt
+      xcrun simctl io $ID screenshot o.png >/dev/null 2>&1; sips -s format jpeg -s formatOptions 75 --resampleWidth 600 o.png --out o.jpg >/dev/null; echo "IMG|open-ios-$n-$v|$(base64 < o.jpg | tr -d '\n')"
     done
     xcrun simctl shutdown $ID; xcrun simctl delete $ID
   done ;;

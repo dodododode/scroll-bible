@@ -12,7 +12,7 @@ permissions:
   contents: write
 jobs:
   launch:
-    if: inputs.only != 'boot'
+    if: "!startsWith(inputs.only, 'boot')"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,7 +55,7 @@ jobs:
           name: launch-result
           path: launch-out/
   iphone:
-    if: inputs.only != 'boot'
+    if: "!startsWith(inputs.only, 'boot')"
     runs-on: macos-15
     timeout-minutes: 45
     steps:
@@ -74,7 +74,7 @@ jobs:
           export PATH="$PATH:$HOME/.maestro/bin" MAESTRO_CLI_NO_ANALYTICS=1
           bash .github/iphone-check.sh
   boot-android:
-    if: inputs.only == 'boot'
+    if: inputs.only == 'boot' || inputs.only == 'boot-android'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -100,14 +100,18 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: bash .github/boot-check.sh android
   boot-ios:
-    if: inputs.only == 'boot'
+    if: inputs.only == 'boot' || inputs.only == 'boot-ios'
     runs-on: macos-15
     timeout-minutes: 45
     steps:
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: |
           command -v ffmpeg || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q ffmpeg
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          export PATH="$PATH:$HOME/.maestro/bin" MAESTRO_CLI_NO_ANALYTICS=1
           bash .github/boot-check.sh ios
