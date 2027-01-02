@@ -28,15 +28,15 @@
   :root[data-theme=dark]{--bg:#17161b;--ink:#efebe4;--sub:#9d98a3;--line:rgba(239,235,228,.14);--sheet:#211f26;--chip:#2c2a32}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;min-width:0}
   html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;transition:background-color .25s}
-  #feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+  #feed{height:100vh;height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
   #feed::-webkit-scrollbar{display:none}
-  .card{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  .card{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
     padding:calc(max(env(safe-area-inset-top),12px) + 64px) 32px calc(max(env(safe-area-inset-bottom),20px) + 90px);cursor:pointer}
   .ref{font-size:13px;color:var(--sub);letter-spacing:.06em;margin-bottom:26px;display:flex;align-items:center;gap:8px}
   .ref i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
   .verse{font:400 calc(clamp(22px,6.2vw,30px)*var(--fs,1))/1.8 "Noto Serif KR",serif;word-break:keep-all;text-wrap:balance;max-width:600px;max-height:62dvh;overflow:auto;scrollbar-width:none}
   .verse.m{font-size:calc(clamp(19px,5.3vw,25px)*var(--fs,1))} .verse.l{font-size:calc(clamp(17px,4.6vw,21px)*var(--fs,1));line-height:1.75} .verse.xl{font-size:calc(clamp(15px,4.1vw,19px)*var(--fs,1));line-height:1.7}
-  .verse{max-height:calc(100dvh - 210px)}
+  .verse{max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px)}
   .tap{margin-top:26px;font-size:12px;color:var(--sub)}
   .intro .kind{font-size:12px;letter-spacing:.14em;color:var(--acc);margin-bottom:14px}
   .intro h1{font:600 clamp(40px,12vw,56px)/1.1 "Noto Serif KR",serif;margin-bottom:18px}
@@ -116,7 +116,7 @@
   @keyframes pinin{from{opacity:0;transform:translateY(5px)}}
   .tabs button,.styles button,.mlist button,.row2 button,.grid button,.exs button{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease}
   .fsrow .dots i{transition:width .2s ease,height .2s ease,background-color .2s ease}
-  .panel{width:100%;max-width:720px;margin:0 auto;max-height:82dvh;overflow:auto;background:var(--sheet);color:var(--ink);border-radius:20px 20px 0 0;padding:10px 22px max(env(safe-area-inset-bottom),22px)}
+  .panel{width:100%;max-width:720px;margin:0 auto;max-height:82vh;max-height:82dvh;overflow:auto;background:var(--sheet);color:var(--ink);border-radius:20px 20px 0 0;padding:10px 22px max(env(safe-area-inset-bottom),22px)}
   .grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
   .panel h2{font-size:16px;font-weight:500;margin-bottom:14px}
   .close{float:right;background:none;border:0;color:var(--ink);font-size:22px;cursor:pointer;width:44px;height:36px;margin:-6px -12px 0 0}
@@ -542,7 +542,7 @@ $("mus").onclick=e=>{
 // ── 검색 ──
 const ABBR="창 출 레 민 신 수 삿 룻 삼상 삼하 왕상 왕하 대상 대하 스 느 에 욥 시 잠 전 아 사 렘 애 겔 단 호 욜 암 옵 욘 미 나 합 습 학 슥 말 마 막 눅 요 행 롬 고전 고후 갈 엡 빌 골 살전 살후 딤전 딤후 딛 몬 히 약 벧전 벧후 요일 요이 요삼 유 계".split(" ");
 function parseRef(q){
-  const m=q.replace(/\s+/g,"").match(/^([가-힣0-9]+?)(\d+)(?:[:장편](\d+)?절?)?$/);if(!m)return null;
+  const m=q.replace(/\s+/g,"").replace(/^요한([일이삼])서/,(_,n)=>`요한${"일이삼".indexOf(n)+1}서`).match(/^([가-힣0-9]+?)(\d+)(?:[:장편](\d+)?절?)?$/);if(!m)return null;
   const name=m[1];let b=BIBLE.findIndex(x=>x.n===name);if(b<0)b=ABBR.indexOf(name);
   if(b<0)b=BIBLE.findIndex(x=>x.n.startsWith(name));if(b<0)return null;
   const c=+m[2],v=m[3]?+m[3]:0;if(!BIBLE[b].c[c-1])return null;if(v&&BIBLE[b].c[c-1][v-1]===undefined)return null;return [b,c,v];
@@ -764,24 +764,45 @@ const Tip=(()=>{
   const P=nativePlugin("NativePurchases"), ok=!!P;
   const IDS=[["scrollbible.tip3000","커피 한 잔","₩3,000"],["scrollbible.tip4000","커피 두 잔","₩4,000"]];
   let prices={};
-  async function load(){try{const r=await P.getProducts({productIdentifiers:IDS.map(x=>x[0]),productType:"inapp"});(r.products||[]).forEach(p=>prices[p.identifier]=p.priceString)}catch(e){}}
+  const android=ok&&window.Capacitor.getPlatform()==="android";
+  // 결제 플러그인은 한 번에 하나씩만 부름 (동시에 부르면 앞의 것이 끊김). 결제 말고는 10초 넘게 답이 없으면 포기하고 다음으로
+  let line=Promise.resolve(),buying=false;
+  const inLine=(f,ms)=>{const r=line.then(()=>ms?Promise.race([f(),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),ms))]):f());line=r.catch(()=>{});return r};
+  async function load(){try{const r=await inLine(()=>P.getProducts({productIdentifiers:IDS.map(x=>x[0]),productType:"inapp"}),10000);(r.products||[]).forEach(p=>prices[p.identifier]=p.priceString)}catch(e){}}
+  // 안드로이드: 돈은 냈는데 마무리가 안 된 결제(앱이 꺼짐, 나중에 승인됨)를 마저 끝냄. 안 끝내면 구글이 3일 뒤 환불하고 그동안 다시 살 수도 없음
+  async function settle(){
+    if(!android)return 0;let n=0,fresh=0;
+    try{
+      const r=await inLine(()=>P.getPurchases({productType:"inapp"}),10000);
+      const mine=(r.purchases||[]).filter(p=>p.purchaseState==="1"&&IDS.some(x=>x[0]===p.productIdentifier));
+      for(const p of mine){await inLine(()=>P.consumePurchase({purchaseToken:p.purchaseToken}),10000);n++;if(store.get("tipTok",[]).includes(p.purchaseToken))continue;fresh++;note(p.purchaseToken)}
+    }catch(e){}
+    if(fresh){store.set("tipWait",0);toast("지난번 응원이 잘 도착했어요. 고맙습니다 ♥")}
+    return n;
+  }
+  const note=tok=>{store.set("tipN",(+store.get("tipN",0))+1);if(tok)store.set("tipTok",[...store.get("tipTok",[]),tok].slice(-20))};
   function thanks(){
-    const n=(+store.get("tipN",0))+1;store.set("tipN",n);
     open(`<div class="tipty"><div class="h">♥</div><h3>보내주신 마음, 감사히 받았어요</h3><blockquote>하나님이 불의치 아니하사 너희 행위와 그의 이름을 위하여 나타낸 사랑으로 이미 성도를 섬긴 것과 이제도 섬기는 것을 잊어버리지 아니하시느니라</blockquote><cite>히브리서 6:10</cite></div><div class="row2"><button class="pri" id="tipok">계속 읽기</button></div>`);
     $("tipok").onclick=close;
   }
-  async function buy(id,btn){
-    const all=panel.querySelectorAll(".tips button");all.forEach(b=>b.disabled=true);
-    try{await P.purchaseProduct({productIdentifier:id,productType:"inapp",isConsumable:true,quantity:1});thanks()}
-    catch(e){const m=`${e&&e.code} ${e&&e.message||e}`;if(!/cancel/i.test(m))toast("결제를 마치지 못했어요");all.forEach(b=>b.disabled=false)}
+  async function buy(id){
+    if(buying){toast("결제가 진행 중이에요");return}
+    buying=true;const lock=v=>{const box=$("tips");if(box)box.querySelectorAll("button").forEach(b=>b.disabled=v)};lock(true);
+    try{const r=await inLine(()=>P.purchaseProduct({productIdentifier:id,productType:"inapp",isConsumable:true,quantity:1}));note(r&&r.purchaseToken);thanks();if(r&&r.isAcknowledged===false)setTimeout(settle,5000)}
+    catch(e){const m=`${e&&e.code} ${e&&e.message||e}`;
+      if(/pending/i.test(m)){store.set("tipWait",1);toast("결제 승인을 기다리고 있어요")}
+      else if(/ALREADY_OWNED/i.test(m))toast(await settle()?"지난 결제를 마무리했어요. 다시 눌러 주세요":"지난 결제를 처리하고 있어요. 잠시 뒤 다시 해 주세요");
+      else if(!/cancel/i.test(m))toast("결제를 마치지 못했어요")}
+    finally{buying=false;lock(false)}
   }
   async function show(){
     const n=+store.get("tipN",0);
     open(`<h2>성경 편지 응원하기 ☕</h2><p class="tipp">커피 한 잔의 작은 응원이 큰 힘이 됩니다.<br>보내주신 마음은 매일의 편지와 새 기능을 만드는 데 쓰여요.</p><div class="tips" id="tips"></div><p class="tipn">후원해도 바뀌는 기능은 없어요. 모든 기능은 계속 무료예요.${n?`<br>지금까지 ${n}번 응원해 주셨어요. 고맙습니다.`:""}</p>`);
-    const draw=()=>{const box=$("tips");if(!box)return;box.innerHTML="";IDS.forEach(([id,name,def])=>{const b=document.createElement("button");b.innerHTML="<span></span><b></b>";b.querySelector("span").textContent=name;b.querySelector("b").textContent=prices[id]||def;b.onclick=()=>buy(id,b);box.appendChild(b)})};
+    const draw=()=>{const box=$("tips");if(!box)return;box.innerHTML="";IDS.forEach(([id,name,def])=>{const b=document.createElement("button");b.innerHTML="<span></span><b></b>";b.querySelector("span").textContent=name;b.querySelector("b").textContent=prices[id]||def;b.disabled=buying;b.onclick=()=>buy(id);box.appendChild(b)})};
     draw();if(!Object.keys(prices).length){await load();draw()}
   }
-  if(ok){const t=document.createElement("button");t.id="tabT";t.setAttribute("aria-label","응원");t.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>응원';t.onclick=show;$("tabs").appendChild(t)}
+  if(ok){const t=document.createElement("button");t.id="tabT";t.setAttribute("aria-label","응원");t.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>응원';t.onclick=show;$("tabs").appendChild(t);
+    setTimeout(settle,4000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!buying&&store.get("tipWait",0))settle()})}
   return {ok,show};
 })();
 }
